@@ -1,8 +1,8 @@
 # claude-container — Project Rules
 
 This folder holds an internal web application wrapped around the Claude Code CLI: signed-in colleagues list, start, stop
-and open Claude Code sessions in a browser terminal, inside projects they share (`docs/DECISIONS.md` 1.1, 2.1). No code
-exists yet: `docs/WORKLIST.md` orders the work.
+and open Claude Code sessions in a browser terminal, inside projects they share (`docs/DECISIONS.md` 1.1, 2.1). The
+only code so far is the interface, drawn on made-up data (7.17): `docs/WORKLIST.md` orders the work.
 
 ## Working Policy — ABSOLUTE (this project)
 
@@ -46,7 +46,7 @@ The numbers name entries of `docs/DECISIONS.md`.
 |---|---|
 | Backend | Go; two separate commands, the web application and the FUSE server (7.1, 7.2); the tooling of the reference repository's server (7.13) |
 | API | an OpenAPI contract written first; the Go server and the web client generated from it (7.12) |
-| Frontend | Vite, React, Tailwind, TanStack Query and Router, Lucide, in `web/`, embedded in the web application; set up as the reference repository's frontend (7.1, 1.5) |
+| Frontend | Vite, React, Tailwind, TanStack Query and Router, Lucide, in `platform-web/web/` (7.16), embedded in the web application; set up as the reference repository's frontend (7.1, 1.5); NO tests and NO TanStack Query until the server exists (7.17) |
 | Sessions | the Claude Code CLI, unmodified, as background sessions with Remote Control (2.2, 5.1, 5.8) |
 | Containers | one per user and project, through a provider: Kubernetes, Docker, Podman (5.5, 7.3) |
 | Storage | a volume per user and per project, through a provider: `directory-local`, `directory-k8s`, `lvm-k8s` (6.6, 7.4) |
@@ -75,8 +75,12 @@ The numbers name entries of `docs/DECISIONS.md`.
 ## Repository Layout
 
 `README.md` (the public presentation, kept current with `docs/DECISIONS.md`), `LICENSE`, `.gitignore`, `.claude/` (rules,
-reviewer agents, settings) and `docs/` (`DECISIONS.md`, `WORKLIST.md`). The layout of the code is set by the first
-worklist item and described here then.
+reviewer agents, settings), `docs/` (`DECISIONS.md`, `WORKLIST.md`) and `platform-web/web/`, the frontend (7.16). The Go
+side of the layout is set by the first worklist item and described here then.
+
+`platform-web/web/src/`: `components/ui/` (primitives), `components/` (composed components), `features/<feature>/`
+(the screens), `routes/` (file routes), `demo/` (the made-up data, 7.17), `hooks/`, `lib/`, `locales/en.json`. Two entry
+pages: `index.html`, the interface, and `showcase.html`, the components page on which the look is aligned (7.11).
 
 ---
 
@@ -88,9 +92,21 @@ worklist item and described here then.
 
 ## Standard Commands
 
-None yet. The root `Makefile` becomes the authoritative command surface with the first worklist item, and every target
-MUST be listed here. Every long-running command goes through `tee` to `/tmp/claude-container-<target>.log` (`agent.md`
-§5).
+The root `Makefile` becomes the authoritative command surface with the first worklist item, and every target MUST be
+listed here. Until then, in `platform-web/web/`, with the Node of its `.nvmrc`:
+
+| Command | What it does |
+|---|---|
+| `npm run lint` | Oxlint, warnings denied, then the Prettier check |
+| `npm run typecheck` | `tsc -b` |
+| `npm run build` | `tsc -b`, then the interface into `dist/` |
+| `npm run build:showcase` | `tsc -b`, then the components page into `dist-showcase/` |
+| `npm run format` | Prettier, writing |
+| `npm run dev` | the Vite development server |
+
+The gates of the frontend are lint, typecheck and the two builds, with ZERO warnings. A new or renamed route file needs
+`npx vite build` once before `tsc`, since the build writes `src/routeTree.gen.ts`. Every long-running command goes
+through `tee` to `/tmp/claude-container-<target>.log` (`agent.md` §5).
 
 ### Mermaid validation
 

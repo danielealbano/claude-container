@@ -7,9 +7,9 @@ paths:
 
 # Design System — ABSOLUTE RULES
 
-How the interface is styled. **THE LOOK IS OPEN** (`docs/DECISIONS.md` 7.11): palette, type, radii, light or dark are not
-ruled, and you MUST NOT choose them — ASK. The rules below hold whatever the look becomes; once it is ruled, this file
-gains its tokens (§2) and its components (§3).
+How the interface is styled. **THE LOOK IS RULED** (`docs/DECISIONS.md` 7.11, 7.15): a modern textual interface, light
+and dark. You MUST NOT add a colour, a typeface, a radius or a kind of shadow to it — ASK. A pattern the components page
+does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIRST, then used by a screen.
 
 ## 1) Principles
 
@@ -30,9 +30,23 @@ gains its tokens (§2) and its components (§3).
 
 ## 2) Tokens (`src/index.css`, `@theme`)
 
-OPEN (`docs/DECISIONS.md` 7.11). No token exists yet.
+- **Colours**, each with a light and a dark value: `ground` (the page), `field` (inputs), `surface`, `raised` (hover,
+  checked), `line` (controls, rows), `line-strong` (frames), `ink`, `ink-2`, `ink-3` (ONE ink colour, three strengths),
+  `accent` and `accent-ink` (the yellow and the text on it), `danger` and `danger-ink` (red, for danger ALONE), `shade`
+  (the dots of the shadow), `term-*` (the terminal), `veil` (behind a window). NO other hue.
+- **Type**: JetBrains Mono for everything; sizes `display`, `title`, `heading`, `body`, `small`, `term`, NOTHING smaller
+  than `small`; regular and medium weights, semibold for titles.
+- **Radius**: `edge` alone.
+- **Shadow**: dotted, to the right and below, the SAME on boxes (`Halftone`) and on buttons (the `edge-dots` utility).
+  NO `shadow-*`.
+- **Mode**: `data-mode` on the root element with the `dark:` variant; `src/lib/mode.ts` reads and remembers it.
 
 ## 3) Components
 
-OPEN with the look. `components/ui/` holds the shadcn primitives, themed ONLY through the tokens; `components/` holds
-the composed components (`react.md` §2).
+- `components/ui/` holds the shadcn primitives, themed ONLY through the tokens; `components/` holds the composed
+  components (`react.md` §2).
+- **Lines**: heavy on frames (`Panel`, its title on the border), thin on controls and rows.
+- **Layout** (`docs/DECISIONS.md` 7.15): full width up to a maximum, left aligned; `AppShell` shows the sidebar on a
+  wide screen, a top bar and a bottom bar on a narrow one. Lists are drawn as rows (`Row`, `RowLink`).
+- **On a phone too**: every screen and window is checked at phone width, light and dark: nothing scrolls sideways, and
+  a tap target is at least 44px high and wide.
