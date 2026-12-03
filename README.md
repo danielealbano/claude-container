@@ -1,0 +1,42 @@
+# claude-container
+
+A web application wrapped around the Claude Code CLI. Colleagues sign in, open a shared project and work in Claude Code
+sessions from the browser: each session in a terminal, each user in a container of their own.
+
+**Status: design.** No code exists yet. What is decided is in [`docs/DECISIONS.md`](docs/DECISIONS.md); the work to do,
+in order, is in [`docs/WORKLIST.md`](docs/WORKLIST.md).
+
+It is built for the internal use of one company: whoever signs in is a trusted colleague, and the design relies on it.
+The members of a project share its files, skills, MCP servers and plugins, with no approval step between them.
+
+## What it does
+
+- **Sign-in** with Google, Microsoft Entra or both, each behind a flag. The email address is the user.
+- **Projects.** A project is a space with checkouts and sessions in its folders, shared with other people. Files go up
+  and down from the browser; repositories from GitHub and Azure DevOps can be checked out into it.
+- **Sessions.** Started, named, listed, stopped and resumed; shown in a terminal in the browser, and reachable through
+  Claude Code's Remote Control.
+- **Claude accounts.** A user logs in to Claude once per account, in one place, and picks the account when starting a
+  session.
+- **Around a session.** Its running tasks and processes, which can be killed; its MCP servers and plugins; weekly usage
+  and context size; the CPU, memory and disk caps and how much of them is used.
+- **Archiving.** A session whose chat has not changed for 15 days is archived, after a reminder, and can be resumed.
+
+## How it works
+
+- The Claude Code CLI runs unmodified, as background sessions, in one container per user and project. Nothing a session
+  needs lives in the container: checkouts, chats and scratch data are on volumes, so a restart loses nothing.
+- The web application keeps no list of sessions and has no database. It asks the container runtime for the containers
+  and each container for its sessions; the volumes and their metadata are the only record.
+- Containers and volumes go through providers: Kubernetes, Docker and Podman for the containers; plain directories, or
+  LVM volumes through LINSTOR, for the storage.
+- Credentials belong to the user, never to a project. A small FUSE server inside each session container builds Claude
+  Code's credentials file on every read, from the user's Claude login and that project's MCP sign-ins, and splits every
+  write back to where each part belongs.
+- Git authentication happens inside the session, with Git Credential Manager and the user's own accounts.
+
+## Stack
+
+Go for the two commands, the web application and the FUSE server. Vite, React, Tailwind and TanStack Query and Router
+for the frontend, its client generated from an OpenAPI contract, its build embedded in the web application. k3s for the
+cluster.
