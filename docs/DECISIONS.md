@@ -233,11 +233,15 @@ Code version the session image ships.
   repeatable: no test depends on a cluster that already exists. Basis: Testcontainers' `k3s` module (v0.45.0) returns
   a kubeconfig and loads local images. Whether LINSTOR, the `/dev/fuse` device plugin and AppArmor run inside that k3s
   is not tested.
-- **7.11 The look: a modern DOS textual interface.** "I want more of a dos graphics / 8 bit graphic style, with progress
-  bars with that style, borders and buttons with that style": "Sort of a modern dos textual gui / tui".
-  - OPEN: the palette, the type, light or dark, ruled on an artifact showing the whole UX and UI. The first artifact
-    was rejected ("just terrible"). For the palette, its Blueprint (navy, with a yellow accent in dark and a blue one
-    in light) "might be a good start".
+- **7.11 The look: a modern textual interface.** "Sort of a modern dos textual gui / tui", with "progress bars with that
+  style, borders and buttons with that style". A first components page rendered it as DOS and 8-bit graphics (DOS blue,
+  pixel type, hard black shadows): "too old style". The concept to follow is that of a public website the user named;
+  its address is in the local memory notes.
+  - READING of that concept: a plain monospace face, a restrained slate palette with one warm accent, thin frames with
+    the title on the border, halftone shadows, flat buttons with an edge, folder tabs, solid bars.
+  - OPEN: the palette, the type, light or dark, ruled on an artifact showing the whole UX and UI. The first interface
+    artifact was rejected ("just terrible"). For the palette, its Blueprint (navy, with a yellow accent in dark and a
+    blue one in light) "might be a good start".
 - **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
   contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
   Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
