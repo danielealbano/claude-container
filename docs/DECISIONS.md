@@ -24,7 +24,7 @@ Code version the session image ships.
 - **1.4 Rule files.** `agent.md` and `go.md` came with the import and apply as they are; `development_pipeline.md` came
   with it too (1.7). `project.md` is rewritten for this project, `react.md` is imported unchanged from the reference
   repository (1.5), `typescript.md` is written from that repository's configuration and code, `design_system.md` holds
-  the rules that do not depend on the look (7.11).
+  the rules of the look (7.11).
 - **1.5 Reference repository.** A private repository of the user's, read-only; this repository being public (1.6),
   neither its name nor its path is written here. Its web frontend shows the stack, packaging and file organisation to
   follow, its Go server the tooling (7.13), and its mailer package is the mail code to reuse (4.8).

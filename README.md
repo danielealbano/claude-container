@@ -3,8 +3,8 @@
 A web application wrapped around the Claude Code CLI. Colleagues sign in, open a shared project and work in Claude Code
 sessions from the browser: each session in a terminal, each user in a container of their own.
 
-**Status: design.** No code exists yet. What is decided is in [`docs/DECISIONS.md`](docs/DECISIONS.md); the work to do,
-in order, is in [`docs/WORKLIST.md`](docs/WORKLIST.md).
+**Status: design.** The only code so far is the interface, drawn on made-up data in `platform-web/web/`. What is decided
+is in [`docs/DECISIONS.md`](docs/DECISIONS.md); the work to do, in order, is in [`docs/WORKLIST.md`](docs/WORKLIST.md).
 
 It is built for the internal use of one company: whoever signs in is a trusted colleague, and the design relies on it.
 The members of a project share its files, skills, MCP servers and plugins, with no approval step between them.

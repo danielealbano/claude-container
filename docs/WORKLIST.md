@@ -9,7 +9,7 @@ yet (7.5).
 
 | Entry | Needed before |
 |---|---|
-| 7.11 the look of the interface, ruled on the UX and UI artifact | item 6 |
+| 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
 
 ## Work
 
