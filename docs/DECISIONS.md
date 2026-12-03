@@ -168,21 +168,34 @@ Code version the session image ships.
   named after process ids.
 - **6.7 Sign-ins of the tools inside a session.** Authentication happens inside the session, never in the web
   application. For git: Git Credential Manager with the user's own accounts, "not other manual magic stuff". The same
-  question holds for the `gh`, `az` and `gcloud` CLIs and for any other CLI that signs in through a browser and a
-  redirect to localhost. The user requires that it "needs to be usable by people with little experience" and that the
-  tokens are kept, not requested again "all the time"; the device code is acceptable "if there are no downsides".
-  - OPEN: the mechanism; where Git Credential Manager keeps its credentials (on Linux it has no default store: its
-    documentation lists `plaintext`, which it labels unsecure, `cache`, memory only, `gpg` with `pass`, and
-    `secretservice`, which needs a desktop session); whether the company's Entra tenant allows the device code flow,
-    which Microsoft recommends blocking.
+  holds for the `gh`, `az` and `gcloud` CLIs and for any other CLI that signs in through a browser.
+  - It "needs to be usable by people with little experience".
+  - The tokens are kept, not requested again "all the time": each tool keeps its sign-in under the home folder, which
+    every session of the user mounts (6.6), so a sign-in is made once per user and tool.
+  - The device code is accepted: the company's Entra tenant does not block it.
+  - A real browser inside the container is rejected: people would sign in again, without their password manager.
+  - MCP sign-ins MUST work: "that's not optional". Pasting back the address of the page the browser could not reach is
+    accepted, provided the system knows that an address was requested at all.
+  - PROPOSED: the session image sets a command of ours as `BROWSER`. It passes every address a tool asks to open to
+    the web application, which shows it to the user as a link; when the address redirects to localhost, the page asks
+    for the address pasted back and the command requests it inside the container. An MCP server is signed in from the
+    project's page (`claude mcp login <name>`); a tool that never asks for a browser is signed in from an accounts
+    page, in a terminal.
+  - OPEN: where Git Credential Manager keeps its credentials. On Linux it has no default store: its documentation
+    lists `plaintext`, which it labels unsecure, `cache`, memory only, `gpg` with `pass`, and `secretservice`, which
+    needs a desktop session.
   - Basis (each tool run in a terminal with an empty home and no display): Git Credential Manager 2.6.1 for GitHub
     prints a link and a code with `--device` and refuses `--browser` ("requires a desktop session"). `az` 2.91.0 falls
-    back to the device code when it finds no browser; with a `BROWSER` command set it hands that command a sign-in
-    address whose redirect is `http://localhost:<port>`, and a request replayed from the same machine reaches its
-    listener. `gcloud` 504.0.1 prints a link and asks for the verification code the browser shows. `gh` tries the
+    back to the device code when it finds no browser; with `BROWSER` set it hands that command a sign-in address whose
+    redirect is `http://localhost:<port>`, and a request sent from the same machine reaches its listener. `gcloud`
+    504.0.1 prints a link and asks for the verification code the browser shows, `BROWSER` set or not. `gh` tries the
     device flow first (its source). Each keeps its sign-in under the home folder (`~/.config/gh`, `~/.azure`,
-    `~/.config/gcloud`, and `~/.gcm/store` for the `plaintext` store), so on the user's volume (6.6). Claude Code's
-    MCP sign-in redirects to localhost and accepts the callback address pasted at its prompt (its documentation).
+    `~/.config/gcloud`, and `~/.gcm/store` for the `plaintext` store).
+  - Basis (`claude mcp login` against a local stand-in server, made-up account): it calls the `BROWSER` command even
+    with no display; with none set it calls `xdg-open` only when `DISPLAY` is set, and otherwise only prints the
+    address. Its redirect is `http://localhost:<random port>/callback`. The sign-in completes both when the callback
+    address is pasted at its prompt and when it is requested over HTTP from the same machine, and lands in the
+    `mcpOAuth` part of the credentials file. Not tested: the `/mcp` panel inside a session.
 
 ## 7. Architecture
 
