@@ -234,14 +234,20 @@ Code version the session image ships.
   a kubeconfig and loads local images. Whether LINSTOR, the `/dev/fuse` device plugin and AppArmor run inside that k3s
   is not tested.
 - **7.11 The look: a modern textual interface.** "Sort of a modern dos textual gui / tui", with "progress bars with that
-  style, borders and buttons with that style". A first components page rendered it as DOS and 8-bit graphics (DOS blue,
-  pixel type, hard black shadows): "too old style". The concept to follow is that of a public website the user named;
-  its address is in the local memory notes.
-  - READING of that concept: a plain monospace face, a restrained slate palette with one warm accent, thin frames with
-    the title on the border, halftone shadows, flat buttons with an edge, folder tabs, solid bars.
-  - OPEN: the palette, the type, light or dark, ruled on an artifact showing the whole UX and UI. The first interface
-    artifact was rejected ("just terrible"). For the palette, its Blueprint (navy, with a yellow accent in dark and a
-    blue one in light) "might be a good start".
+  style, borders and buttons with that style". The look is aligned on one page showing the components before any screen
+  is redrawn; the first interface artifact was rejected ("just terrible").
+  - A first components page rendered it as DOS and 8-bit graphics (DOS blue, pixel type, hard black shadows): "too old
+    style". The concept to follow is that of a public website the user named; its address is in the local memory notes.
+  - A second page in that concept: "The concept is better but for some reason feels a bit "off"", "Perhaps the issue is
+    that there are too many colors".
+  - No brown: "I just don't like the color of the progress bars though, especially the brown".
+  - Light and dark: "both". The accent is yellow, not that website's orange: "ok".
+  - READING of the concept: a plain monospace face, a slate palette, thin frames with the title on the border, dotted
+    shadows, flat buttons with an edge, folder tabs, solid bars.
+  - READING of "off": the second page used four colours (yellow, blue, brown, red), one heavy line on every element,
+    heavy type and a dense shadow. A third page keeps one ink colour, the yellow accent and red for danger alone, heavy
+    lines on frames and thin ones on controls, regular and medium weights, a sparse dotted shadow.
+  - OPEN: the type, "not sure, jetbrains or geist" (JetBrains Mono or Geist Mono); whether the third page reads right.
 - **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
   contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
   Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
@@ -255,7 +261,8 @@ Code version the session image ships.
 - **7.14 Up to date.** "Ensure the tooling is up to date": every tool and dependency, of the server and of the
   frontend, is at its latest stable version, checked on its registry, NEVER at the reference repository's pin.
 - **7.15 Easy to use, easy to read, on a phone too.** The interface "Needs to be easy to use, easy to read, needs to be
-  easy to use from the phone".
+  easy to use from the phone". The pages "go full width (with a max width)" and stay "left aligned", "like with a side
+  bar or something like that".
 - **7.16 Layout of the repository.** "we should have a platform web but also shared components under shared",
   organised as the reference repository (1.5): how its code is organised and shared, how it uses Vite.
   - READING: the web application lives in `platform-web/`, its frontend in `platform-web/web/`, and the code the
