@@ -1,0 +1,216 @@
+# Decisions
+
+The live log of what is decided for this project. A ruling goes in when the user makes it, compact but complete, and
+replaces what it overrides. Words in quotes are the user's. An entry is DECIDED unless it starts with a tag:
+
+- **OPEN**: the user has not ruled.
+- **READING**: how the user's words were read and applied; not confirmed by the user.
+- **PROPOSED**: proposed to the user and not objected to; not explicitly confirmed.
+- **DEFERRED**: postponed by the user.
+
+"Basis" lines record what was tested on 2026-12-03 with Claude Code 2.1.335, Docker 29.9.2 and Podman 4.9.3. Unless a
+source is named, that behaviour is observed, not promised by any documentation, and is tested again on every Claude
+Code version the session image ships.
+
+## 1. Working policy
+
+- **1.1 The product is internal.** A service for the company, never resold: employees use their company Claude accounts
+  for company work.
+- **1.2 Experience first.** "this is an internal project which will be accessed only by internal authorized people": the
+  user experience MUST NOT be complicated. No step, approval or restriction is added to protect members from each
+  other.
+- **1.3 Working documents.** This file, `docs/WORKLIST.md` (the work still to do, in order) and `README.md`, which
+  presents the project to whoever opens the repository.
+- **1.4 Rule files.** `agent.md` and `go.md` came with the import and apply as they are; `development_pipeline.md` came
+  with it too (1.7). `project.md` is rewritten for this project, `react.md` is imported unchanged from the reference
+  repository (1.5), `typescript.md` is written from that repository's configuration and code, `design_system.md` holds
+  the rules that do not depend on the look (7.11).
+- **1.5 Reference repository.** A private repository of the user's, read-only; this repository being public (1.6),
+  neither its name nor its path is written here. Its web frontend shows the stack, packaging and file organisation to
+  follow, its Go server the tooling (7.13), and its mailer package is the mail code to reuse (4.8).
+- **1.6 Git.** A public repository in the user's GitHub account, `danielealbano/claude-container`. Work is committed and
+  pushed on `main`: no branches "at the moment".
+- **1.7 No plans "for now".** `development_pipeline.md` is dormant: the worklist item is the guideline of its work. Plans
+  come "later".
+- **1.8 DEFERRED: test with a real Claude login.** A successful token refresh, Remote Control and a completed MCP
+  sign-in have not gone through the virtual credentials file (6.3), every test having used a made-up login. "not now,
+  later".
+- **1.9 OPEN: licence.** The repository is public and carries no licence; which one, if any, is not ruled.
+
+## 2. Product
+
+- **2.1 What it is.** A web application wrapped around the Claude Code CLI: a signed-in user lists, starts, stops and
+  opens Claude Code sessions, each shown in a terminal in the browser.
+- **2.2 Position towards Anthropic's terms.** The CLI binary runs unmodified, no built-in sign-in method is restricted,
+  usage is never paid for or relayed on the users' behalf, and it does not run inside a product or service of ours.
+- **2.3 Anthropic's self-hosted environments are not used.**
+- **2.4 Claude plans.** Company Team accounts or individual Ultra subscriptions.
+- **2.5 Usage and context figures.** Weekly usage, Fable usage included, and the context size in use are read from the
+  CLI's own state files, NEVER from Claude.ai APIs. A figure that cannot be read shows a dash; reading NEVER fails
+  anything.
+
+## 3. Sign-in and identity
+
+- **3.1 Providers.** Google OAuth and Microsoft Entra, each behind a flag: one, the other or both.
+- **3.2 The email address is the user.** The same address through both providers is one user.
+- **3.3 Who may sign in.** Entra: the company's single tenant, with no list. Google: any Google account, admitted only
+  when its address is on a list of allowed addresses. The list is "SOLELY AND ONLY FOR GOOGLE".
+- **3.4 Git providers are separate from sign-in providers.** When a git provider needs the authentication of a specific
+  sign-in provider, the git provider asks for it, unless that sign-in provider says the user is already authenticated.
+
+## 4. Projects
+
+- **4.1 A project is a space** holding checkouts and sessions, in its root folder or in subfolders.
+- **4.2 Sharing.** "Everyone can share a project with other people, everything inside a shared project is shared."
+  Members start sessions in the same folders, in new empty ones or in ones created from repositories.
+- **4.3 Shared skills, MCP servers and plugins.** They live in the project; every member views, edits and changes them.
+  Each session receives them through the CLI's launch flags `--add-dir`, `--mcp-config` and `--plugin-dir`. A member's
+  change reaches the others immediately, with no approval; the interface lists a project's plugins, skills and MCP
+  servers. A changed MCP server needs the session restarted. That a member can make commands run in other members'
+  sessions is wanted and accepted (1.2).
+- **4.4 Credentials are never at project level.** "There is no shared credentials, only shared projects": every
+  credential is at user level (6).
+- **4.5 Quick sessions.** A project can be marked as the default for quick sessions. "New quick session" starts a
+  session in a new folder of it named `quicksession-YYYYMMDDHHMMSS`.
+- **4.6 Files** can be uploaded to and downloaded from a project and its containers.
+- **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
+  project in advance, behind a flag, authenticated as 6.7 rules.
+- **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
+  1.5 (Resend and/or the Outlook mailer).
+
+## 5. Sessions
+
+- **5.1 Background sessions.** A session is a Claude Code background session (`claude --bg`). No tmux.
+- **5.2 No worktrees by default** (the CLI setting `worktree.bgIsolation` at `"none"`): an agent creates one only when
+  asked.
+- **5.3 Discovered live.** Sessions are not tied to the web application, which keeps no list of its own: it finds the
+  containers through the container provider (7.3) and asks inside each one for its sessions (`claude agents --json`
+  through exec, which sees one Claude home only).
+- **5.4 Terminal.** The web application holds ONE attachment per session (`claude attach <id>` through exec) and fans it
+  out to every page showing that session. Basis: a terminal opened through exec is tested on Docker and Podman (7.3);
+  `claude attach` through it, shown on several pages at once, is not tested yet.
+- **5.5 Users never share a container.** One container per user and project. Users share projects, folders and files;
+  sessions are always separate and tied to the user's account, login and MCP sign-ins.
+- **5.6 Claude accounts.** A user has several. Starting a session in a project, the user picks one of them; sessions
+  under different accounts may run at the same time in one project.
+- **5.7 Names.** A session is named at start (`claude --bg --name`) and renamed with `/rename`. The same name is the
+  session's title in claude.ai; `CLAUDE_REMOTE_CONTROL_SESSION_NAME_PREFIX` replaces the container's hostname in
+  auto-generated titles (source: the CLI's Remote Control documentation).
+- **5.8 Remote Control is essential.** Sessions start with `--remote-control`. Not tested separately: "obviously it
+  does".
+- **5.9 Restarting Claude Code loses nothing**: checkouts, files, chats and scratch data live on volumes, never in the
+  container (6.6).
+- **5.10 Running tasks and processes.** The interface shows whether a session has tasks running, since a restart kills
+  them. The user can kill a task Claude runs and can list and kill the processes of a container, to free a stuck
+  session. The processes are listed through exec as a tree under each session's `claude` process and killed
+  as the normal user; what is not a separate process is stopped with `/tasks` inside the session or with
+  `claude stop <id>` and `claude respawn <id>`. Basis: no file lists a session's tasks one by one; a command Claude runs
+  is a child process of that session's `claude` process, and killing it by process id reports the task as failed.
+- **5.11 MCP servers and plugins of a session** are shown, and transports and plugins can be added, which means running
+  commands inside the container.
+- **5.12 Chats** are kept per project and user. The CLI's `jobs/` folder stays in the Claude home. The CLI's cleanup of
+  old chats is set to `cleanupPeriodDays: 3650`.
+- **5.13 `/logout` typed inside a project session has no effect**, which is fine: logout is central (6.1).
+- **5.14 Stopping and resuming.** The user can stop a container willingly and later resume the old session on the same
+  project and folder. On every runtime a stop removes the container and keeps the volumes; a resume starts a
+  new container on the same volumes and restarts the session (`claude respawn <id>`). Running processes and whatever
+  is outside the volumes are lost. Basis: a background session started in one container is listed in a new container
+  that mounts the same Claude home and folder, and `claude respawn` restarts it under the same session id.
+- **5.15 Archiving.** A session whose chat "hasn't been modified for at least 15 days" is collected and counts as
+  archived. A tab lists the archived sessions, read from the session folders with the chats. A reminder goes out "3
+  days before", and the user can turn it off. The measure is the modification time of the chat file; archived
+  is computed, never stored, and nothing is deleted; the container is removed once all its sessions are archived; the
+  reminder is an email; the switch turns off the reminder, not the archiving.
+- **5.16 The daily pass.** The web application's own daily pass does the collecting and the reminders: through exec
+  when the user's container runs, through a short-lived container on the user's volume otherwise. No job scheduled by
+  the container provider.
+
+## 6. Credentials
+
+- **6.1 The Claude login is central.** Login, logout and account switch happen in a terminal or container made for
+  that, outside any project. A login is reused by the user's sessions and NEVER repeated per session.
+- **6.2 No `claude setup-token`**: its token cannot establish Remote Control sessions (5.8).
+- **6.3 The virtual credentials file.** A FUSE filesystem serves `.credentials.json` of a session's Claude home. On
+  EVERY read it rebuilds the file from separate files: the Claude login of the session's account and the MCP sign-ins
+  of that project. A write is split back to the file each part belongs to.
+  - It covers the single file, NEVER the whole Claude home.
+  - Reads and writes are sequential, and the kernel does not cache the file.
+  - No other event handling: only the FUSE server touches the separate files, and it reads them again every time.
+  - It unmounts automatically when its process exits.
+  - Written in Go; Rust for this one piece would be inconvenient.
+  - Basis: the CLI writes a temp file and renames it over `.credentials.json`; on a mount point the rename fails with
+    `EBUSY`, and the CLI then writes the file in place and deletes the temp file. It opens the file again on every
+    request, so a login changed elsewhere is seen with no remount. `fusermount3`'s `auto_unmount` did not unmount; an
+    own watchdog process did, in about 100 ms.
+  - Basis: a token refresh takes the locks `<Claude home>/.oauth_refresh.lock` and `<resolved Claude home path>.lock`
+    and waits while another process holds either. With each project's Claude home mounted at `<account folder>/home`,
+    the second lock lands in the account folder that all the user's containers share, so the refreshes of one account
+    wait for each other across containers (tested with the lock held from outside one container, not with two
+    containers refreshing at once). A failed refresh rewrites the file with empty tokens.
+- **6.4 The FUSE server runs inside the session container.** No user namespaces. The container gets the `SYS_ADMIN`
+  capability and `/dev/fuse`. Only our start program holds them ("Then sounds good to me"), as the
+  container's root; it does the mounts, serves the virtual file and starts Claude's side as a normal user with no
+  capabilities, so Claude NEVER holds the mount right.
+  - Basis: in Podman and in Docker that normal user was logged in through the virtual file, and was refused on reading
+    the separate login file, unmounting, mounting and killing the FUSE server.
+  - On a cluster (read from the Kubernetes and containerd sources, not tested): `/dev/fuse` comes from a device plugin;
+    where AppArmor is on, the pods need a profile that allows the mount, containerd's default having `deny mount`; the
+    Pod Security "baseline" level cannot be enforced on the namespace of the session pods.
+- **6.5 MCP sign-ins are credentials**: kept on the user's volume, separately per project, so the same MCP server in
+  another project asks for a new sign-in.
+- **6.6 Volumes.** What is under the home folder (for example `~/.secrets`) lives on a home volume per user; scratch
+  data lives on the project volume. One Claude home per project, user and Claude account, on the user's
+  volume; the CLI's temp folder (`CLAUDE_CODE_TMPDIR`) in a per-user subfolder of the project volume, its sockets being
+  named after process ids.
+- **6.7 Git.** Authentication happens inside the session, never in the web application: Git Credential Manager with the
+  user's own accounts, "not other manual magic stuff". OPEN: the sign-in flow in a container with no browser. Git
+  Credential Manager's browser flow needs a GUI and offers the device code there; Microsoft recommends that tenants
+  block the device code flow.
+
+## 7. Architecture
+
+- **7.1 Stack.** Go for the backend. Vite, React, Tailwind, TanStack Query and Router and Lucide icons for the frontend,
+  set up as in the reference repository (1.5).
+- **7.2 Two commands.** The web application and the FUSE server are two separate commands.
+- **7.3 Container providers.** One layer with an implementation for Kubernetes, Docker and Podman, each configured by
+  its own environment variables. A provider lists containers by label, starts, stops and removes a container
+  from one common description, and runs a command inside one with a terminal attached (a two-way stream, a resize and
+  the exit code). The session operations of 5 sit on top, the same for every provider. Basis: the same Docker API calls
+  listed, opened a terminal in, resized and read the exit code of a container on Docker and on Podman, so one
+  implementation covers both.
+- **7.4 Storage providers.** Their own layer, each tied to the runtime it works with:
+
+  | Provider | Runs with | A volume is | Size cap | Disk usage |
+  |---|---|---|---|---|
+  | `directory-local` | Docker, Podman | a directory on the server | no | null |
+  | `directory-k8s` | Kubernetes | a directory on the node, through a storage class | no | null |
+  | `lvm-k8s` | Kubernetes | a LINSTOR volume, through its storage class | yes | read from the volume |
+
+  LVM without Kubernetes (`lvm-local`) is "unnecessary" and not built. A storage provider creates, removes and, where
+  it can, resizes a volume, lists the volumes by kind (user or project) and keeps a small metadata record on each (7.7).
+- **7.5 Cluster.** k3s. One server at first, perhaps a second. Each volume has one copy and is read and written over the
+  network from the other server (LINSTOR).
+- **7.6 Caps.** A container has a CPU, a memory and a disk cap. The interface shows space usage and the caps, so the
+  user is aware of them. Basis: a container reads its own memory and CPU limits and use from its cgroup files.
+- **7.7 No database.** "I would very much like to avoid having to use a database." The volumes and their metadata are
+  the only source of truth: the users are the user volumes, the projects the project volumes, and each volume's
+  metadata holds what must be known without opening it (a user's email; a project's name, owner and members). Sessions
+  are inside the user's volume and are read through a container (5.3, 5.16). Hidden files inside the user, project and
+  session folders are used wherever they help. A user's settings are a YAML file on the user's own volume.
+- **7.8 The session image** carries the tools the sessions need: the `gh` and `az` CLIs and the MCP plugins and
+  transports installed in advance (Figma, iubenda, PostHog and others).
+- **7.9 Mail** goes through the mail code of 1.5.
+- **7.10 OPEN: tests against a cluster.** "perhaphs we can use for the tests a combo of testcontainers and k3s or
+  something similar, not sure". `go.md` already makes Testcontainers mandatory for a test that needs a real external
+  service.
+- **7.11 OPEN: the look of the interface.** Palette, type, light or dark: nothing is ruled.
+- **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
+  contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
+  Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
+- **7.13 READING: Go tooling**, taken from the reference repository (1.5), where the user pointed: "check the go.md in
+  the project I gave you as reference for the tooling". `go.md` here is that file less its one line on database
+  schemas: golangci-lint, `go vet`, govulncheck, `go mod tidy`, the standard `testing` package, Testcontainers. The
+  server's tooling is named by that repository's project rule file: Go with the `toolchain` directive, `kong`, `.env`
+  through `godotenv` then the environment, `echo/v5`, `oapi-codegen` for the server and `orval` for the web client from
+  one `api/openapi.yaml`, RFC 9457 Problem Details, `log/slog` in JSON; golangci-lint, govulncheck, GoReleaser and air
+  pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7).
