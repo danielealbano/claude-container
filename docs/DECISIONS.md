@@ -299,3 +299,8 @@ Code version the session image ships.
   - "no modals they are crap and unusable".
     - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page.
   - No footer with the name, the link to the source code and the licence: "remove it".
+  - The project of the quick sessions (4.5) carries no label: "place a ... golden star next to the name (or on the
+    right) in the project list".
+  - "You need to use better the visual cues".
+    - READING: an icon takes the place of a text label wherever the icon is clear: the tabs, the counts in a row, the
+      kind of an MCP server.
