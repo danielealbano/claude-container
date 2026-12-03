@@ -9,8 +9,7 @@ yet (7.5).
 
 | Entry | Needed before |
 |---|---|
-| 7.13 Go tooling: the READING confirmed or corrected | item 1 |
-| 1.9 licence | nothing; the repository is public without one |
+| 1.9 the copyright holder | nothing; no notice names one |
 | 6.7 git sign-in flow in a container with no browser | items 5 and 11 |
 | 7.11 the look of the interface | item 6 |
 | 7.10 tests against a cluster | item 13 |

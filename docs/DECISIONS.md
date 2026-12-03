@@ -35,7 +35,10 @@ Code version the session image ships.
 - **1.8 DEFERRED: test with a real Claude login.** A successful token refresh, Remote Control and a completed MCP
   sign-in have not gone through the virtual credentials file (6.3), every test having used a made-up login. "not now,
   later".
-- **1.9 OPEN: licence.** The repository is public and carries no licence; which one, if any, is not ruled.
+- **1.9 Licence.** "agpl v3 or newer": `AGPL-3.0-or-later`. `LICENSE` holds the text of version 3, the README states
+  "or any later version", and a package file that asks for a licence names `AGPL-3.0-or-later`. Source files carry no
+  licence header (`agent.md`: no comments). Whatever is copied in from the reference repository (1.5) is published
+  under this licence. OPEN: the copyright holder; no notice names one.
 
 ## 2. Product
 
@@ -207,10 +210,11 @@ Code version the session image ships.
 - **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
   contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
   Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
-- **7.13 READING: Go tooling**, taken from the reference repository (1.5), where the user pointed: "check the go.md in
+- **7.13 Go tooling**, taken from the reference repository (1.5), where the user pointed: "check the go.md in
   the project I gave you as reference for the tooling". `go.md` here is that file less its one line on database
   schemas: golangci-lint, `go vet`, govulncheck, `go mod tidy`, the standard `testing` package, Testcontainers. The
   server's tooling is named by that repository's project rule file: Go with the `toolchain` directive, `kong`, `.env`
   through `godotenv` then the environment, `echo/v5`, `oapi-codegen` for the server and `orval` for the web client from
   one `api/openapi.yaml`, RFC 9457 Problem Details, `log/slog` in JSON; golangci-lint, govulncheck, GoReleaser and air
-  pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7).
+  pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7). "just ensure it's up to date": each is
+  added at its latest stable version, NEVER at the reference's pin.
