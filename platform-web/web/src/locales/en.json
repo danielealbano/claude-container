@@ -1,0 +1,543 @@
+{
+  "app": {
+    "name": "claude-container"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "dash": "—",
+    "unreadable": "cannot be read",
+    "you": "you",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "save": "Save",
+    "edit": "Edit",
+    "remove": "Remove"
+  },
+  "dataState": {
+    "error": "This could not be loaded. Reload the page to try again.",
+    "loading": "Loading"
+  },
+  "footer": {
+    "source": "Source code",
+    "licence": "AGPL-3.0-or-later"
+  },
+  "units": {
+    "percent": "{{value}}%",
+    "gbOf": "{{used}} of {{cap}} GB",
+    "cores": "{{used}} of {{cap}} cores",
+    "noLimit": "no limit on this storage"
+  },
+  "time": {
+    "now": "now",
+    "minutes_one": "{{count}} min ago",
+    "minutes_other": "{{count}} min ago",
+    "hours_one": "{{count}} h ago",
+    "hours_other": "{{count}} h ago",
+    "days_one": "{{count}} day ago",
+    "days_other": "{{count}} days ago"
+  },
+  "mode": {
+    "dark": "Dark mode",
+    "light": "Light mode"
+  },
+  "nav": {
+    "main": "Main",
+    "projects": "Projects",
+    "accounts": "Accounts",
+    "quickSession": "New quick session",
+    "quick": "Quick session",
+    "quickSessionNone": "Choose a project for your quick sessions first, in its Settings tab.",
+    "quickSessionNoAccount": "Log in to a Claude account first, in Accounts.",
+    "signOut": "Sign out",
+    "yours": "Your projects",
+    "shared": "Shared with you"
+  },
+  "sessionState": {
+    "working": "Working",
+    "needsYou": "Needs you",
+    "idle": "Idle",
+    "stopped": "Stopped"
+  },
+  "plan": {
+    "team": "Team",
+    "ultra": "Ultra"
+  },
+  "notFound": {
+    "title": "Nothing here",
+    "text": "This project or session does not exist, or is not shared with you.",
+    "back": "Go to your projects"
+  },
+  "signIn": {
+    "headline": "Claude Code sessions, in your browser.",
+    "lead": "Start a session in a shared project, close the tab, come back later: it kept working. Projects are shared with colleagues. Logins never are.",
+    "title": "Sign in",
+    "text": "Use your company account. Your email address is your user here.",
+    "microsoft": "Continue with Microsoft",
+    "google": "Continue with Google",
+    "refused": "This Google address is not on the list of allowed addresses. Ask the administrator to add it.",
+    "previewNote": "In this preview Microsoft signs you in and Google shows the refusal. Each button appears only when its sign-in is switched on."
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "A project is a shared space: its folders, files, skills, MCP servers and plugins belong to all its members. Your sessions and your sign-ins stay yours.",
+    "new": "New project",
+    "yours": "Your projects",
+    "yoursEmpty": "You own no project yet. Create one to start a session.",
+    "shared": "Shared with you",
+    "sharedEmpty": "No colleague has shared a project with you yet.",
+    "quickDefault": "Quick sessions start here",
+    "members": "Members",
+    "ownerYou": "You own it",
+    "owner": "Owner: {{owner}}",
+    "sessions_zero": "no session of yours",
+    "sessions_one": "{{count}} session of yours",
+    "sessions_other": "{{count}} sessions of yours",
+    "meta": "{{owner}} · {{members}} · {{sessions}}"
+  },
+  "needsYou": {
+    "title": "Needs you",
+    "asked": "{{project}} · asked a question {{when}}",
+    "signIn": "Sign in to {{server}}",
+    "signInFor": "{{project}} · asked by {{session}}"
+  },
+  "newProject": {
+    "title": "New project",
+    "description": "You own it. You add colleagues in its Members tab.",
+    "create": "Create project",
+    "name": "Name",
+    "nameRequired": "Give the project a name."
+  },
+  "processes": {
+    "none": "Nothing is running.",
+    "meta": "process {{pid}} · {{minutes}} min · {{cpu}}% CPU · {{memory}} MB",
+    "killNamed": "Kill {{command}}",
+    "kill": "Kill",
+    "title": "Processes of your container",
+    "description": "In {{project}}. Under each session, what it started.",
+    "footnote": "Killing a command that Claude started shows its task as failed in the session."
+  },
+  "container": {
+    "title": "Your container",
+    "text": "One for you in this project. It runs your sessions.",
+    "running": "Running",
+    "stopped": "Stopped",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "processes": "Processes",
+    "stop": "Stop container",
+    "stoppedText": "Your container is stopped. Resume a session to start it again.",
+    "none": "You have no container here yet. It starts with your first session.",
+    "note": "Stopping keeps your files, chats and sessions. Commands that are still running are lost."
+  },
+  "sessions": {
+    "archivesIn_one": "Archived in {{count}} day",
+    "archivesIn_other": "Archived in {{count}} days",
+    "meta": "{{folder}} · {{account}} · {{when}}",
+    "tasks_zero": "Nothing running",
+    "tasks_one": "{{count}} task running",
+    "tasks_other": "{{count}} tasks running",
+    "resume": "Resume",
+    "title": "Your sessions",
+    "new": "New session",
+    "empty": "You have no session in this project. Start one.",
+    "note": "You see your own sessions. The folders and files of the project are shared with the other members."
+  },
+  "newSession": {
+    "title": "New session",
+    "description": "In the project {{project}}.",
+    "footnote": "The session also appears in claude.ai under its name, through Remote Control.",
+    "start": "Start session",
+    "name": "Name",
+    "nameHint": "You can rename it later.",
+    "nameRequired": "Give the session a name.",
+    "where": "Where it works",
+    "existing": "A folder of the project",
+    "folder": "Folder",
+    "wholeProject": "/ (the whole project)",
+    "empty": "A new empty folder",
+    "newFolder": "Name of the new folder",
+    "newFolderRequired": "Give the folder a name.",
+    "repository": "A new folder from a repository",
+    "repositoryNote": "From GitHub or Azure DevOps. The sign-in to git happens inside the session, with your own account.",
+    "repositoryAddress": "Address of the repository",
+    "repositoryRequired": "Paste the address of the repository.",
+    "account": "Claude account",
+    "accountOption": "{{plan}} · {{email}}",
+    "otherAccount": "Another account?",
+    "accountsLink": "Add it in Accounts."
+  },
+  "archived": {
+    "title": "Archived sessions",
+    "text": "A session whose chat has not changed for {{count}} days is archived. Nothing is deleted: the chat and the files stay where they are.",
+    "empty": "No archived session in this project.",
+    "reminder": "You get an email {{count}} days before a session is archived.",
+    "reminderLink": "Turn it off in Accounts."
+  },
+  "files": {
+    "title": "Files",
+    "note": "The project's files are shared with its members. Your home folder is yours alone and is the same in every project.",
+    "downloadFolder": "Download this folder",
+    "downloading": "Download started: {{name}}",
+    "place": "Which files",
+    "project": "The project",
+    "home": "Your home folder",
+    "homeRoot": "home",
+    "path": "Folder",
+    "drop": "Drop files here, or tap to choose them",
+    "empty": "This folder is empty.",
+    "missing": "This folder does not exist.",
+    "added_one": "{{count}} file added",
+    "added_other": "{{count}} files added",
+    "changed": "changed {{when}}",
+    "folderName": "{{name}}/",
+    "fileMeta": "{{size}} · {{changed}}",
+    "downloadNamed": "Download {{name}}"
+  },
+  "linkRequest": {
+    "title": "Sign in to {{server}}",
+    "description": "For the MCP server {{server}} of {{project}}.",
+    "footnote": "Asked once for each MCP server of a project.",
+    "finish": "Finish sign-in",
+    "openTitle": "Open the sign-in page",
+    "openText": "It opens in your own browser, with your saved passwords.",
+    "open": "Open the sign-in page",
+    "pasteTitle": "Paste the address you end on",
+    "pasteText": "After you sign in, your browser shows a page that cannot be reached. That is expected. Copy the address of that page and paste it here.",
+    "address": "Address of the page that could not be reached",
+    "addressInvalid": "Paste the whole address. It starts with http://localhost",
+    "example": "Fill in an example (preview only)"
+  },
+  "tools": {
+    "shared": "Every member sees and changes these. A change reaches the other members at once. After an MCP server changes, a running session uses it once Claude Code is restarted in it.",
+    "mcp": "MCP servers",
+    "mcpText": "The servers are shared. The sign-ins are not.",
+    "mcpEmpty": "This project has no MCP server.",
+    "addMcp": "Add MCP server",
+    "mcpNote": "A sign-in is yours and belongs to this project: the same server in another project asks again.",
+    "kinds": {
+      "remote": "Remote server · {{target}}",
+      "command": "Command · {{target}}"
+    },
+    "signedIn": "Signed in",
+    "actionsFor": "Actions for {{name}}",
+    "plugins": "Plugins",
+    "pluginsText": "Each one is a folder of the project, taken from a repository.",
+    "pluginsEmpty": "This project has no plugin.",
+    "addPlugin": "Add plugin",
+    "skills": "Skills",
+    "skillsText": "Instructions Claude follows when the moment comes.",
+    "skillsEmpty": "This project has no skill.",
+    "addSkill": "Add skill",
+    "removeTitle": "Remove {{name}}?",
+    "removeMcpText": "Every member loses it at once, and their sign-ins to it.",
+    "removePluginText": "Its folder is deleted from the project, for every member.",
+    "removeSkillText": "Its instructions are deleted from the project, for every member."
+  },
+  "mcpForm": {
+    "addTitle": "Add MCP server",
+    "editTitle": "Edit MCP server",
+    "description": "Every member of the project gets it.",
+    "footnote": "If the server asks for a sign-in, each member signs in for themselves.",
+    "add": "Add server",
+    "saved": "{{name}} saved",
+    "name": "Name",
+    "nameHint": "How Claude and the members see it.",
+    "nameRequired": "Give the server a name.",
+    "kind": "Kind of server",
+    "remote": "Remote server",
+    "remoteText": "Reached over HTTP.",
+    "address": "Address",
+    "addressInvalid": "Write the whole address. It starts with https://",
+    "command": "Command inside the container",
+    "commandText": "Started with each session.",
+    "commandLine": "Command",
+    "commandRequired": "Write the command that starts the server."
+  },
+  "pluginForm": {
+    "title": "Add plugin",
+    "description": "Every member of the project gets it.",
+    "footnote": "The repository is copied into the project. A running session uses the plugin once Claude Code is restarted in it.",
+    "add": "Add plugin",
+    "added": "{{name}} added",
+    "repository": "Address of its repository",
+    "repositoryHint": "The plugin is named after its repository.",
+    "repositoryInvalid": "Write the whole address. It starts with https://"
+  },
+  "skillForm": {
+    "addTitle": "Add skill",
+    "editTitle": "Edit skill",
+    "description": "Every member of the project gets it.",
+    "add": "Add skill",
+    "saved": "{{name}} saved",
+    "name": "Name",
+    "nameRequired": "Give the skill a name.",
+    "when": "When Claude should use it",
+    "whenHint": "One sentence. Claude reads it to decide.",
+    "whenRequired": "Say when Claude should use it.",
+    "instructions": "Instructions",
+    "instructionsRequired": "Write what Claude should do."
+  },
+  "members": {
+    "title": "Members",
+    "text": "Everything in the project is shared with its members: folders, files, skills, MCP servers and plugins. Sessions and sign-ins stay personal.",
+    "addTitle": "Add a colleague",
+    "add": "Email address of the colleague",
+    "emailInvalid": "Write the full email address of a colleague who is not a member yet.",
+    "addButton": "Add to the project",
+    "added": "{{email}} added",
+    "removed": "{{email}} removed",
+    "left": "You left {{project}}",
+    "leave": "Leave the project",
+    "removeNamed": "Remove {{email}}",
+    "roleOwner": "Owner",
+    "roleMember": "Member"
+  },
+  "settings": {
+    "quickTitle": "Quick sessions",
+    "quickSwitch": "Start my quick sessions here",
+    "quickText": "New quick session starts a session in this project, in a new folder named quicksession- and the date and time.",
+    "spaceTitle": "Space",
+    "spaceUsed": "Used by the project",
+    "spaceRequested": "The administrator got an email with your request.",
+    "requestSpace": "Request more space",
+    "spaceNote": "The request goes to the administrator by email.",
+    "deleteTitle": "Delete the project",
+    "deleteText": "Its files, its sessions and its chats are deleted for every member.",
+    "delete": "Delete the project",
+    "deleteConfirmTitle": "Delete {{project}}?",
+    "deleteConfirmText": "Its files, its sessions and its chats are deleted for every member. This cannot be undone.",
+    "deleted": "{{project}} deleted"
+  },
+  "project": {
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "space": "Space of the project",
+    "tabs": {
+      "label": "Parts of the project",
+      "sessions": "Sessions",
+      "archived": "Archived ({{count}})",
+      "files": "Files",
+      "tools": "Tools",
+      "members": "Members",
+      "settings": "Settings"
+    }
+  },
+  "session": {
+    "rename": "Rename the session",
+    "renameNote": "The session has the same name in claude.ai.",
+    "name": "Name of the session",
+    "around": "Around this session",
+    "tasks": "Tasks and processes",
+    "allProcesses": "All processes of your container",
+    "mcp": "MCP servers and plugins",
+    "signInsNeeded_zero": "No sign-in needed",
+    "signInsNeeded_one": "{{count}} sign-in needed",
+    "signInsNeeded_other": "{{count}} sign-ins needed",
+    "manage": "Manage them in the project",
+    "usage": "Usage",
+    "context": "Context of this session",
+    "contextSummary": "{{value}}% of the context",
+    "contextUnread": "The context cannot be read",
+    "week": "This week, {{account}}",
+    "fable": "Fable this week",
+    "dashNote": "A figure that cannot be read shows a dash.",
+    "container": "Container",
+    "resume": "Resume",
+    "restart": "Restart",
+    "stop": "Stop",
+    "notNow": "Not now",
+    "linkRequest": "This session asks you to sign in to {{server}}.",
+    "terminal": "Terminal of the session",
+    "terminalTitle": "{{project}} / {{session}}",
+    "remoteOn": "Remote Control on",
+    "keySent": "sent: {{key}}",
+    "stoppedNote": "This session is stopped. Resume it to continue where it was.",
+    "restartKills_one": "{{count}} task is running. Restart starts Claude Code again and stops it. The chat and the files are kept.",
+    "restartKills_other": "{{count}} tasks are running. Restart starts Claude Code again and stops them. The chat and the files are kept.",
+    "restartKeeps": "Restart starts Claude Code again. The chat and the files are kept."
+  },
+  "accounts": {
+    "title": "Accounts",
+    "description": "Your logins and sign-ins. They are yours alone: nothing here is shared with a project.",
+    "claude": "Claude accounts",
+    "claudeText": "You pick one of them when you start a session. You log in once: every session of yours uses the same login.",
+    "claudeName": "Claude",
+    "addClaude": "Add Claude account",
+    "loggedIn": "Logged in",
+    "loggedOut": "Logged out",
+    "week": "This week",
+    "fable": "Fable this week",
+    "logOut": "Log out",
+    "logIn": "Log in",
+    "toolsTitle": "Tools in your sessions",
+    "toolsText": "One sign-in for each tool serves all your sessions, in every project. It is kept in your home folder, never in a project.",
+    "askedInSession": "Asked at your first clone or push, as a link in the session",
+    "tools": {
+      "gitGithub": {
+        "name": "Git on GitHub",
+        "text": "Clone, pull and push with your GitHub account"
+      },
+      "gitAzure": {
+        "name": "Git on Azure DevOps",
+        "text": "Clone, pull and push with your Azure DevOps account"
+      },
+      "gh": {
+        "name": "GitHub CLI",
+        "text": "The gh command"
+      },
+      "az": {
+        "name": "Azure CLI",
+        "text": "The az command"
+      },
+      "gcloud": {
+        "name": "Google Cloud CLI",
+        "text": "The gcloud command"
+      }
+    },
+    "remindersTitle": "Reminders",
+    "remind_one": "Email me {{count}} day before a session is archived",
+    "remind_other": "Email me {{count}} days before a session is archived",
+    "remindText": "Switching this off stops the email, not the archiving."
+  },
+  "terminalDialog": {
+    "title": "Sign in to {{name}}",
+    "description": "Follow what the terminal says. Open any link in your own browser, where your saved passwords are.",
+    "footnote": "The sign-in is kept for all your sessions.",
+    "finish": "Finish (preview only)",
+    "terminal": "Sign-in terminal, {{name}}",
+    "connected": "Connected to your sign-in terminal."
+  },
+  "terminalKeys": {
+    "label": "Terminal keys",
+    "esc": "Esc",
+    "tab": "Tab",
+    "ctrl": "Ctrl",
+    "left": "Left",
+    "up": "Up",
+    "down": "Down",
+    "right": "Right",
+    "enter": "Enter"
+  },
+  "showcase": {
+    "title": "Components",
+    "description": "Every part of the interface in the textual look, on one page. Nothing here is saved.",
+    "nav": {
+      "main": "Main",
+      "components": "Components",
+      "projects": "Projects",
+      "accounts": "Accounts",
+      "quick": "Quick session",
+      "newQuick": "New quick session",
+      "yourProjects": "Your projects"
+    },
+    "type": {
+      "title": "Type",
+      "display": "Display 0123",
+      "titleSize": "Title of a page",
+      "heading": "Heading of a section",
+      "body": "Body text. The quick brown fox jumps over the lazy dog.",
+      "small": "Small text, for descriptions and times."
+    },
+    "buttons": {
+      "title": "Buttons",
+      "primary": "New session",
+      "secondary": "Rename",
+      "ghost": "Cancel",
+      "danger": "Stop container",
+      "disabled": "Not available",
+      "small": "Small",
+      "settings": "Settings",
+      "more": "More actions",
+      "edit": "Edit",
+      "remove": "Remove",
+      "wide": "Full width, as on a phone",
+      "link": "A link in a sentence"
+    },
+    "meters": {
+      "title": "Progress bars",
+      "session": "Session limit",
+      "week": "Week limit",
+      "processor": "Processor",
+      "space": "Project space",
+      "unread": "Opus week limit"
+    },
+    "status": {
+      "title": "States and notices",
+      "archived": "Archived",
+      "failed": "Failed",
+      "members": "Members",
+      "attention": "posthog asks you to sign in.",
+      "info": "Sessions are archived after 15 days without activity.",
+      "open": "Open the link"
+    },
+    "lists": {
+      "title": "Lists",
+      "description": "A row opens what it names. The rest is in its menu.",
+      "meta": "{{state}} · {{folder}}",
+      "remote": "Remote server · {{address}}",
+      "command": "Command · {{command}}",
+      "signedIn": "Signed in",
+      "empty": "No archived session."
+    },
+    "tabs": {
+      "title": "Tabs and sections",
+      "nav": "Parts of a project",
+      "sessions": "Sessions",
+      "archived": "Archived (2)",
+      "files": "Files",
+      "tools": "Tools",
+      "members": "Members",
+      "place": "Where the files are",
+      "project": "The project",
+      "home": "Your home folder",
+      "usage": "Usage",
+      "usageSummary": "12% of the session limit",
+      "tasks": "Tasks and processes",
+      "tasksSummary": "2 running",
+      "tasksText": "A development server and a background test run."
+    },
+    "forms": {
+      "title": "Forms",
+      "name": "Name",
+      "folder": "Folder",
+      "folderHint": "Inside the project. Leave empty for its root.",
+      "address": "Address",
+      "addressError": "The address must start with https://",
+      "account": "Account",
+      "instructions": "Instructions",
+      "remind": "Remind me before a session is archived",
+      "remindDescription": "By mail, three days before.",
+      "kind": "Kind of server",
+      "remote": "Remote server",
+      "remoteDescription": "Reached over HTTP.",
+      "local": "Command inside the container",
+      "localDescription": "Started with the session.",
+      "drop": "Drop files here, or tap to choose"
+    },
+    "windows": {
+      "title": "Windows",
+      "description": "A window opens in the middle of a wide screen and rises from the bottom of a phone.",
+      "open": "Open a window",
+      "confirm": "Ask before deleting",
+      "notice": "Show a notice",
+      "windowTitle": "New session",
+      "windowText": "A session is a Claude Code terminal inside the project.",
+      "create": "Start the session",
+      "footnote": "It starts in a few seconds.",
+      "deleteTitle": "Delete mobile-app?",
+      "deleteText": "Its files and its sessions are deleted for every member. This cannot be undone.",
+      "deleteConfirm": "Delete the project",
+      "noticeText": "Download started: report.pdf",
+      "created": "Session started",
+      "deleted": "Project deleted",
+      "uploaded_one": "{{count}} file added",
+      "uploaded_other": "{{count}} files added"
+    },
+    "terminal": {
+      "title": "Terminal",
+      "label": "Terminal of the session",
+      "sent": "sent: {{key}}"
+    }
+  }
+}

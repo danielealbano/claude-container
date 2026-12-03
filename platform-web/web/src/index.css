@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where([data-mode='dark'], [data-mode='dark'] *));
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-ground: var(--ground);
+  --color-field: var(--field);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-shade: var(--shade);
+  --color-term-ground: var(--term-ground);
+  --color-term-raised: var(--term-raised);
+  --color-term-line: var(--term-line);
+  --color-term-ink: var(--term-ink);
+  --color-term-dim: var(--term-dim);
+  --color-term-live: var(--term-live);
+  --color-term-attention: var(--term-attention);
+  --color-veil: var(--veil);
+
+  --font-display: var(--type);
+  --font-sans: var(--type);
+  --font-mono: var(--type);
+}
+
+@theme {
+  --radius-*: initial;
+  --radius-edge: 3px;
+
+  --text-display: 2rem;
+  --text-display--line-height: 1.15;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.2;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-term: 0.875rem;
+  --text-term--line-height: 1.6;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+  --animate-rise: rise 180ms var(--ease-out);
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@utility pattern-halftone {
+  background-image: var(--halftone);
+  background-size: 2px 2px;
+}
+
+@utility edge-dots {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 3px -5px -5px 3px;
+    pointer-events: none;
+    color: var(--shade);
+    background-image: var(--halftone);
+    background-size: 2px 2px;
+    clip-path: polygon(
+      calc(100% - 4px) 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      0 calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px)
+    );
+  }
+
+  &:active::after,
+  &:disabled::after {
+    display: none;
+  }
+}
+
+@layer base {
+  :root {
+    --ground: #f8fafc;
+    --field: #ffffff;
+    --surface: #ffffff;
+    --raised: #eaeff5;
+    --line: #cbd5e1;
+    --line-strong: #0f172a;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --ink-3: #586579;
+    --accent: #f9d949;
+    --accent-ink: #0f172a;
+    --danger: #b91c1c;
+    --danger-ink: #ffffff;
+    --focus: #2563eb;
+    --shade: #1e293b;
+    --term-ground: #0f172a;
+    --term-raised: #1e293b;
+    --term-line: #334155;
+    --term-ink: #e2e8f0;
+    --term-dim: #94a3b8;
+    --term-live: #7dd3fc;
+    --term-attention: #f9d949;
+    --veil: #0f172a;
+    color-scheme: light;
+    font-synthesis: none;
+  }
+
+  :root[data-mode='dark'] {
+    --ground: #0f172a;
+    --field: #0b1220;
+    --surface: #131c31;
+    --raised: #1e293b;
+    --line: #334155;
+    --line-strong: #e2e8f0;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --accent: #f9d949;
+    --accent-ink: #0f172a;
+    --danger: #fca5a5;
+    --danger-ink: #450a0a;
+    --focus: #f9d949;
+    --shade: #cbd5e1;
+    --term-ground: #060a13;
+    --term-raised: #0b1220;
+    --veil: #020617;
+    color-scheme: dark;
+  }
+
+  :root {
+    --type: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --halftone: conic-gradient(
+      from 90deg at calc(100% - 1px) calc(100% - 1px),
+      currentColor 90deg,
+      transparent 0
+    );
+  }
+
+  html {
+    height: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--type);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}

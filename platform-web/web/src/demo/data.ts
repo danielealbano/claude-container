@@ -1,0 +1,505 @@
+import { minutesAgo } from '@/demo/time'
+import type { DemoState, Session } from '@/demo/types'
+
+const hour = 60
+const day = 24 * hour
+
+const ada = 'ada@example.com'
+const marco = 'marco@example.com'
+const lin = 'lin@example.com'
+const sam = 'sam@example.com'
+const noor = 'noor@example.com'
+
+function quiet(
+  id: string,
+  projectId: string,
+  folder: string,
+  accountId: string,
+  minutes: number,
+  state: Session['state'] = 'stopped',
+  context: number | null = null,
+): Session {
+  return {
+    id,
+    projectId,
+    name: id,
+    folder,
+    accountId,
+    state,
+    context,
+    changedAt: minutesAgo(minutes),
+    processes: [],
+    transcript: [
+      { id: 'a', tone: 'dim', text: `~/projects/${projectId}/${folder}` },
+    ],
+  }
+}
+
+export const startingState: DemoState = {
+  signedIn: true,
+  refused: false,
+  user: ada,
+  quickProjectId: 'billing-service',
+  remind: true,
+  accounts: [
+    {
+      id: 'team',
+      email: ada,
+      plan: 'team',
+      weekUsage: 0.41,
+      fableUsage: 0.18,
+      loggedIn: true,
+    },
+    {
+      id: 'ultra',
+      email: 'ada.p@example.com',
+      plan: 'ultra',
+      weekUsage: 0.67,
+      fableUsage: null,
+      loggedIn: true,
+    },
+  ],
+  projects: [
+    {
+      id: 'billing-service',
+      name: 'billing-service',
+      members: [
+        { email: ada, owner: true },
+        { email: marco, owner: false },
+        { email: lin, owner: false },
+      ],
+      usedGb: 12.4,
+      capGb: 20,
+      folders: ['api/', 'web/', 'quicksession-20261203101544/'],
+      spaceRequested: false,
+    },
+    {
+      id: 'data-pipeline',
+      name: 'data-pipeline',
+      members: [{ email: ada, owner: true }],
+      usedGb: null,
+      capGb: null,
+      folders: ['loaders/'],
+      spaceRequested: false,
+    },
+    {
+      id: 'website-redesign',
+      name: 'website-redesign',
+      members: [
+        { email: marco, owner: true },
+        { email: ada, owner: false },
+        { email: lin, owner: false },
+        { email: sam, owner: false },
+        { email: noor, owner: false },
+      ],
+      usedGb: 31,
+      capGb: 40,
+      folders: ['web/'],
+      spaceRequested: false,
+    },
+    {
+      id: 'mobile-app',
+      name: 'mobile-app',
+      members: [
+        { email: lin, owner: true },
+        { email: ada, owner: false },
+        { email: marco, owner: false },
+        { email: sam, owner: false },
+      ],
+      usedGb: 18.9,
+      capGb: 20,
+      folders: ['app/'],
+      spaceRequested: false,
+    },
+  ],
+  sessions: [
+    {
+      id: 'invoice-export-retries',
+      projectId: 'billing-service',
+      name: 'invoice-export-retries',
+      folder: 'api/',
+      accountId: 'team',
+      state: 'working',
+      context: 0.42,
+      changedAt: minutesAgo(0),
+      processes: [
+        {
+          pid: 412,
+          command: 'make test',
+          minutes: 2,
+          cpu: 38,
+          memoryMb: 310,
+          children: [
+            {
+              pid: 431,
+              command: 'go test ./...',
+              minutes: 2,
+              cpu: 36,
+              memoryMb: 290,
+              children: [],
+            },
+          ],
+        },
+        {
+          pid: 207,
+          command: 'npm run dev',
+          minutes: 41,
+          cpu: 1,
+          memoryMb: 180,
+          children: [],
+        },
+      ],
+      transcript: [
+        { id: 'a', tone: 'dim', text: '~/projects/billing-service/api' },
+        {
+          id: 'b',
+          tone: 'prompt',
+          text: 'add retries to the invoice export and run the tests',
+        },
+        { id: 'c', tone: 'dim', text: '' },
+        { id: 'd', tone: 'dim', text: '  read   internal/export/invoice.go' },
+        {
+          id: 'e',
+          tone: 'dim',
+          text: '  edit   internal/export/invoice.go   +38 -6',
+        },
+        {
+          id: 'f',
+          tone: 'live',
+          text: '  run    make test   in the background, 2 min',
+        },
+        { id: 'g', tone: 'dim', text: '' },
+        {
+          id: 'h',
+          tone: 'ink',
+          text: '  The export now retries three times, with a growing pause between tries.',
+        },
+        {
+          id: 'i',
+          tone: 'ink',
+          text: '  The tests are still running. I will report when they finish.',
+        },
+        { id: 'j', tone: 'dim', text: '' },
+        {
+          id: 'k',
+          tone: 'attention',
+          text: '  PostHog needs you to sign in before I can read the export errors.',
+        },
+        { id: 'l', tone: 'dim', text: '' },
+      ],
+    },
+    {
+      id: 'login-form-validation',
+      projectId: 'billing-service',
+      name: 'login-form-validation',
+      folder: 'web/',
+      accountId: 'team',
+      state: 'needsYou',
+      context: 0.71,
+      changedAt: minutesAgo(12),
+      processes: [],
+      transcript: [
+        { id: 'a', tone: 'dim', text: '~/projects/billing-service/web' },
+        {
+          id: 'b',
+          tone: 'prompt',
+          text: 'validate the login form before it is sent',
+        },
+        { id: 'c', tone: 'dim', text: '' },
+        {
+          id: 'd',
+          tone: 'dim',
+          text: '  read   src/features/login/LoginForm.tsx',
+        },
+        { id: 'e', tone: 'dim', text: '' },
+        {
+          id: 'f',
+          tone: 'attention',
+          text: '  Should an empty password show its message while typing, or only on send?',
+        },
+        { id: 'g', tone: 'dim', text: '' },
+      ],
+    },
+    {
+      id: 'quicksession-20261203101544',
+      projectId: 'billing-service',
+      name: 'quicksession-20261203101544',
+      folder: 'quicksession-20261203101544/',
+      accountId: 'ultra',
+      state: 'idle',
+      context: 0.08,
+      changedAt: minutesAgo(2 * hour),
+      processes: [
+        {
+          pid: 98,
+          command: 'python3 -m http.server 8000',
+          minutes: 120,
+          cpu: 0,
+          memoryMb: 22,
+          children: [],
+        },
+      ],
+      transcript: [
+        {
+          id: 'a',
+          tone: 'dim',
+          text: '~/projects/billing-service/quicksession-20261203101544',
+        },
+        { id: 'b', tone: 'prompt', text: 'serve this folder on port 8000' },
+        { id: 'c', tone: 'dim', text: '' },
+        {
+          id: 'd',
+          tone: 'live',
+          text: '  run    python3 -m http.server 8000   in the background',
+        },
+        { id: 'e', tone: 'dim', text: '' },
+      ],
+    },
+    quiet('schema-migration-plan', 'billing-service', 'api/', 'team', 12 * day),
+    quiet('pdf-layout-fix', 'billing-service', 'api/', 'team', 21 * day),
+    quiet('currency-rounding', 'billing-service', 'api/', 'team', 34 * day),
+    quiet(
+      'quicksession-20261028143012',
+      'billing-service',
+      'quicksession-20261028143012/',
+      'ultra',
+      36 * day,
+    ),
+    quiet('onboarding-emails', 'billing-service', 'web/', 'team', 52 * day),
+    quiet(
+      'nightly-load-check',
+      'data-pipeline',
+      'loaders/',
+      'team',
+      3 * hour,
+      'idle',
+      0.23,
+    ),
+    quiet(
+      'hero-copy-variants',
+      'website-redesign',
+      'web/',
+      'team',
+      26 * hour,
+      'idle',
+      0.31,
+    ),
+    quiet(
+      'nav-accessibility-pass',
+      'website-redesign',
+      'web/',
+      'team',
+      4 * day,
+      'idle',
+      0.12,
+    ),
+  ],
+  containers: [
+    {
+      projectId: 'billing-service',
+      running: true,
+      cpuUsed: 0.6,
+      cpuCap: 2,
+      memoryUsedGb: 1.9,
+      memoryCapGb: 4,
+    },
+    {
+      projectId: 'data-pipeline',
+      running: true,
+      cpuUsed: 0.1,
+      cpuCap: 2,
+      memoryUsedGb: 0.6,
+      memoryCapGb: 4,
+    },
+    {
+      projectId: 'website-redesign',
+      running: true,
+      cpuUsed: 0.2,
+      cpuCap: 2,
+      memoryUsedGb: 0.9,
+      memoryCapGb: 4,
+    },
+  ],
+  mcpServers: [
+    {
+      id: 'billing-posthog',
+      projectId: 'billing-service',
+      name: 'posthog',
+      kind: 'remote',
+      target: 'https://mcp.posthog.example.com/mcp',
+      needsSignIn: true,
+      signedIn: false,
+    },
+    {
+      id: 'billing-figma',
+      projectId: 'billing-service',
+      name: 'figma',
+      kind: 'remote',
+      target: 'https://mcp.figma.example.com/mcp',
+      needsSignIn: true,
+      signedIn: true,
+    },
+    {
+      id: 'billing-iubenda',
+      projectId: 'billing-service',
+      name: 'iubenda',
+      kind: 'command',
+      target: 'iubenda-mcp --stdio',
+      needsSignIn: false,
+      signedIn: false,
+    },
+    {
+      id: 'website-figma',
+      projectId: 'website-redesign',
+      name: 'figma',
+      kind: 'remote',
+      target: 'https://mcp.figma.example.com/mcp',
+      needsSignIn: true,
+      signedIn: false,
+    },
+  ],
+  plugins: [
+    {
+      id: 'team-conventions',
+      projectId: 'billing-service',
+      name: 'team-conventions',
+      repository: 'https://github.com/example/team-conventions.git',
+      addedBy: marco,
+    },
+    {
+      id: 'release-checklist',
+      projectId: 'billing-service',
+      name: 'release-checklist',
+      repository: 'https://github.com/example/release-checklist.git',
+      addedBy: ada,
+    },
+  ],
+  skills: [
+    {
+      id: 'write-release-notes',
+      projectId: 'billing-service',
+      name: 'write-release-notes',
+      description: 'When a release is being prepared',
+      instructions:
+        'Read the commits since the last tag and write the release notes in plain words, grouped by what changed for the user.',
+      addedBy: lin,
+    },
+    {
+      id: 'review-sql-migration',
+      projectId: 'billing-service',
+      name: 'review-sql-migration',
+      description: 'When a migration file is added or changed',
+      instructions:
+        'Check that the migration can be rolled back, that it locks no large table and that it has a test.',
+      addedBy: ada,
+    },
+  ],
+  linkRequests: [
+    {
+      id: 'posthog-sign-in',
+      sessionId: 'invoice-export-retries',
+      serverId: 'billing-posthog',
+    },
+  ],
+  tools: [
+    { id: 'gitGithub', signedIn: true },
+    { id: 'gitAzure', signedIn: false },
+    { id: 'gh', signedIn: true },
+    { id: 'az', signedIn: false },
+    { id: 'gcloud', signedIn: false },
+  ],
+  projectFiles: {
+    'billing-service': [
+      {
+        id: 'api',
+        name: 'api',
+        size: null,
+        changedAt: minutesAgo(0),
+        children: [
+          {
+            id: 'api-internal',
+            name: 'internal',
+            size: null,
+            changedAt: minutesAgo(0),
+            children: [
+              {
+                id: 'api-invoice',
+                name: 'invoice.go',
+                size: '9 KB',
+                changedAt: minutesAgo(0),
+              },
+            ],
+          },
+          {
+            id: 'api-makefile',
+            name: 'Makefile',
+            size: '1 KB',
+            changedAt: minutesAgo(6 * day),
+          },
+          {
+            id: 'api-gomod',
+            name: 'go.mod',
+            size: '1 KB',
+            changedAt: minutesAgo(9 * day),
+          },
+        ],
+      },
+      {
+        id: 'web',
+        name: 'web',
+        size: null,
+        changedAt: minutesAgo(12),
+        children: [
+          {
+            id: 'web-package',
+            name: 'package.json',
+            size: '2 KB',
+            changedAt: minutesAgo(2 * day),
+          },
+        ],
+      },
+      {
+        id: 'quick',
+        name: 'quicksession-20261203101544',
+        size: null,
+        changedAt: minutesAgo(2 * hour),
+        children: [],
+      },
+      {
+        id: 'readme',
+        name: 'README.md',
+        size: '4 KB',
+        changedAt: minutesAgo(3 * day),
+      },
+      {
+        id: 'sample',
+        name: 'export-sample.csv',
+        size: '2.1 MB',
+        changedAt: minutesAgo(day),
+      },
+    ],
+  },
+  homeFiles: [
+    {
+      id: 'config',
+      name: '.config',
+      size: null,
+      changedAt: minutesAgo(2 * day),
+      children: [
+        {
+          id: 'config-gh',
+          name: 'gh',
+          size: null,
+          changedAt: minutesAgo(2 * day),
+          children: [],
+        },
+      ],
+    },
+    {
+      id: 'notes',
+      name: 'notes.md',
+      size: '2 KB',
+      changedAt: minutesAgo(5 * hour),
+    },
+  ],
+}

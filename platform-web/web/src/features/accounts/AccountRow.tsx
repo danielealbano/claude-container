@@ -1,0 +1,63 @@
+import { useTranslation } from 'react-i18next'
+
+import { Columns } from '@/components/Columns'
+import { Row } from '@/components/Row'
+import { Tag } from '@/components/Tag'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { UsageMeter } from '@/components/UsageMeter'
+import type { ClaudeAccount } from '@/demo/types'
+import { useDemo } from '@/hooks/useDemo'
+
+interface AccountRowProps {
+  account: ClaudeAccount
+  onLogIn: () => void
+}
+
+export function AccountRow({ account, onLogIn }: AccountRowProps) {
+  const { t } = useTranslation()
+  const { dispatch } = useDemo()
+  return (
+    <Row
+      title={account.email}
+      description={t(`plan.${account.plan}`)}
+      trailing={
+        account.loggedIn ? (
+          <>
+            <Badge tone="live">{t('accounts.loggedIn')}</Badge>
+            <Button
+              size="sm"
+              onClick={() =>
+                dispatch({
+                  type: 'setAccountLogin',
+                  accountId: account.id,
+                  loggedIn: false,
+                })
+              }
+            >
+              {t('accounts.logOut')}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Tag>{t('accounts.loggedOut')}</Tag>
+            <Button size="sm" variant="primary" onClick={onLogIn}>
+              {t('accounts.logIn')}
+            </Button>
+          </>
+        )
+      }
+    >
+      <Columns>
+        <UsageMeter
+          label={t('accounts.week')}
+          fraction={account.loggedIn ? account.weekUsage : null}
+        />
+        <UsageMeter
+          label={t('accounts.fable')}
+          fraction={account.loggedIn ? account.fableUsage : null}
+        />
+      </Columns>
+    </Row>
+  )
+}
