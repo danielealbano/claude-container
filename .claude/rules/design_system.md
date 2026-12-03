@@ -33,7 +33,7 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Colours**, each with a light and a dark value: `ground` (the page), `field` (inputs), `surface`, `raised` (hover,
   checked), `line` (controls, rows), `line-strong` (frames), `ink`, `ink-2`, `ink-3` (ONE ink colour, three strengths),
   `accent` and `accent-ink` (the yellow and the text on it), `danger` and `danger-ink` (red, for danger ALONE), `shade`
-  (the dots of the shadow), `term-*` (the terminal), `veil` (behind a window). NO other hue.
+  (the dots of the shadow), `term-*` (the terminal). NO other hue.
 - **Type**: JetBrains Mono for everything; sizes `display`, `title`, `heading`, `body`, `small`, `term`, NOTHING smaller
   than `small`; regular and medium weights, semibold for titles.
 - **Radius**: `edge` alone.
@@ -48,5 +48,9 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Lines**: heavy on frames (`Panel`, its title on the border), thin on controls and rows.
 - **Layout** (`docs/DECISIONS.md` 7.15): full width up to a maximum, left aligned; `AppShell` shows the sidebar on a
   wide screen, a top bar and a bottom bar on a narrow one. Lists are drawn as rows (`Row`, `RowLink`).
-- **On a phone too**: every screen and window is checked at phone width, light and dark: nothing scrolls sideways, and
-  a tap target is at least 44px high and wide.
+- **No windows** (`docs/DECISIONS.md` 7.18): a form, a list or a confirmation opens in the page, NEVER in a modal
+  window. A menu of actions and a notice are not windows.
+- **Visual cues** (7.18): an icon takes the place of a text label wherever the icon is clear (`Mark`, `Stat`, the icons
+  of the tabs), ALWAYS with an accessible label.
+- **On a phone too**: every screen is checked at phone width, light and dark: nothing scrolls sideways, and a tap target
+  is at least 44px high and wide. Tabs scroll inside their strip, the active one in view.
