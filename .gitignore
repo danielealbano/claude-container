@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+!.env.test.example
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
