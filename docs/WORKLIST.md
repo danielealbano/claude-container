@@ -9,9 +9,8 @@ yet (7.5).
 
 | Entry | Needed before |
 |---|---|
-| 6.7 git sign-in flow in a container with no browser, and where the git credentials are kept | items 5 and 11 |
-| 7.11 the look of the interface | item 6 |
-| 7.10 tests against a cluster | item 13 |
+| 6.7 how the tools sign in inside a session, where Git Credential Manager keeps its credentials, the device code flow in the Entra tenant | items 5 and 11 |
+| 7.11 the look of the interface, ruled on the UX and UI artifact made once the rest is discussed | item 6 |
 
 ## Work
 
@@ -36,8 +35,9 @@ yet (7.5).
     sessions (4.5), the request for more space (4.8, 7.9).
 12. **Archiving** (5.15, 5.16): the daily pass, the reminder and its switch in the user's settings file (7.7), the tab of
     archived sessions.
-13. **Kubernetes** (7.3, 7.4, 7.5, 6.4): its container provider, `directory-k8s` and `lvm-k8s`, the k3s cluster with
-    LINSTOR, `/dev/fuse` through a device plugin, the AppArmor profile, the deployment of the web application.
+13. **Kubernetes** (7.3, 7.4, 7.5, 6.4): its container provider, `directory-k8s` and `lvm-k8s`, tested on the k3s that
+    Testcontainers starts (7.10); the k3s cluster with LINSTOR, `/dev/fuse` through a device plugin, the AppArmor
+    profile, the deployment of the web application.
 
 ## Proofs owed
 
@@ -49,5 +49,5 @@ on it.
 | `claude --bg` together with `--remote-control` (5.8) | item 9, on its first real run; no separate test |
 | `claude attach` through exec, shown on several pages at once (5.4) | item 9 |
 | two containers refreshing the same account at once (6.3) | item 9 |
-| on a cluster: `/dev/fuse` from a device plugin, the mount under an AppArmor profile, a LINSTOR volume resized and used from the other server, the metadata of 7.7 kept on the volume objects | item 13 |
+| inside the k3s that Testcontainers starts (7.10): `/dev/fuse` from a device plugin, the mount under an AppArmor profile, a LINSTOR volume resized and used from another node, the metadata of 7.7 kept on the volume objects | item 13 |
 | a real Claude login through the virtual credentials file (1.8) | DEFERRED by the user |

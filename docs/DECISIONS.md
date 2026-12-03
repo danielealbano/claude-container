@@ -166,12 +166,23 @@ Code version the session image ships.
   data lives on the project volume. One Claude home per project, user and Claude account, on the user's
   volume; the CLI's temp folder (`CLAUDE_CODE_TMPDIR`) in a per-user subfolder of the project volume, its sockets being
   named after process ids.
-- **6.7 Git.** Authentication happens inside the session, never in the web application: Git Credential Manager with the
-  user's own accounts, "not other manual magic stuff". OPEN: the sign-in flow in a container with no browser. Git
-  Credential Manager's browser flow needs a GUI and offers the device code there; Microsoft recommends that tenants
-  block the device code flow. OPEN too: where it keeps the credentials. On Linux it has no default store; its
-  documentation lists `plaintext` (which it labels unsecure), `cache` (memory only), `gpg` with `pass`, and
-  `secretservice` (which needs a desktop session).
+- **6.7 Sign-ins of the tools inside a session.** Authentication happens inside the session, never in the web
+  application. For git: Git Credential Manager with the user's own accounts, "not other manual magic stuff". The same
+  question holds for the `gh`, `az` and `gcloud` CLIs and for any other CLI that signs in through a browser and a
+  redirect to localhost. The user requires that it "needs to be usable by people with little experience" and that the
+  tokens are kept, not requested again "all the time"; the device code is acceptable "if there are no downsides".
+  - OPEN: the mechanism; where Git Credential Manager keeps its credentials (on Linux it has no default store: its
+    documentation lists `plaintext`, which it labels unsecure, `cache`, memory only, `gpg` with `pass`, and
+    `secretservice`, which needs a desktop session); whether the company's Entra tenant allows the device code flow,
+    which Microsoft recommends blocking.
+  - Basis (each tool run in a terminal with an empty home and no display): Git Credential Manager 2.6.1 for GitHub
+    prints a link and a code with `--device` and refuses `--browser` ("requires a desktop session"). `az` 2.91.0 falls
+    back to the device code when it finds no browser; with a `BROWSER` command set it hands that command a sign-in
+    address whose redirect is `http://localhost:<port>`, and a request replayed from the same machine reaches its
+    listener. `gcloud` 504.0.1 prints a link and asks for the verification code the browser shows. `gh` tries the
+    device flow first (its source). Each keeps its sign-in under the home folder (`~/.config/gh`, `~/.azure`,
+    `~/.config/gcloud`, and `~/.gcm/store` for the `plaintext` store), so on the user's volume (6.6). Claude Code's
+    MCP sign-in redirects to localhost and accepts the callback address pasted at its prompt (its documentation).
 
 ## 7. Architecture
 
@@ -206,10 +217,12 @@ Code version the session image ships.
 - **7.8 The session image** carries the tools the sessions need: the `gh` and `az` CLIs and the MCP plugins and
   transports installed in advance (Figma, iubenda, PostHog and others).
 - **7.9 Mail** goes through the mail code of 1.5.
-- **7.10 OPEN: tests against a cluster.** "perhaphs we can use for the tests a combo of testcontainers and k3s or
-  something similar, not sure". `go.md` already makes Testcontainers mandatory for a test that needs a real external
-  service.
-- **7.11 OPEN: the look of the interface.** Palette, type, light or dark: nothing is ruled.
+- **7.10 Tests against a cluster** run on a k3s that Testcontainers starts during the test run, and MUST be fully
+  repeatable: no test depends on a cluster that already exists. Basis: Testcontainers' `k3s` module (v0.45.0) returns
+  a kubeconfig and loads local images. Whether LINSTOR, the `/dev/fuse` device plugin and AppArmor run inside that k3s
+  is not tested.
+- **7.11 DEFERRED: the look of the interface.** An artifact showing the whole UX and UI is made once everything else is
+  discussed; palette, type, light or dark are ruled on it.
 - **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
   contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
   Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
