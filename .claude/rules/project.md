@@ -73,8 +73,8 @@ The numbers name entries of `docs/DECISIONS.md`.
 ## Repository Layout
 
 `README.md` (the public presentation, kept current with `docs/DECISIONS.md`), `LICENSE`, `.gitignore`, `.claude/` (rules,
-reviewer agents, settings) and `docs/` (`DECISIONS.md`, `WORKLIST.md`). The layout of the code is set by the first worklist item
-and described here then.
+reviewer agents, settings) and `docs/` (`DECISIONS.md`, `WORKLIST.md`). The layout of the code is set by the first
+worklist item and described here then.
 
 ---
 
