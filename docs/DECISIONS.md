@@ -244,8 +244,8 @@ Code version the session image ships.
   - Light and dark: "both". The accent is yellow, not that website's orange: "ok". The type is JetBrains Mono, over
     Geist Mono: "jetbrains mono".
   - The shadows: "the shadow of the box perhaps is too light", "and of the buttons", "and for the buttons seems it's
-    only below and nothing on the right". Both are stronger, and a button casts its shadow to the right and below, as a
-    box does.
+    only below and nothing on the right". A solid shadow on the buttons was "dramatically intense": it "should just be
+    like the boxes". Boxes and buttons cast the same dotted shadow, to the right and below.
   - READING of the concept: a plain monospace face, a slate palette, thin frames with the title on the border, dotted
     shadows, flat buttons with an edge, folder tabs, solid bars.
   - READING of "off": the second page used four colours (yellow, blue, brown, red), one heavy line on every element,
