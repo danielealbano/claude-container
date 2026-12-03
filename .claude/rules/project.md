@@ -53,7 +53,7 @@ The numbers name entries of `docs/DECISIONS.md`.
 | Sign-in | Google OAuth and Microsoft Entra, each behind a flag (3) |
 | Mail | the reference repository's mailer package (4.8, 7.9) |
 | Cluster | k3s, LINSTOR for the volumes (7.5) |
-| Repository | public GitHub, `gh` CLI (1.6) |
+| Repository | public GitHub, `gh` CLI; licensed `AGPL-3.0-or-later` (1.6, 1.9) |
 
 ---
 
@@ -72,8 +72,8 @@ The numbers name entries of `docs/DECISIONS.md`.
 
 ## Repository Layout
 
-`README.md` (the public presentation, kept current with `docs/DECISIONS.md`), `.gitignore`, `.claude/` (rules, reviewer
-agents, settings) and `docs/` (`DECISIONS.md`, `WORKLIST.md`). The layout of the code is set by the first worklist item
+`README.md` (the public presentation, kept current with `docs/DECISIONS.md`), `LICENSE`, `.gitignore`, `.claude/` (rules,
+reviewer agents, settings) and `docs/` (`DECISIONS.md`, `WORKLIST.md`). The layout of the code is set by the first worklist item
 and described here then.
 
 ---

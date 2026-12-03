@@ -40,3 +40,8 @@ The members of a project share its files, skills, MCP servers and plugins, with 
 Go for the two commands, the web application and the FUSE server. Vite, React, Tailwind and TanStack Query and Router
 for the frontend, its client generated from an OpenAPI contract, its build embedded in the web application. k3s for the
 cluster.
+
+## Licence
+
+GNU Affero General Public License, version 3 or (at your option) any later version (`AGPL-3.0-or-later`). The text of
+version 3 is in [`LICENSE`](LICENSE).
