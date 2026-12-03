@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.showcase.tsbuildinfo"
+  },
+  "include": ["src/showcase.tsx", "src/i18next.d.ts"]
+}
