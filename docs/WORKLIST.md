@@ -9,13 +9,14 @@ yet (7.5).
 
 | Entry | Needed before |
 |---|---|
-| 7.11 the look of the interface, ruled on the UX and UI artifact made once the rest is discussed | item 6 |
+| 7.11 the look of the interface, ruled on the UX and UI artifact | item 6 |
 
 ## Work
 
 1. **Foundation.** The Go module with the two commands and their tooling (7.2, 7.13); the OpenAPI contract and its two
-   generators (7.12); `web/` set up as the reference repository's frontend and embedded in the web application (1.5,
-   7.1); the root `Makefile` with the quality gates, its targets listed in `.claude/rules/project.md`.
+   generators (7.12); `platform-web/web/` (7.16), which holds the interface drawn on made-up data (7.17), embedded in
+   the web application (1.5, 7.1); the root `Makefile` with the quality gates, its targets listed in
+   `.claude/rules/project.md`.
 2. **Container providers** (7.3): the interface, then the one implementation that serves Docker and Podman.
 3. **Storage providers** (7.4): the interface, then `directory-local` with the metadata record of each volume (7.7).
 4. **FUSE server and the container's start program** (6.3, 6.4), and the `BROWSER` command (6.7), with tests for every

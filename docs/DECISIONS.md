@@ -233,8 +233,9 @@ Code version the session image ships.
   repeatable: no test depends on a cluster that already exists. Basis: Testcontainers' `k3s` module (v0.45.0) returns
   a kubeconfig and loads local images. Whether LINSTOR, the `/dev/fuse` device plugin and AppArmor run inside that k3s
   is not tested.
-- **7.11 DEFERRED: the look of the interface.** An artifact showing the whole UX and UI is made once everything else is
-  discussed; palette, type, light or dark are ruled on it.
+- **7.11 OPEN: the look of the interface.** Palette, type, light or dark are ruled on an artifact showing the whole UX
+  and UI. The first artifact was rejected ("just terrible"). For the palette, its Blueprint (navy, with a yellow accent
+  in dark and a blue one in light) "might be a good start".
 - **7.12 API.** "yes I want to use OpenAPI, zod, etc.": the web application's API is written first as an OpenAPI
   contract, and what `react.md` builds on it holds: the generated client and hooks, zod, React Hook Form, Problem
   Details errors, the CSRF header, shadcn/ui, react-i18next. The terminal stream is outside the contract.
@@ -247,3 +248,12 @@ Code version the session image ships.
   pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7).
 - **7.14 Up to date.** "Ensure the tooling is up to date": every tool and dependency, of the server and of the
   frontend, is at its latest stable version, checked on its registry, NEVER at the reference repository's pin.
+- **7.15 Easy to use, easy to read, on a phone too.** The interface "Needs to be easy to use, easy to read, needs to be
+  easy to use from the phone".
+- **7.16 Layout of the repository.** "we should have a platform web but also shared components under shared",
+  organised as the reference repository (1.5): how its code is organised and shared, how it uses Vite.
+  - READING: the web application lives in `platform-web/`, its frontend in `platform-web/web/`, and the code the
+    commands share in `shared/`, joined by a Go workspace, as that repository lays them out. That repository keeps no
+    frontend code in its shared folder: the components the pages share are `platform-web/web/src/components/`.
+- **7.17 The interface before the server.** The frontend is drawn first, on made-up data, with no tests and no TanStack
+  Query: "it's not the actual implementation server side yet so it's ok". Both come with the server (7.12).
