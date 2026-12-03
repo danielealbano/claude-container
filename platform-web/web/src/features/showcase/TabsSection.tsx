@@ -1,16 +1,33 @@
+import {
+  Archive,
+  Folder,
+  Plug,
+  Puzzle,
+  Settings,
+  Sparkles,
+  SquareTerminal,
+  Users,
+} from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Disclosure } from '@/components/Disclosure'
-import { DisclosureGroup } from '@/components/DisclosureGroup'
+import { Icon } from '@/components/Icon'
 import { Panel } from '@/components/Panel'
 import { SegmentedControl } from '@/components/SegmentedControl'
+import { StatusDot } from '@/components/StatusDot'
 import { TabAnchor } from '@/components/TabAnchor'
 import { TabNav } from '@/components/TabNav'
-import { Text } from '@/components/Text'
-import { UsageMeter } from '@/components/UsageMeter'
 
-const tabs = ['sessions', 'archived', 'files', 'tools', 'members'] as const
+const tabs = [
+  { name: 'sessions', icon: SquareTerminal },
+  { name: 'archived', icon: Archive },
+  { name: 'files', icon: Folder },
+  { name: 'mcp', icon: Plug },
+  { name: 'plugins', icon: Puzzle },
+  { name: 'skills', icon: Sparkles },
+  { name: 'members', icon: Users },
+  { name: 'settings', icon: Settings },
+] as const
 
 export function TabsSection() {
   const { t } = useTranslation()
@@ -20,11 +37,15 @@ export function TabsSection() {
       <TabNav label={t('showcase.tabs.nav')}>
         {tabs.map((tab) => (
           <TabAnchor
-            key={tab}
+            key={tab.name}
             href="#components"
-            data-status={tab === 'sessions' ? 'active' : undefined}
+            data-status={tab.name === 'sessions' ? 'active' : undefined}
           >
-            {t(`showcase.tabs.${tab}`)}
+            <Icon icon={tab.icon} size="sm" />
+            {t(`showcase.tabs.${tab.name}`)}
+            {tab.name === 'mcp' && (
+              <StatusDot tone="attention" label={t('showcase.tabs.asked')} />
+            )}
           </TabAnchor>
         ))}
       </TabNav>
@@ -37,22 +58,6 @@ export function TabsSection() {
           { value: 'home', label: t('showcase.tabs.home') },
         ]}
       />
-      <DisclosureGroup open={['usage']}>
-        <Disclosure
-          value="usage"
-          title={t('showcase.tabs.usage')}
-          summary={t('showcase.tabs.usageSummary')}
-        >
-          <UsageMeter label={t('showcase.meters.session')} fraction={0.12} />
-        </Disclosure>
-        <Disclosure
-          value="tasks"
-          title={t('showcase.tabs.tasks')}
-          summary={t('showcase.tabs.tasksSummary')}
-        >
-          <Text>{t('showcase.tabs.tasksText')}</Text>
-        </Disclosure>
-      </DisclosureGroup>
     </Panel>
   )
 }

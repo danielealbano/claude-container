@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
 
-import { PageFooter } from '@/components/PageFooter'
-
 interface AuthShellProps {
   brand: ReactNode
   actions?: ReactNode
@@ -18,7 +16,6 @@ export function AuthShell({ brand, actions, children }: AuthShellProps) {
       <main className="flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12 lg:px-10">
         {children}
       </main>
-      <PageFooter />
     </div>
   )
 }

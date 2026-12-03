@@ -34,7 +34,7 @@ export function Row({
         <div className="flex flex-wrap items-center gap-2">{trailing}</div>
       )}
       {children && (
-        <div className="flex basis-full flex-col gap-4">{children}</div>
+        <div className="flex min-w-0 basis-full flex-col gap-4">{children}</div>
       )}
     </div>
   )

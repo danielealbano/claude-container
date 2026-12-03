@@ -1,16 +1,13 @@
+import { Activity } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { RowLink } from '@/components/RowLink'
 import { SessionStateBadge } from '@/components/SessionStateBadge'
+import { Stat } from '@/components/Stat'
 import { Badge } from '@/components/ui/badge'
-import {
-  accountLabel,
-  countProcesses,
-  daysUntilArchive,
-} from '@/demo/selectors'
+import { daysUntilArchive, tasksOf } from '@/demo/selectors'
 import type { Session } from '@/demo/types'
-import { useAgo } from '@/hooks/useAgo'
-import { useDemo } from '@/hooks/useDemo'
+import { SessionStats } from '@/features/project/SessionStats'
 
 interface SessionRowProps {
   session: Session
@@ -18,24 +15,24 @@ interface SessionRowProps {
 
 export function SessionRow({ session }: SessionRowProps) {
   const { t } = useTranslation()
-  const { state } = useDemo()
-  const ago = useAgo()
-  const tasks = countProcesses(session.processes)
+  const tasks = tasksOf(session).length
   const days = daysUntilArchive(session)
   return (
     <RowLink
       to="/projects/$projectId/sessions/$sessionId"
       params={{ projectId: session.projectId, sessionId: session.id }}
       heading={session.name}
-      description={t('sessions.meta', {
-        folder: session.folder,
-        account: accountLabel(state, session.accountId),
-        when: ago(session.changedAt),
-      })}
+      description={<SessionStats session={session} />}
       meta={
         <>
           <SessionStateBadge state={session.state} />
-          {tasks > 0 && <Badge>{t('sessions.tasks', { count: tasks })}</Badge>}
+          {tasks > 0 && (
+            <Badge>
+              <Stat icon={Activity} label={t('sessions.tasksLabel')}>
+                {tasks}
+              </Stat>
+            </Badge>
+          )}
           {days !== null && (
             <Badge tone="attention">
               {t('sessions.archivesIn', { count: days })}

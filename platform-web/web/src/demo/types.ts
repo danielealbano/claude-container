@@ -34,7 +34,15 @@ export interface Process {
   minutes: number
   cpu: number
   memoryMb: number
+  task: boolean
   children: Process[]
+}
+
+export interface ContainerUse {
+  cpuUsed: number
+  cpuCap: number
+  memoryUsedGb: number
+  memoryCapGb: number
 }
 
 export interface Session {
@@ -46,17 +54,10 @@ export interface Session {
   state: SessionState
   context: number | null
   changedAt: string
+  container: ContainerUse | null
   processes: Process[]
   transcript: TerminalLine[]
-}
-
-export interface Container {
-  projectId: string
-  running: boolean
-  cpuUsed: number
-  cpuCap: number
-  memoryUsedGb: number
-  memoryCapGb: number
+  shell: TerminalLine[]
 }
 
 export type McpServerKind = 'remote' | 'command'
@@ -118,7 +119,6 @@ export interface DemoState {
   accounts: ClaudeAccount[]
   projects: Project[]
   sessions: Session[]
-  containers: Container[]
   mcpServers: McpServer[]
   plugins: Plugin[]
   skills: Skill[]
@@ -144,7 +144,6 @@ export type DemoAction =
   | { type: 'renameSession'; sessionId: string; name: string }
   | { type: 'restartSession'; sessionId: string }
   | { type: 'killProcess'; sessionId: string; pid: number }
-  | { type: 'stopContainer'; projectId: string }
   | { type: 'finishMcpSignIn'; serverId: string }
   | { type: 'signOutMcp'; serverId: string }
   | { type: 'saveMcpServer'; server: McpServer }

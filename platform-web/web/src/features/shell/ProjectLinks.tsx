@@ -1,30 +1,51 @@
-import { Folder } from 'lucide-react'
+import { Folder, Plus } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
+import { ButtonLink } from '@/components/ButtonLink'
+import { Icon } from '@/components/Icon'
+import { QuickMark } from '@/components/QuickMark'
+import { SharedMark } from '@/components/SharedMark'
 import { SidebarGroup } from '@/components/SidebarGroup'
 import { SidebarLink } from '@/components/SidebarLink'
 import { StatusDot } from '@/components/StatusDot'
-import { needsYou } from '@/demo/selectors'
-import type { Project } from '@/demo/types'
+import { isOwner, needsYou, ownedFirst } from '@/demo/selectors'
 import { useDemo } from '@/hooks/useDemo'
 
-interface ProjectLinksProps {
-  title: string
-  projects: Project[]
-}
-
-export function ProjectLinks({ title, projects }: ProjectLinksProps) {
+export function ProjectLinks() {
+  const { t } = useTranslation()
   const { state } = useDemo()
-  if (projects.length === 0) return null
   return (
-    <SidebarGroup title={title}>
-      {projects.map((project) => (
+    <SidebarGroup
+      title={t('nav.yours')}
+      action={
+        <ButtonLink
+          to="/projects/new"
+          variant="ghost"
+          size="iconSm"
+          aria-label={t('projects.new')}
+        >
+          <Icon icon={Plus} />
+        </ButtonLink>
+      }
+    >
+      {ownedFirst(state).map((project) => (
         <SidebarLink
           key={project.id}
           icon={Folder}
           to="/projects/$projectId"
           params={{ projectId: project.id }}
           trailing={
-            needsYou(state, project.id) && <StatusDot tone="attention" />
+            <>
+              {state.quickProjectId === project.id && (
+                <QuickMark label={t('projects.quickDefault')} />
+              )}
+              {!isOwner(state, project.id) && (
+                <SharedMark label={t('projects.shared')} />
+              )}
+              {needsYou(state, project.id) && (
+                <StatusDot tone="attention" label={t('needsYou.title')} />
+              )}
+            </>
           }
         >
           {project.name}

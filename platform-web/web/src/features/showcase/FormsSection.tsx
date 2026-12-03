@@ -84,7 +84,7 @@ export function FormsSection() {
       <DropZone
         label={t('showcase.forms.drop')}
         onFiles={(files) =>
-          notify(t('showcase.windows.uploaded', { count: files.length }))
+          notify(t('showcase.forms.uploaded', { count: files.length }))
         }
       />
     </Panel>

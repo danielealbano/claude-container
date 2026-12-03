@@ -28,7 +28,6 @@
   --color-term-dim: var(--term-dim);
   --color-term-live: var(--term-live);
   --color-term-attention: var(--term-attention);
-  --color-veil: var(--veil);
 
   --font-display: var(--type);
   --font-sans: var(--type);
@@ -127,7 +126,6 @@
     --term-dim: #94a3b8;
     --term-live: #7dd3fc;
     --term-attention: #f9d949;
-    --veil: #0f172a;
     color-scheme: light;
     font-synthesis: none;
   }
@@ -150,7 +148,6 @@
     --shade: #cbd5e1;
     --term-ground: #060a13;
     --term-raised: #0b1220;
-    --veil: #020617;
     color-scheme: dark;
   }
 

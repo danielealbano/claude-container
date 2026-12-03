@@ -1,10 +1,11 @@
-import { Trash2 } from 'lucide-react'
+import { Puzzle, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { ActionMenu } from '@/components/ActionMenu'
 import { DataState } from '@/components/DataState'
+import { Icon } from '@/components/Icon'
 import { Row } from '@/components/Row'
 import { RowList } from '@/components/RowList'
+import { Button } from '@/components/ui/button'
 import type { Plugin } from '@/demo/types'
 import { useDemo } from '@/hooks/useDemo'
 
@@ -27,22 +28,19 @@ export function PluginRows({ projectId, onRemove }: PluginRowsProps) {
         {plugins.map((plugin) => (
           <Row
             key={plugin.id}
+            leading={<Icon icon={Puzzle} className="text-ink-2" />}
             title={plugin.name}
             description={plugin.repository}
             trailing={
               onRemove && (
-                <ActionMenu
-                  label={t('tools.actionsFor', { name: plugin.name })}
-                  actions={[
-                    {
-                      id: 'remove',
-                      label: t('common.remove'),
-                      icon: Trash2,
-                      danger: true,
-                      onSelect: () => onRemove(plugin),
-                    },
-                  ]}
-                />
+                <Button
+                  size="sm"
+                  aria-label={t('tools.removeNamed', { name: plugin.name })}
+                  onClick={() => onRemove(plugin)}
+                >
+                  <Icon icon={Trash2} />
+                  {t('common.remove')}
+                </Button>
               )
             }
           />

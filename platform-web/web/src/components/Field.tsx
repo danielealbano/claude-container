@@ -6,15 +6,25 @@ import { Label } from '@/components/ui/label'
 interface FieldProps {
   id: string
   label: string
+  labelHidden?: boolean
   hint?: string
   error?: string
   children: ReactNode
 }
 
-export function Field({ id, label, hint, error, children }: FieldProps) {
+export function Field({
+  id,
+  label,
+  labelHidden = false,
+  hint,
+  error,
+  children,
+}: FieldProps) {
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
+      <Label htmlFor={id} className={labelHidden ? 'sr-only' : undefined}>
+        {label}
+      </Label>
       {children}
       {hint && !error && (
         <Text id={`${id}-hint`} size="small">

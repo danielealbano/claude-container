@@ -9,13 +9,12 @@ import { Text } from '@/components/Text'
 import { TextLink } from '@/components/TextLink'
 import { Button } from '@/components/ui/button'
 import {
-  accountLabel,
   archiveAfterDays,
   archivedSessions,
   remindDaysBefore,
 } from '@/demo/selectors'
 import type { Project, Session } from '@/demo/types'
-import { useAgo } from '@/hooks/useAgo'
+import { SessionStats } from '@/features/project/SessionStats'
 import { useDemo } from '@/hooks/useDemo'
 
 interface ArchivedTabProps {
@@ -26,7 +25,6 @@ export function ArchivedTab({ project }: ArchivedTabProps) {
   const { t } = useTranslation()
   const { state, dispatch } = useDemo()
   const navigate = useNavigate()
-  const ago = useAgo()
   const sessions = archivedSessions(state, project.id)
 
   function resume(session: Session) {
@@ -50,11 +48,7 @@ export function ArchivedTab({ project }: ArchivedTabProps) {
             <Row
               key={session.id}
               title={session.name}
-              description={t('sessions.meta', {
-                folder: session.folder,
-                account: accountLabel(state, session.accountId),
-                when: ago(session.changedAt),
-              })}
+              description={<SessionStats session={session} />}
               trailing={
                 <Button size="sm" onClick={() => resume(session)}>
                   {t('sessions.resume')}

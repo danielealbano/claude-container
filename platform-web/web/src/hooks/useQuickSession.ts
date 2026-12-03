@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
-import { demoNow } from '@/demo/time'
+import { newSession } from '@/demo/sessions'
 import { useDemo } from '@/hooks/useDemo'
 import { useNotify } from '@/hooks/useNotify'
 import { quickSessionName, uniqueSlug } from '@/lib/slug'
@@ -31,20 +31,13 @@ export function useQuickSession() {
     )
     dispatch({
       type: 'startSession',
-      session: {
+      session: newSession({
         id,
         projectId: project.id,
         name,
         folder: `${name}/`,
         accountId: account.id,
-        state: 'idle',
-        context: 0,
-        changedAt: demoNow,
-        processes: [],
-        transcript: [
-          { id: 'a', tone: 'dim', text: `~/projects/${project.id}/${name}` },
-        ],
-      },
+      }),
     })
     void navigate({
       to: '/projects/$projectId/sessions/$sessionId',

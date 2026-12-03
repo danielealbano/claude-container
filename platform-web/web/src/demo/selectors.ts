@@ -1,5 +1,11 @@
 import { daysSince } from '@/demo/time'
-import type { DemoState, FileEntry, Process, Session } from '@/demo/types'
+import type {
+  DemoState,
+  FileEntry,
+  Process,
+  Project,
+  Session,
+} from '@/demo/types'
 
 export const archiveAfterDays = 15
 export const remindDaysBefore = 3
@@ -35,6 +41,10 @@ export function countProcesses(processes: Process[]): number {
   )
 }
 
+export function tasksOf(session: Session): Process[] {
+  return session.processes.filter((process) => process.task)
+}
+
 export function accountLabel(state: DemoState, accountId: string): string {
   const account = state.accounts.find((entry) => entry.id === accountId)
   return account ? account.email : accountId
@@ -47,6 +57,13 @@ export function isOwner(state: DemoState, projectId: string): boolean {
       (member) => member.owner && member.email === state.user,
     ) ?? false
   )
+}
+
+export function ownedFirst(state: DemoState): Project[] {
+  return [
+    ...state.projects.filter((project) => isOwner(state, project.id)),
+    ...state.projects.filter((project) => !isOwner(state, project.id)),
+  ]
 }
 
 export function isMember(state: DemoState, projectId: string): boolean {

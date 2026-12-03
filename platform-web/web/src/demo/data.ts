@@ -28,8 +28,15 @@ function quiet(
     state,
     context,
     changedAt: minutesAgo(minutes),
+    container:
+      state === 'stopped'
+        ? null
+        : { cpuUsed: 0.1, cpuCap: 2, memoryUsedGb: 0.6, memoryCapGb: 4 },
     processes: [],
     transcript: [
+      { id: 'a', tone: 'dim', text: `~/projects/${projectId}/${folder}` },
+    ],
+    shell: [
       { id: 'a', tone: 'dim', text: `~/projects/${projectId}/${folder}` },
     ],
   }
@@ -122,6 +129,12 @@ export const startingState: DemoState = {
       state: 'working',
       context: 0.42,
       changedAt: minutesAgo(0),
+      container: {
+        cpuUsed: 0.6,
+        cpuCap: 2,
+        memoryUsedGb: 1.9,
+        memoryCapGb: 4,
+      },
       processes: [
         {
           pid: 412,
@@ -129,6 +142,7 @@ export const startingState: DemoState = {
           minutes: 2,
           cpu: 38,
           memoryMb: 310,
+          task: true,
           children: [
             {
               pid: 431,
@@ -136,6 +150,7 @@ export const startingState: DemoState = {
               minutes: 2,
               cpu: 36,
               memoryMb: 290,
+              task: false,
               children: [],
             },
           ],
@@ -146,8 +161,25 @@ export const startingState: DemoState = {
           minutes: 41,
           cpu: 1,
           memoryMb: 180,
+          task: true,
           children: [],
         },
+        {
+          pid: 388,
+          command: 'bash',
+          minutes: 12,
+          cpu: 0,
+          memoryMb: 6,
+          task: false,
+          children: [],
+        },
+      ],
+      shell: [
+        { id: 'a', tone: 'dim', text: '~/projects/billing-service/api' },
+        { id: 'b', tone: 'prompt', text: 'git status --short' },
+        { id: 'c', tone: 'ink', text: ' M internal/export/invoice.go' },
+        { id: 'd', tone: 'prompt', text: 'go build ./...' },
+        { id: 'e', tone: 'dim', text: '' },
       ],
       transcript: [
         { id: 'a', tone: 'dim', text: '~/projects/billing-service/api' },
@@ -197,7 +229,14 @@ export const startingState: DemoState = {
       state: 'needsYou',
       context: 0.71,
       changedAt: minutesAgo(12),
+      container: {
+        cpuUsed: 0.1,
+        cpuCap: 2,
+        memoryUsedGb: 0.7,
+        memoryCapGb: 4,
+      },
       processes: [],
+      shell: [{ id: 'a', tone: 'dim', text: '~/projects/billing-service/web' }],
       transcript: [
         { id: 'a', tone: 'dim', text: '~/projects/billing-service/web' },
         {
@@ -229,6 +268,12 @@ export const startingState: DemoState = {
       state: 'idle',
       context: 0.08,
       changedAt: minutesAgo(2 * hour),
+      container: {
+        cpuUsed: 0,
+        cpuCap: 2,
+        memoryUsedGb: 0.3,
+        memoryCapGb: 4,
+      },
       processes: [
         {
           pid: 98,
@@ -236,7 +281,15 @@ export const startingState: DemoState = {
           minutes: 120,
           cpu: 0,
           memoryMb: 22,
+          task: true,
           children: [],
+        },
+      ],
+      shell: [
+        {
+          id: 'a',
+          tone: 'dim',
+          text: '~/projects/billing-service/quicksession-20261203101544',
         },
       ],
       transcript: [
@@ -293,32 +346,6 @@ export const startingState: DemoState = {
       'idle',
       0.12,
     ),
-  ],
-  containers: [
-    {
-      projectId: 'billing-service',
-      running: true,
-      cpuUsed: 0.6,
-      cpuCap: 2,
-      memoryUsedGb: 1.9,
-      memoryCapGb: 4,
-    },
-    {
-      projectId: 'data-pipeline',
-      running: true,
-      cpuUsed: 0.1,
-      cpuCap: 2,
-      memoryUsedGb: 0.6,
-      memoryCapGb: 4,
-    },
-    {
-      projectId: 'website-redesign',
-      running: true,
-      cpuUsed: 0.2,
-      cpuCap: 2,
-      memoryUsedGb: 0.9,
-      memoryCapGb: 4,
-    },
   ],
   mcpServers: [
     {

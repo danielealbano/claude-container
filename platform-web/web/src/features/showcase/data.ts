@@ -11,9 +11,15 @@ export const sessionStates: SessionState[] = [
 
 export const sampleProject = 'billing-service'
 
-export const sampleMembers = ['ada', 'grace', 'linus']
-
-export const sampleProjects = ['billing-service', 'data-pipeline', 'mobile-app']
+export const sampleProjects: {
+  name: string
+  shared: boolean
+  active: boolean
+}[] = [
+  { name: 'billing-service', shared: false, active: true },
+  { name: 'data-pipeline', shared: false, active: false },
+  { name: 'mobile-app', shared: true, active: false },
+]
 
 export const sampleUser = 'ada@example.com'
 
@@ -21,12 +27,16 @@ export const sampleCommand = 'npm run dev'
 
 export const sampleAddress = 'https://mcp.example.com/mcp'
 
+export const sampleSession = 'fix-invoice-rounding'
+
+export const sampleFolder = 'api/'
+
 export const sampleSessions: {
   name: string
   state: SessionState
   folder: string
 }[] = [
-  { name: 'fix-invoice-rounding', state: 'working', folder: '/workspace/api' },
+  { name: sampleSession, state: 'working', folder: '/workspace/api' },
   { name: 'review-migration', state: 'needsYou', folder: '/workspace/db' },
   { name: 'update-readme', state: 'idle', folder: '/workspace' },
 ]

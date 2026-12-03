@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Row } from '@/components/Row'
@@ -10,9 +11,10 @@ import { useDemo } from '@/hooks/useDemo'
 interface ToolRowProps {
   toolId: ToolId
   onSignIn: () => void
+  children?: ReactNode
 }
 
-export function ToolRow({ toolId, onSignIn }: ToolRowProps) {
+export function ToolRow({ toolId, onSignIn, children }: ToolRowProps) {
   const { t } = useTranslation()
   const { state, dispatch } = useDemo()
   const signedIn =
@@ -46,6 +48,8 @@ export function ToolRow({ toolId, onSignIn }: ToolRowProps) {
           )}
         </>
       }
-    />
+    >
+      {children}
+    </Row>
   )
 }

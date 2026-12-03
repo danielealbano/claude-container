@@ -15,13 +15,24 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as AppAccountsRouteImport } from './routes/_app.accounts'
 import { Route as AppProjectsIndexRouteImport } from './routes/_app.projects.index'
 import { Route as AppProjectsProjectIdRouteImport } from './routes/_app.projects.$projectId'
+import { Route as AppProjectsNewRouteImport } from './routes/_app.projects.new'
 import { Route as AppProjectsProjectIdIndexRouteImport } from './routes/_app.projects.$projectId.index'
 import { Route as AppProjectsProjectIdArchivedRouteImport } from './routes/_app.projects.$projectId.archived'
 import { Route as AppProjectsProjectIdFilesRouteImport } from './routes/_app.projects.$projectId.files'
+import { Route as AppProjectsProjectIdMcpRouteImport } from './routes/_app.projects.$projectId.mcp'
 import { Route as AppProjectsProjectIdMembersRouteImport } from './routes/_app.projects.$projectId.members'
+import { Route as AppProjectsProjectIdPluginsRouteImport } from './routes/_app.projects.$projectId.plugins'
 import { Route as AppProjectsProjectIdSettingsRouteImport } from './routes/_app.projects.$projectId.settings'
-import { Route as AppProjectsProjectIdToolsRouteImport } from './routes/_app.projects.$projectId.tools'
+import { Route as AppProjectsProjectIdSkillsRouteImport } from './routes/_app.projects.$projectId.skills'
+import { Route as AppProjectsProjectIdNewSessionRouteImport } from './routes/_app.projects.$projectId_.new-session'
 import { Route as AppProjectsProjectIdSessionsSessionIdRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId'
+import { Route as AppProjectsProjectIdSessionsSessionIdIndexRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.index'
+import { Route as AppProjectsProjectIdSessionsSessionIdMcpRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.mcp'
+import { Route as AppProjectsProjectIdSessionsSessionIdPluginsRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.plugins'
+import { Route as AppProjectsProjectIdSessionsSessionIdProcessesRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.processes'
+import { Route as AppProjectsProjectIdSessionsSessionIdSkillsRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.skills'
+import { Route as AppProjectsProjectIdSessionsSessionIdTasksRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.tasks'
+import { Route as AppProjectsProjectIdSessionsSessionIdTerminalRouteImport } from './routes/_app.projects.$projectId_.sessions.$sessionId.terminal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +63,11 @@ const AppProjectsProjectIdRoute = AppProjectsProjectIdRouteImport.update({
   path: '/projects/$projectId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProjectsNewRoute = AppProjectsNewRouteImport.update({
+  id: '/projects/new',
+  path: '/projects/new',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProjectsProjectIdIndexRoute =
   AppProjectsProjectIdIndexRouteImport.update({
     id: '/',
@@ -70,10 +86,21 @@ const AppProjectsProjectIdFilesRoute =
     path: '/files',
     getParentRoute: () => AppProjectsProjectIdRoute,
   } as any)
+const AppProjectsProjectIdMcpRoute = AppProjectsProjectIdMcpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => AppProjectsProjectIdRoute,
+} as any)
 const AppProjectsProjectIdMembersRoute =
   AppProjectsProjectIdMembersRouteImport.update({
     id: '/members',
     path: '/members',
+    getParentRoute: () => AppProjectsProjectIdRoute,
+  } as any)
+const AppProjectsProjectIdPluginsRoute =
+  AppProjectsProjectIdPluginsRouteImport.update({
+    id: '/plugins',
+    path: '/plugins',
     getParentRoute: () => AppProjectsProjectIdRoute,
   } as any)
 const AppProjectsProjectIdSettingsRoute =
@@ -82,11 +109,17 @@ const AppProjectsProjectIdSettingsRoute =
     path: '/settings',
     getParentRoute: () => AppProjectsProjectIdRoute,
   } as any)
-const AppProjectsProjectIdToolsRoute =
-  AppProjectsProjectIdToolsRouteImport.update({
-    id: '/tools',
-    path: '/tools',
+const AppProjectsProjectIdSkillsRoute =
+  AppProjectsProjectIdSkillsRouteImport.update({
+    id: '/skills',
+    path: '/skills',
     getParentRoute: () => AppProjectsProjectIdRoute,
+  } as any)
+const AppProjectsProjectIdNewSessionRoute =
+  AppProjectsProjectIdNewSessionRouteImport.update({
+    id: '/projects/$projectId_/new-session',
+    path: '/projects/$projectId/new-session',
+    getParentRoute: () => AppRoute,
   } as any)
 const AppProjectsProjectIdSessionsSessionIdRoute =
   AppProjectsProjectIdSessionsSessionIdRouteImport.update({
@@ -94,33 +127,96 @@ const AppProjectsProjectIdSessionsSessionIdRoute =
     path: '/projects/$projectId/sessions/$sessionId',
     getParentRoute: () => AppRoute,
   } as any)
+const AppProjectsProjectIdSessionsSessionIdIndexRoute =
+  AppProjectsProjectIdSessionsSessionIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdMcpRoute =
+  AppProjectsProjectIdSessionsSessionIdMcpRouteImport.update({
+    id: '/mcp',
+    path: '/mcp',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdPluginsRoute =
+  AppProjectsProjectIdSessionsSessionIdPluginsRouteImport.update({
+    id: '/plugins',
+    path: '/plugins',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdProcessesRoute =
+  AppProjectsProjectIdSessionsSessionIdProcessesRouteImport.update({
+    id: '/processes',
+    path: '/processes',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdSkillsRoute =
+  AppProjectsProjectIdSessionsSessionIdSkillsRouteImport.update({
+    id: '/skills',
+    path: '/skills',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdTasksRoute =
+  AppProjectsProjectIdSessionsSessionIdTasksRouteImport.update({
+    id: '/tasks',
+    path: '/tasks',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
+const AppProjectsProjectIdSessionsSessionIdTerminalRoute =
+  AppProjectsProjectIdSessionsSessionIdTerminalRouteImport.update({
+    id: '/terminal',
+    path: '/terminal',
+    getParentRoute: () => AppProjectsProjectIdSessionsSessionIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
   '/accounts': typeof AppAccountsRoute
   '/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/projects/new': typeof AppProjectsNewRoute
   '/projects/': typeof AppProjectsIndexRoute
   '/projects/$projectId/archived': typeof AppProjectsProjectIdArchivedRoute
   '/projects/$projectId/files': typeof AppProjectsProjectIdFilesRoute
+  '/projects/$projectId/mcp': typeof AppProjectsProjectIdMcpRoute
   '/projects/$projectId/members': typeof AppProjectsProjectIdMembersRoute
+  '/projects/$projectId/plugins': typeof AppProjectsProjectIdPluginsRoute
   '/projects/$projectId/settings': typeof AppProjectsProjectIdSettingsRoute
-  '/projects/$projectId/tools': typeof AppProjectsProjectIdToolsRoute
+  '/projects/$projectId/skills': typeof AppProjectsProjectIdSkillsRoute
+  '/projects/$projectId/new-session': typeof AppProjectsProjectIdNewSessionRoute
   '/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
-  '/projects/$projectId/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdRoute
+  '/projects/$projectId/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdRouteWithChildren
+  '/projects/$projectId/sessions/$sessionId/mcp': typeof AppProjectsProjectIdSessionsSessionIdMcpRoute
+  '/projects/$projectId/sessions/$sessionId/plugins': typeof AppProjectsProjectIdSessionsSessionIdPluginsRoute
+  '/projects/$projectId/sessions/$sessionId/processes': typeof AppProjectsProjectIdSessionsSessionIdProcessesRoute
+  '/projects/$projectId/sessions/$sessionId/skills': typeof AppProjectsProjectIdSessionsSessionIdSkillsRoute
+  '/projects/$projectId/sessions/$sessionId/tasks': typeof AppProjectsProjectIdSessionsSessionIdTasksRoute
+  '/projects/$projectId/sessions/$sessionId/terminal': typeof AppProjectsProjectIdSessionsSessionIdTerminalRoute
+  '/projects/$projectId/sessions/$sessionId/': typeof AppProjectsProjectIdSessionsSessionIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sign-in': typeof SignInRoute
   '/accounts': typeof AppAccountsRoute
+  '/projects/new': typeof AppProjectsNewRoute
   '/projects': typeof AppProjectsIndexRoute
   '/projects/$projectId/archived': typeof AppProjectsProjectIdArchivedRoute
   '/projects/$projectId/files': typeof AppProjectsProjectIdFilesRoute
+  '/projects/$projectId/mcp': typeof AppProjectsProjectIdMcpRoute
   '/projects/$projectId/members': typeof AppProjectsProjectIdMembersRoute
+  '/projects/$projectId/plugins': typeof AppProjectsProjectIdPluginsRoute
   '/projects/$projectId/settings': typeof AppProjectsProjectIdSettingsRoute
-  '/projects/$projectId/tools': typeof AppProjectsProjectIdToolsRoute
+  '/projects/$projectId/skills': typeof AppProjectsProjectIdSkillsRoute
+  '/projects/$projectId/new-session': typeof AppProjectsProjectIdNewSessionRoute
   '/projects/$projectId': typeof AppProjectsProjectIdIndexRoute
-  '/projects/$projectId/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdRoute
+  '/projects/$projectId/sessions/$sessionId/mcp': typeof AppProjectsProjectIdSessionsSessionIdMcpRoute
+  '/projects/$projectId/sessions/$sessionId/plugins': typeof AppProjectsProjectIdSessionsSessionIdPluginsRoute
+  '/projects/$projectId/sessions/$sessionId/processes': typeof AppProjectsProjectIdSessionsSessionIdProcessesRoute
+  '/projects/$projectId/sessions/$sessionId/skills': typeof AppProjectsProjectIdSessionsSessionIdSkillsRoute
+  '/projects/$projectId/sessions/$sessionId/tasks': typeof AppProjectsProjectIdSessionsSessionIdTasksRoute
+  '/projects/$projectId/sessions/$sessionId/terminal': typeof AppProjectsProjectIdSessionsSessionIdTerminalRoute
+  '/projects/$projectId/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -129,14 +225,25 @@ export interface FileRoutesById {
   '/sign-in': typeof SignInRoute
   '/_app/accounts': typeof AppAccountsRoute
   '/_app/projects/$projectId': typeof AppProjectsProjectIdRouteWithChildren
+  '/_app/projects/new': typeof AppProjectsNewRoute
   '/_app/projects/': typeof AppProjectsIndexRoute
   '/_app/projects/$projectId/archived': typeof AppProjectsProjectIdArchivedRoute
   '/_app/projects/$projectId/files': typeof AppProjectsProjectIdFilesRoute
+  '/_app/projects/$projectId/mcp': typeof AppProjectsProjectIdMcpRoute
   '/_app/projects/$projectId/members': typeof AppProjectsProjectIdMembersRoute
+  '/_app/projects/$projectId/plugins': typeof AppProjectsProjectIdPluginsRoute
   '/_app/projects/$projectId/settings': typeof AppProjectsProjectIdSettingsRoute
-  '/_app/projects/$projectId/tools': typeof AppProjectsProjectIdToolsRoute
+  '/_app/projects/$projectId/skills': typeof AppProjectsProjectIdSkillsRoute
+  '/_app/projects/$projectId_/new-session': typeof AppProjectsProjectIdNewSessionRoute
   '/_app/projects/$projectId/': typeof AppProjectsProjectIdIndexRoute
-  '/_app/projects/$projectId_/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdRoute
+  '/_app/projects/$projectId_/sessions/$sessionId': typeof AppProjectsProjectIdSessionsSessionIdRouteWithChildren
+  '/_app/projects/$projectId_/sessions/$sessionId/mcp': typeof AppProjectsProjectIdSessionsSessionIdMcpRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/plugins': typeof AppProjectsProjectIdSessionsSessionIdPluginsRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/processes': typeof AppProjectsProjectIdSessionsSessionIdProcessesRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/skills': typeof AppProjectsProjectIdSessionsSessionIdSkillsRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/tasks': typeof AppProjectsProjectIdSessionsSessionIdTasksRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/terminal': typeof AppProjectsProjectIdSessionsSessionIdTerminalRoute
+  '/_app/projects/$projectId_/sessions/$sessionId/': typeof AppProjectsProjectIdSessionsSessionIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -145,26 +252,47 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/accounts'
     | '/projects/$projectId'
+    | '/projects/new'
     | '/projects/'
     | '/projects/$projectId/archived'
     | '/projects/$projectId/files'
+    | '/projects/$projectId/mcp'
     | '/projects/$projectId/members'
+    | '/projects/$projectId/plugins'
     | '/projects/$projectId/settings'
-    | '/projects/$projectId/tools'
+    | '/projects/$projectId/skills'
+    | '/projects/$projectId/new-session'
     | '/projects/$projectId/'
     | '/projects/$projectId/sessions/$sessionId'
+    | '/projects/$projectId/sessions/$sessionId/mcp'
+    | '/projects/$projectId/sessions/$sessionId/plugins'
+    | '/projects/$projectId/sessions/$sessionId/processes'
+    | '/projects/$projectId/sessions/$sessionId/skills'
+    | '/projects/$projectId/sessions/$sessionId/tasks'
+    | '/projects/$projectId/sessions/$sessionId/terminal'
+    | '/projects/$projectId/sessions/$sessionId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/sign-in'
     | '/accounts'
+    | '/projects/new'
     | '/projects'
     | '/projects/$projectId/archived'
     | '/projects/$projectId/files'
+    | '/projects/$projectId/mcp'
     | '/projects/$projectId/members'
+    | '/projects/$projectId/plugins'
     | '/projects/$projectId/settings'
-    | '/projects/$projectId/tools'
+    | '/projects/$projectId/skills'
+    | '/projects/$projectId/new-session'
     | '/projects/$projectId'
+    | '/projects/$projectId/sessions/$sessionId/mcp'
+    | '/projects/$projectId/sessions/$sessionId/plugins'
+    | '/projects/$projectId/sessions/$sessionId/processes'
+    | '/projects/$projectId/sessions/$sessionId/skills'
+    | '/projects/$projectId/sessions/$sessionId/tasks'
+    | '/projects/$projectId/sessions/$sessionId/terminal'
     | '/projects/$projectId/sessions/$sessionId'
   id:
     | '__root__'
@@ -173,14 +301,25 @@ export interface FileRouteTypes {
     | '/sign-in'
     | '/_app/accounts'
     | '/_app/projects/$projectId'
+    | '/_app/projects/new'
     | '/_app/projects/'
     | '/_app/projects/$projectId/archived'
     | '/_app/projects/$projectId/files'
+    | '/_app/projects/$projectId/mcp'
     | '/_app/projects/$projectId/members'
+    | '/_app/projects/$projectId/plugins'
     | '/_app/projects/$projectId/settings'
-    | '/_app/projects/$projectId/tools'
+    | '/_app/projects/$projectId/skills'
+    | '/_app/projects/$projectId_/new-session'
     | '/_app/projects/$projectId/'
     | '/_app/projects/$projectId_/sessions/$sessionId'
+    | '/_app/projects/$projectId_/sessions/$sessionId/mcp'
+    | '/_app/projects/$projectId_/sessions/$sessionId/plugins'
+    | '/_app/projects/$projectId_/sessions/$sessionId/processes'
+    | '/_app/projects/$projectId_/sessions/$sessionId/skills'
+    | '/_app/projects/$projectId_/sessions/$sessionId/tasks'
+    | '/_app/projects/$projectId_/sessions/$sessionId/terminal'
+    | '/_app/projects/$projectId_/sessions/$sessionId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -233,6 +372,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/projects/new': {
+      id: '/_app/projects/new'
+      path: '/projects/new'
+      fullPath: '/projects/new'
+      preLoaderRoute: typeof AppProjectsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/projects/$projectId/': {
       id: '/_app/projects/$projectId/'
       path: '/'
@@ -254,11 +400,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectIdFilesRouteImport
       parentRoute: typeof AppProjectsProjectIdRoute
     }
+    '/_app/projects/$projectId/mcp': {
+      id: '/_app/projects/$projectId/mcp'
+      path: '/mcp'
+      fullPath: '/projects/$projectId/mcp'
+      preLoaderRoute: typeof AppProjectsProjectIdMcpRouteImport
+      parentRoute: typeof AppProjectsProjectIdRoute
+    }
     '/_app/projects/$projectId/members': {
       id: '/_app/projects/$projectId/members'
       path: '/members'
       fullPath: '/projects/$projectId/members'
       preLoaderRoute: typeof AppProjectsProjectIdMembersRouteImport
+      parentRoute: typeof AppProjectsProjectIdRoute
+    }
+    '/_app/projects/$projectId/plugins': {
+      id: '/_app/projects/$projectId/plugins'
+      path: '/plugins'
+      fullPath: '/projects/$projectId/plugins'
+      preLoaderRoute: typeof AppProjectsProjectIdPluginsRouteImport
       parentRoute: typeof AppProjectsProjectIdRoute
     }
     '/_app/projects/$projectId/settings': {
@@ -268,12 +428,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectIdSettingsRouteImport
       parentRoute: typeof AppProjectsProjectIdRoute
     }
-    '/_app/projects/$projectId/tools': {
-      id: '/_app/projects/$projectId/tools'
-      path: '/tools'
-      fullPath: '/projects/$projectId/tools'
-      preLoaderRoute: typeof AppProjectsProjectIdToolsRouteImport
+    '/_app/projects/$projectId/skills': {
+      id: '/_app/projects/$projectId/skills'
+      path: '/skills'
+      fullPath: '/projects/$projectId/skills'
+      preLoaderRoute: typeof AppProjectsProjectIdSkillsRouteImport
       parentRoute: typeof AppProjectsProjectIdRoute
+    }
+    '/_app/projects/$projectId_/new-session': {
+      id: '/_app/projects/$projectId_/new-session'
+      path: '/projects/$projectId/new-session'
+      fullPath: '/projects/$projectId/new-session'
+      preLoaderRoute: typeof AppProjectsProjectIdNewSessionRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/projects/$projectId_/sessions/$sessionId': {
       id: '/_app/projects/$projectId_/sessions/$sessionId'
@@ -282,43 +449,133 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/projects/$projectId_/sessions/$sessionId/': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/'
+      path: '/'
+      fullPath: '/projects/$projectId/sessions/$sessionId/'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdIndexRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/mcp': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/mcp'
+      path: '/mcp'
+      fullPath: '/projects/$projectId/sessions/$sessionId/mcp'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdMcpRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/plugins': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/plugins'
+      path: '/plugins'
+      fullPath: '/projects/$projectId/sessions/$sessionId/plugins'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdPluginsRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/processes': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/processes'
+      path: '/processes'
+      fullPath: '/projects/$projectId/sessions/$sessionId/processes'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdProcessesRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/skills': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/skills'
+      path: '/skills'
+      fullPath: '/projects/$projectId/sessions/$sessionId/skills'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdSkillsRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/tasks': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/tasks'
+      path: '/tasks'
+      fullPath: '/projects/$projectId/sessions/$sessionId/tasks'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdTasksRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
+    '/_app/projects/$projectId_/sessions/$sessionId/terminal': {
+      id: '/_app/projects/$projectId_/sessions/$sessionId/terminal'
+      path: '/terminal'
+      fullPath: '/projects/$projectId/sessions/$sessionId/terminal'
+      preLoaderRoute: typeof AppProjectsProjectIdSessionsSessionIdTerminalRouteImport
+      parentRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+    }
   }
 }
 
 interface AppProjectsProjectIdRouteChildren {
   AppProjectsProjectIdArchivedRoute: typeof AppProjectsProjectIdArchivedRoute
   AppProjectsProjectIdFilesRoute: typeof AppProjectsProjectIdFilesRoute
+  AppProjectsProjectIdMcpRoute: typeof AppProjectsProjectIdMcpRoute
   AppProjectsProjectIdMembersRoute: typeof AppProjectsProjectIdMembersRoute
+  AppProjectsProjectIdPluginsRoute: typeof AppProjectsProjectIdPluginsRoute
   AppProjectsProjectIdSettingsRoute: typeof AppProjectsProjectIdSettingsRoute
-  AppProjectsProjectIdToolsRoute: typeof AppProjectsProjectIdToolsRoute
+  AppProjectsProjectIdSkillsRoute: typeof AppProjectsProjectIdSkillsRoute
   AppProjectsProjectIdIndexRoute: typeof AppProjectsProjectIdIndexRoute
 }
 
 const AppProjectsProjectIdRouteChildren: AppProjectsProjectIdRouteChildren = {
   AppProjectsProjectIdArchivedRoute: AppProjectsProjectIdArchivedRoute,
   AppProjectsProjectIdFilesRoute: AppProjectsProjectIdFilesRoute,
+  AppProjectsProjectIdMcpRoute: AppProjectsProjectIdMcpRoute,
   AppProjectsProjectIdMembersRoute: AppProjectsProjectIdMembersRoute,
+  AppProjectsProjectIdPluginsRoute: AppProjectsProjectIdPluginsRoute,
   AppProjectsProjectIdSettingsRoute: AppProjectsProjectIdSettingsRoute,
-  AppProjectsProjectIdToolsRoute: AppProjectsProjectIdToolsRoute,
+  AppProjectsProjectIdSkillsRoute: AppProjectsProjectIdSkillsRoute,
   AppProjectsProjectIdIndexRoute: AppProjectsProjectIdIndexRoute,
 }
 
 const AppProjectsProjectIdRouteWithChildren =
   AppProjectsProjectIdRoute._addFileChildren(AppProjectsProjectIdRouteChildren)
 
+interface AppProjectsProjectIdSessionsSessionIdRouteChildren {
+  AppProjectsProjectIdSessionsSessionIdMcpRoute: typeof AppProjectsProjectIdSessionsSessionIdMcpRoute
+  AppProjectsProjectIdSessionsSessionIdPluginsRoute: typeof AppProjectsProjectIdSessionsSessionIdPluginsRoute
+  AppProjectsProjectIdSessionsSessionIdProcessesRoute: typeof AppProjectsProjectIdSessionsSessionIdProcessesRoute
+  AppProjectsProjectIdSessionsSessionIdSkillsRoute: typeof AppProjectsProjectIdSessionsSessionIdSkillsRoute
+  AppProjectsProjectIdSessionsSessionIdTasksRoute: typeof AppProjectsProjectIdSessionsSessionIdTasksRoute
+  AppProjectsProjectIdSessionsSessionIdTerminalRoute: typeof AppProjectsProjectIdSessionsSessionIdTerminalRoute
+  AppProjectsProjectIdSessionsSessionIdIndexRoute: typeof AppProjectsProjectIdSessionsSessionIdIndexRoute
+}
+
+const AppProjectsProjectIdSessionsSessionIdRouteChildren: AppProjectsProjectIdSessionsSessionIdRouteChildren =
+  {
+    AppProjectsProjectIdSessionsSessionIdMcpRoute:
+      AppProjectsProjectIdSessionsSessionIdMcpRoute,
+    AppProjectsProjectIdSessionsSessionIdPluginsRoute:
+      AppProjectsProjectIdSessionsSessionIdPluginsRoute,
+    AppProjectsProjectIdSessionsSessionIdProcessesRoute:
+      AppProjectsProjectIdSessionsSessionIdProcessesRoute,
+    AppProjectsProjectIdSessionsSessionIdSkillsRoute:
+      AppProjectsProjectIdSessionsSessionIdSkillsRoute,
+    AppProjectsProjectIdSessionsSessionIdTasksRoute:
+      AppProjectsProjectIdSessionsSessionIdTasksRoute,
+    AppProjectsProjectIdSessionsSessionIdTerminalRoute:
+      AppProjectsProjectIdSessionsSessionIdTerminalRoute,
+    AppProjectsProjectIdSessionsSessionIdIndexRoute:
+      AppProjectsProjectIdSessionsSessionIdIndexRoute,
+  }
+
+const AppProjectsProjectIdSessionsSessionIdRouteWithChildren =
+  AppProjectsProjectIdSessionsSessionIdRoute._addFileChildren(
+    AppProjectsProjectIdSessionsSessionIdRouteChildren,
+  )
+
 interface AppRouteChildren {
   AppAccountsRoute: typeof AppAccountsRoute
   AppProjectsProjectIdRoute: typeof AppProjectsProjectIdRouteWithChildren
+  AppProjectsNewRoute: typeof AppProjectsNewRoute
   AppProjectsIndexRoute: typeof AppProjectsIndexRoute
-  AppProjectsProjectIdSessionsSessionIdRoute: typeof AppProjectsProjectIdSessionsSessionIdRoute
+  AppProjectsProjectIdNewSessionRoute: typeof AppProjectsProjectIdNewSessionRoute
+  AppProjectsProjectIdSessionsSessionIdRoute: typeof AppProjectsProjectIdSessionsSessionIdRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppAccountsRoute: AppAccountsRoute,
   AppProjectsProjectIdRoute: AppProjectsProjectIdRouteWithChildren,
+  AppProjectsNewRoute: AppProjectsNewRoute,
   AppProjectsIndexRoute: AppProjectsIndexRoute,
+  AppProjectsProjectIdNewSessionRoute: AppProjectsProjectIdNewSessionRoute,
   AppProjectsProjectIdSessionsSessionIdRoute:
-    AppProjectsProjectIdSessionsSessionIdRoute,
+    AppProjectsProjectIdSessionsSessionIdRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

@@ -1,29 +1,32 @@
-import { Folder, FolderOpen, LayoutGrid, Plus, UserRound } from 'lucide-react'
+import { Folder, FolderOpen, Plus, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { AccountAnchor } from '@/components/AccountAnchor'
+import { AnchorButton } from '@/components/AnchorButton'
 import { AppShell } from '@/components/AppShell'
 import { BottomBar } from '@/components/BottomBar'
 import { BottomNavAnchor } from '@/components/BottomNavAnchor'
 import { Icon } from '@/components/Icon'
 import { ModeSwitch } from '@/components/ModeSwitch'
 import { PageHeader } from '@/components/PageHeader'
+import { QuickMark } from '@/components/QuickMark'
+import { SharedMark } from '@/components/SharedMark'
 import { Sidebar } from '@/components/Sidebar'
 import { SidebarAnchor } from '@/components/SidebarAnchor'
 import { SidebarGroup } from '@/components/SidebarGroup'
-import { Text } from '@/components/Text'
 import { TopBar } from '@/components/TopBar'
 import { Button } from '@/components/ui/button'
 import { Wordmark } from '@/components/Wordmark'
 import { ButtonsSection } from '@/features/showcase/ButtonsSection'
 import { sampleProjects, sampleUser } from '@/features/showcase/data'
 import { FormsSection } from '@/features/showcase/FormsSection'
+import { HeaderSection } from '@/features/showcase/HeaderSection'
 import { ListsSection } from '@/features/showcase/ListsSection'
 import { MetersSection } from '@/features/showcase/MetersSection'
 import { StatusSection } from '@/features/showcase/StatusSection'
 import { TabsSection } from '@/features/showcase/TabsSection'
 import { TerminalSection } from '@/features/showcase/TerminalSection'
 import { TypeSection } from '@/features/showcase/TypeSection'
-import { WindowsSection } from '@/features/showcase/WindowsSection'
 
 export function ShowcasePage() {
   const { t } = useTranslation()
@@ -40,39 +43,50 @@ export function ShowcasePage() {
             </Button>
           }
           footer={
-            <>
-              <ModeSwitch variant="row" />
-              <Text size="small" tone="faint" className="truncate px-5 py-2">
-                {sampleUser}
-              </Text>
-            </>
+            <AccountAnchor
+              href="#components"
+              name={sampleUser}
+              caption={t('showcase.nav.accountCaption')}
+            />
           }
         >
-          <SidebarAnchor
-            icon={LayoutGrid}
-            href="#components"
-            data-status="active"
+          <SidebarGroup
+            title={t('showcase.nav.yourProjects')}
+            action={
+              <AnchorButton
+                href="#components"
+                variant="ghost"
+                size="iconSm"
+                aria-label={t('showcase.nav.newProject')}
+              >
+                <Icon icon={Plus} />
+              </AnchorButton>
+            }
           >
-            {t('showcase.nav.components')}
-          </SidebarAnchor>
-          <SidebarAnchor icon={FolderOpen} href="#components">
-            {t('showcase.nav.projects')}
-          </SidebarAnchor>
-          <SidebarAnchor icon={UserRound} href="#components">
-            {t('showcase.nav.accounts')}
-          </SidebarAnchor>
-          <SidebarGroup title={t('showcase.nav.yourProjects')}>
             {sampleProjects.map((project) => (
-              <SidebarAnchor key={project} icon={Folder} href="#components">
-                {project}
+              <SidebarAnchor
+                key={project.name}
+                icon={Folder}
+                href="#components"
+                data-status={project.active ? 'active' : undefined}
+                trailing={
+                  <>
+                    {project.active && (
+                      <QuickMark label={t('showcase.nav.quickDefault')} />
+                    )}
+                    {project.shared && (
+                      <SharedMark label={t('showcase.nav.shared')} />
+                    )}
+                  </>
+                }
+              >
+                {project.name}
               </SidebarAnchor>
             ))}
           </SidebarGroup>
         </Sidebar>
       }
-      header={
-        <TopBar brand={<Wordmark />} actions={<ModeSwitch variant="icon" />} />
-      }
+      header={<TopBar brand={<Wordmark />} />}
       bottom={
         <BottomBar label={t('showcase.nav.main')}>
           <BottomNavAnchor
@@ -86,13 +100,14 @@ export function ShowcasePage() {
             {t('showcase.nav.quick')}
           </BottomNavAnchor>
           <BottomNavAnchor icon={UserRound} href="#components">
-            {t('showcase.nav.accounts')}
+            {t('showcase.nav.account')}
           </BottomNavAnchor>
         </BottomBar>
       }
     >
       <PageHeader
         title={t('showcase.title')}
+        titleAction={<ModeSwitch />}
         description={t('showcase.description')}
       />
       <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
@@ -101,8 +116,8 @@ export function ShowcasePage() {
         <StatusSection />
         <ListsSection />
         <TabsSection />
-        <WindowsSection />
         <FormsSection />
+        <HeaderSection />
         <TypeSection />
         <TerminalSection />
       </div>

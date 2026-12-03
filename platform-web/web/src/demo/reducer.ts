@@ -1,3 +1,4 @@
+import { startingContainer } from '@/demo/sessions'
 import { demoNow } from '@/demo/time'
 import type {
   DemoAction,
@@ -48,9 +49,6 @@ function withoutProject(state: DemoState, projectId: string): DemoState {
     sessions: state.sessions.filter(
       (session) => session.projectId !== projectId,
     ),
-    containers: state.containers.filter(
-      (container) => container.projectId !== projectId,
-    ),
     mcpServers: state.mcpServers.filter(
       (server) => server.projectId !== projectId,
     ),
@@ -76,32 +74,6 @@ function mapSession(
       session.id === sessionId ? change(session) : session,
     ),
   }
-}
-
-function setContainerRunning(
-  state: DemoState,
-  projectId: string,
-  running: boolean,
-): DemoState['containers'] {
-  const known = state.containers.some(
-    (container) => container.projectId === projectId,
-  )
-  if (!known) {
-    return [
-      ...state.containers,
-      {
-        projectId,
-        running,
-        cpuUsed: 0.1,
-        cpuCap: 2,
-        memoryUsedGb: 0.4,
-        memoryCapGb: 4,
-      },
-    ]
-  }
-  return state.containers.map((container) =>
-    container.projectId === projectId ? { ...container, running } : container,
-  )
 }
 
 export function demoReducer(state: DemoState, action: DemoAction): DemoState {
@@ -177,7 +149,6 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
       return {
         ...state,
         sessions: [action.session, ...state.sessions],
-        containers: setContainerRunning(state, action.session.projectId, true),
         projects: state.projects.map((project) =>
           project.id === action.session.projectId &&
           !project.folders.includes(action.session.folder)
@@ -193,24 +164,16 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
         ...session,
         state: 'stopped',
         context: null,
+        container: null,
         processes: [],
       }))
-    case 'resumeSession': {
-      const resumed = state.sessions.find(
-        (session) => session.id === action.sessionId,
-      )
-      const next = mapSession(state, action.sessionId, (session) => ({
+    case 'resumeSession':
+      return mapSession(state, action.sessionId, (session) => ({
         ...session,
         state: 'idle',
         changedAt: demoNow,
+        container: startingContainer,
       }))
-      return resumed
-        ? {
-            ...next,
-            containers: setContainerRunning(next, resumed.projectId, true),
-          }
-        : next
-    }
     case 'renameSession':
       return mapSession(state, action.sessionId, (session) => ({
         ...session,
@@ -220,23 +183,13 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
       return mapSession(state, action.sessionId, (session) => ({
         ...session,
         state: 'idle',
-        processes: [],
+        processes: session.processes.filter((process) => !process.task),
       }))
     case 'killProcess':
       return mapSession(state, action.sessionId, (session) => ({
         ...session,
         processes: withoutProcess(session.processes, action.pid),
       }))
-    case 'stopContainer':
-      return {
-        ...state,
-        containers: setContainerRunning(state, action.projectId, false),
-        sessions: state.sessions.map((session) =>
-          session.projectId === action.projectId
-            ? { ...session, state: 'stopped', context: null, processes: [] }
-            : session,
-        ),
-      }
     case 'finishMcpSignIn':
       return {
         ...state,

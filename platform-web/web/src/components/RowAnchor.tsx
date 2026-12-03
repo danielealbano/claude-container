@@ -9,6 +9,7 @@ interface RowAnchorProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   ref?: Ref<HTMLAnchorElement>
   leading?: ReactNode
   heading: ReactNode
+  mark?: ReactNode
   description?: ReactNode
   meta?: ReactNode
   trailing?: ReactNode
@@ -17,6 +18,7 @@ interface RowAnchorProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 export function RowAnchor({
   leading,
   heading,
+  mark,
   description,
   meta,
   trailing,
@@ -33,9 +35,17 @@ export function RowAnchor({
     >
       {leading && <span className="flex shrink-0 items-center">{leading}</span>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <Text as="span" tone="default" weight="strong" className="break-words">
-          {heading}
-        </Text>
+        <span className="flex items-center gap-2">
+          <Text
+            as="span"
+            tone="default"
+            weight="strong"
+            className="min-w-0 break-words"
+          >
+            {heading}
+          </Text>
+          {mark}
+        </span>
         {description && (
           <Text as="span" size="small" className="break-words">
             {description}

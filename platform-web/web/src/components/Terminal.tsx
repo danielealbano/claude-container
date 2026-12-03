@@ -30,6 +30,7 @@ interface TerminalProps {
   status?: ReactNode
   lines: TerminalLine[]
   cursor?: boolean
+  prompt?: string
   keys?: ReactNode
   className?: string
 }
@@ -40,15 +41,16 @@ export function Terminal({
   status,
   lines,
   cursor = true,
+  prompt = '>',
   keys,
   className,
 }: TerminalProps) {
   return (
-    <div className={cn('relative min-w-0', className)}>
+    <div className={cn('relative flex min-w-0 flex-col', className)}>
       <Halftone />
       <section
         aria-label={label}
-        className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-edge border-2 border-line-strong bg-term-ground"
+        className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-edge border-2 border-line-strong bg-term-ground"
       >
         <header className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-term-line bg-term-raised px-3 py-2 font-mono text-term text-term-dim">
           <Icon icon={SquareTerminal} className="text-term-live" />
@@ -60,7 +62,7 @@ export function Terminal({
             <div key={line.id} className={lineVariants({ tone: line.tone })}>
               {line.tone === 'prompt' && (
                 <span aria-hidden="true" className="mr-2 text-term-live">
-                  &gt;
+                  {prompt}
                 </span>
               )}
               {line.text}
@@ -69,7 +71,7 @@ export function Terminal({
           {cursor && (
             <div className="text-term-ink">
               <span aria-hidden="true" className="mr-2 text-term-live">
-                &gt;
+                {prompt}
               </span>
               <span
                 aria-hidden="true"

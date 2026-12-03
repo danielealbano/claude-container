@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Columns } from '@/components/Columns'
@@ -12,9 +13,10 @@ import { useDemo } from '@/hooks/useDemo'
 interface AccountRowProps {
   account: ClaudeAccount
   onLogIn: () => void
+  children?: ReactNode
 }
 
-export function AccountRow({ account, onLogIn }: AccountRowProps) {
+export function AccountRow({ account, onLogIn, children }: AccountRowProps) {
   const { t } = useTranslation()
   const { dispatch } = useDemo()
   return (
@@ -50,14 +52,17 @@ export function AccountRow({ account, onLogIn }: AccountRowProps) {
     >
       <Columns>
         <UsageMeter
+          size="sm"
           label={t('accounts.week')}
           fraction={account.loggedIn ? account.weekUsage : null}
         />
         <UsageMeter
+          size="sm"
           label={t('accounts.fable')}
           fraction={account.loggedIn ? account.fableUsage : null}
         />
       </Columns>
+      {children}
     </Row>
   )
 }

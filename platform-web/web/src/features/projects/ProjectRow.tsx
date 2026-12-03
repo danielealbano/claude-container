@@ -1,10 +1,12 @@
-import { Folder } from 'lucide-react'
+import { Folder, Link2, SquareTerminal, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from '@/components/Icon'
+import { QuickMark } from '@/components/QuickMark'
 import { RowLink } from '@/components/RowLink'
 import { SessionStateBadge } from '@/components/SessionStateBadge'
-import { Tag } from '@/components/Tag'
+import { Stat } from '@/components/Stat'
+import { StatList } from '@/components/StatList'
 import { activeSessions, isOwner } from '@/demo/selectors'
 import type { Project, SessionState } from '@/demo/types'
 import { useDemo } from '@/hooks/useDemo'
@@ -23,29 +25,35 @@ export function ProjectRow({ project }: ProjectRowProps) {
   const states = shownStates.filter((shown) =>
     sessions.some((session) => session.state === shown),
   )
-  const quick = state.quickProjectId === project.id
   return (
     <RowLink
       to="/projects/$projectId"
       params={{ projectId: project.id }}
       leading={<Icon icon={Folder} size="lg" className="text-ink-2" />}
       heading={project.name}
-      description={t('projects.meta', {
-        owner: isOwner(state, project.id)
-          ? t('projects.ownerYou')
-          : t('projects.owner', { owner: owner?.email }),
-        members: t('project.members', { count: project.members.length }),
-        sessions: t('projects.sessions', { count: sessions.length }),
-      })}
-      meta={
-        (states.length > 0 || quick) && (
-          <>
-            {states.map((shown) => (
-              <SessionStateBadge key={shown} state={shown} />
-            ))}
-            {quick && <Tag>{t('projects.quickDefault')}</Tag>}
-          </>
+      mark={
+        state.quickProjectId === project.id && (
+          <QuickMark label={t('projects.quickDefault')} />
         )
+      }
+      description={
+        <StatList>
+          {!isOwner(state, project.id) && (
+            <Stat icon={Link2} label={t('projects.sharedBy')}>
+              {owner?.email}
+            </Stat>
+          )}
+          <Stat icon={Users} label={t('projects.membersLabel')}>
+            {project.members.length}
+          </Stat>
+          <Stat icon={SquareTerminal} label={t('projects.sessionsLabel')}>
+            {sessions.length}
+          </Stat>
+        </StatList>
+      }
+      meta={
+        states.length > 0 &&
+        states.map((shown) => <SessionStateBadge key={shown} state={shown} />)
       }
     />
   )

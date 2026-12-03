@@ -1,46 +1,45 @@
 import { Plus } from 'lucide-react'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { ButtonLink } from '@/components/ButtonLink'
+import { DataState } from '@/components/DataState'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
-import { Button } from '@/components/ui/button'
-import { isOwner } from '@/demo/selectors'
+import { Panel } from '@/components/Panel'
+import { RowList } from '@/components/RowList'
+import { ownedFirst } from '@/demo/selectors'
 import { NeedsYouPanel } from '@/features/projects/NeedsYouPanel'
-import { NewProjectDialog } from '@/features/projects/NewProjectDialog'
-import { ProjectList } from '@/features/projects/ProjectList'
+import { ProjectRow } from '@/features/projects/ProjectRow'
 import { useDemo } from '@/hooks/useDemo'
 
 export function ProjectsPage() {
   const { t } = useTranslation()
   const { state } = useDemo()
-  const [creating, setCreating] = useState(false)
-  const yours = state.projects.filter((project) => isOwner(state, project.id))
-  const shared = state.projects.filter((project) => !isOwner(state, project.id))
+  const projects = ownedFirst(state)
   return (
     <>
       <PageHeader
         title={t('projects.title')}
         description={t('projects.description')}
         actions={
-          <Button variant="primary" onClick={() => setCreating(true)}>
+          <ButtonLink to="/projects/new" variant="primary">
             <Icon icon={Plus} />
             {t('projects.new')}
-          </Button>
+          </ButtonLink>
         }
       />
       <NeedsYouPanel />
-      <ProjectList
-        title={t('projects.yours')}
-        projects={yours}
-        empty={t('projects.yoursEmpty')}
-      />
-      <ProjectList
-        title={t('projects.shared')}
-        projects={shared}
-        empty={t('projects.sharedEmpty')}
-      />
-      <NewProjectDialog open={creating} onOpenChange={setCreating} />
+      <Panel title={t('projects.yours')} gap="none">
+        <DataState
+          empty={projects.length === 0 ? t('projects.empty') : undefined}
+        >
+          <RowList>
+            {projects.map((project) => (
+              <ProjectRow key={project.id} project={project} />
+            ))}
+          </RowList>
+        </DataState>
+      </Panel>
     </>
   )
 }
