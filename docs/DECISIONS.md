@@ -35,10 +35,11 @@ Code version the session image ships.
 - **1.8 DEFERRED: test with a real Claude login.** A successful token refresh, Remote Control and a completed MCP
   sign-in have not gone through the virtual credentials file (6.3), every test having used a made-up login. "not now,
   later".
-- **1.9 Licence.** "agpl v3 or newer": `AGPL-3.0-or-later`. `LICENSE` holds the text of version 3, the README states
-  "or any later version", and a package file that asks for a licence names `AGPL-3.0-or-later`. Source files carry no
-  licence header (`agent.md`: no comments). Whatever is copied in from the reference repository (1.5) is published
-  under this licence. OPEN: the copyright holder; no notice names one.
+- **1.9 Licence.** AGPL 3.0 or later (`AGPL-3.0-or-later`); the copyright holder is Daniele Salvatore Albano. `LICENSE`
+  holds the text of version 3; the README carries the copyright line and the licence's standard notice, which says "or
+  (at your option) any later version"; a package file that asks for a licence names `AGPL-3.0-or-later`. Source files
+  carry no licence header (`agent.md`: no comments). Whatever is copied in from the reference repository (1.5) is
+  published under this licence.
 
 ## 2. Product
 
@@ -168,7 +169,9 @@ Code version the session image ships.
 - **6.7 Git.** Authentication happens inside the session, never in the web application: Git Credential Manager with the
   user's own accounts, "not other manual magic stuff". OPEN: the sign-in flow in a container with no browser. Git
   Credential Manager's browser flow needs a GUI and offers the device code there; Microsoft recommends that tenants
-  block the device code flow.
+  block the device code flow. OPEN too: where it keeps the credentials. On Linux it has no default store; its
+  documentation lists `plaintext` (which it labels unsecure), `cache` (memory only), `gpg` with `pass`, and
+  `secretservice` (which needs a desktop session).
 
 ## 7. Architecture
 
@@ -216,5 +219,6 @@ Code version the session image ships.
   server's tooling is named by that repository's project rule file: Go with the `toolchain` directive, `kong`, `.env`
   through `godotenv` then the environment, `echo/v5`, `oapi-codegen` for the server and `orval` for the web client from
   one `api/openapi.yaml`, RFC 9457 Problem Details, `log/slog` in JSON; golangci-lint, govulncheck, GoReleaser and air
-  pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7). "just ensure it's up to date": each is
-  added at its latest stable version, NEVER at the reference's pin.
+  pinned by the `Makefile` into `.bin/`. Not taken: PostgreSQL and GORM (7.7).
+- **7.14 Up to date.** "Ensure the tooling is up to date": every tool and dependency, of the server and of the
+  frontend, is at its latest stable version, checked on its registry, NEVER at the reference repository's pin.
