@@ -176,14 +176,13 @@ Code version the session image ships.
   - A real browser inside the container is rejected: people would sign in again, without their password manager.
   - MCP sign-ins MUST work: "that's not optional". Pasting back the address of the page the browser could not reach is
     accepted, provided the system knows that an address was requested at all.
-  - PROPOSED: the session image sets a command of ours as `BROWSER`. It passes every address a tool asks to open to
-    the web application, which shows it to the user as a link; when the address redirects to localhost, the page asks
-    for the address pasted back and the command requests it inside the container. An MCP server is signed in from the
+  - The session image sets a command of ours as `BROWSER`. It passes every address a tool asks to open to the web
+    application, which shows it to the user as a link; when the address redirects to localhost, the page asks for the
+    address pasted back and the command requests it inside the container. An MCP server is signed in from the
     project's page (`claude mcp login <name>`); a tool that never asks for a browser is signed in from an accounts
     page, in a terminal.
-  - OPEN: where Git Credential Manager keeps its credentials. On Linux it has no default store: its documentation
-    lists `plaintext`, which it labels unsecure, `cache`, memory only, `gpg` with `pass`, and `secretservice`, which
-    needs a desktop session.
+  - Git Credential Manager keeps its credentials in its `plaintext` store, on the user's volume: "plaintext store is
+    fine". It labels that store unsecure; its memory-only store would ask again after every restart.
   - Basis (each tool run in a terminal with an empty home and no display): Git Credential Manager 2.6.1 for GitHub
     prints a link and a code with `--device` and refuses `--browser` ("requires a desktop session"). `az` 2.91.0 falls
     back to the device code when it finds no browser; with `BROWSER` set it hands that command a sign-in address whose

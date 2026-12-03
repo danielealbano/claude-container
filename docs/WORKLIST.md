@@ -9,7 +9,6 @@ yet (7.5).
 
 | Entry | Needed before |
 |---|---|
-| 6.7 the PROPOSED `BROWSER` command and sign-in pages confirmed or corrected; where Git Credential Manager keeps its credentials | items 4, 5, 8 and 11 |
 | 7.11 the look of the interface, ruled on the UX and UI artifact made once the rest is discussed | item 6 |
 
 ## Work
