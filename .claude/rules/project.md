@@ -17,6 +17,8 @@ exists yet: `docs/WORKLIST.md` orders the work.
 - **WORK ON `main`** (`docs/DECISIONS.md` 1.6): commit and push on `main` directly; NO branches at the moment. SACRED.
 - **NO PLANS, FOR NOW** (`docs/DECISIONS.md` 1.7): `development_pipeline.md` is dormant; discuss, then implement
   directly, with the item of `docs/WORKLIST.md` as guideline. SACRED.
+- **TOOLING UP TO DATE** (`docs/DECISIONS.md` 7.14): every tool and dependency is at its latest stable version, checked
+  on its registry in the same turn it is added or raised, NEVER copied from the reference repository's pins. SACRED.
 - **THE REPOSITORY IS PUBLIC** (`docs/DECISIONS.md` 1.6): NOTHING private goes into a file or a commit: no local path, no
   name of a private repository or of a company, no address, no secret.
 - **THE CLI IS AN EXTERNAL SYSTEM** (`agent.md` §1bis): every behaviour of the Claude Code CLI the design relies on is a
