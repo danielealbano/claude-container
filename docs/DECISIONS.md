@@ -71,7 +71,9 @@ Code version the session image ships.
   Each session receives them through the CLI's launch flags `--add-dir`, `--mcp-config` and `--plugin-dir`. A member's
   change reaches the others immediately, with no approval; the interface lists a project's plugins, skills and MCP
   servers. A changed MCP server needs the session restarted. That a member can make commands run in other members'
-  sessions is wanted and accepted (1.2).
+  sessions is wanted and accepted (1.2). Where they are managed: "no clue if they should be manageable per session,
+  especially because they are shared per project so they should probably be there and in this tab just have the auth
+  for the MCP" (7.18).
 - **4.4 Credentials are never at project level.** "There is no shared credentials, only shared projects": every
   credential is at user level (6).
 - **4.5 Quick sessions.** A project can be marked as the default for quick sessions. "New quick session" starts a
@@ -93,8 +95,11 @@ Code version the session image ships.
 - **5.4 Terminal.** The web application holds ONE attachment per session (`claude attach <id>` through exec) and fans it
   out to every page showing that session. Basis: a terminal opened through exec is tested on Docker and Podman (7.3);
   `claude attach` through it, shown on several pages at once, is not tested yet.
-- **5.5 Users never share a container.** One container per user and project. Users share projects, folders and files;
-  sessions are always separate and tied to the user's account, login and MCP sign-ins.
+- **5.5 One container per session.** "there is a container per session AND NOT a container for ALL the sessions in a
+  project". Users never share a container. Users share projects, folders and files; sessions are always separate and
+  tied to the user's account, login and MCP sign-ins.
+  - OPEN: how the web application tells which container runs which session. `claude agents --json` lists every session
+    of the Claude home (5.14), and the sessions of one user, project and account share that home (6.6).
 - **5.6 Claude accounts.** A user has several. Starting a session in a project, the user picks one of them; sessions
   under different accounts may run at the same time in one project.
 - **5.7 Names.** A session is named at start (`claude --bg --name`) and renamed with `/rename`. The same name is the
@@ -105,8 +110,8 @@ Code version the session image ships.
 - **5.9 Restarting Claude Code loses nothing**: checkouts, files, chats and scratch data live on volumes, never in the
   container (6.6).
 - **5.10 Running tasks and processes.** The interface shows whether a session has tasks running, since a restart kills
-  them. The user can kill a task Claude runs and can list and kill the processes of a container, to free a stuck
-  session. The processes are listed through exec as a tree under each session's `claude` process and killed
+  them. The user can kill a task Claude runs and can list and kill the processes of the session's container, to free a
+  stuck session. The processes are listed through exec as a tree under the session's `claude` process and killed
   as the normal user; what is not a separate process is stopped with `/tasks` inside the session or with
   `claude stop <id>` and `claude respawn <id>`. Basis: no file lists a session's tasks one by one; a command Claude runs
   is a child process of that session's `claude` process, and killing it by process id reports the task as failed.
@@ -123,11 +128,14 @@ Code version the session image ships.
 - **5.15 Archiving.** A session whose chat "hasn't been modified for at least 15 days" is collected and counts as
   archived. A tab lists the archived sessions, read from the session folders with the chats. A reminder goes out "3
   days before", and the user can turn it off. The measure is the modification time of the chat file; archived
-  is computed, never stored, and nothing is deleted; the container is removed once all its sessions are archived; the
+  is computed, never stored, and nothing is deleted; the container of an archived session is removed; the
   reminder is an email; the switch turns off the reminder, not the archiving.
 - **5.16 The daily pass.** The web application's own daily pass does the collecting and the reminders: through exec
-  when the user's container runs, through a short-lived container on the user's volume otherwise. No job scheduled by
+  when a container of the user runs, through a short-lived container on the user's volume otherwise. No job scheduled by
   the container provider.
+- **5.17 A terminal beside Claude Code.** A session has "a double logic where you can run command via the terminal (it
+  should be a sort of persistent session via an exec)".
+  - OPEN: how that shell stays open between two visits of the page; 5.1 rules tmux out for the sessions.
 
 ## 6. Credentials
 
@@ -161,7 +169,8 @@ Code version the session image ships.
     where AppArmor is on, the pods need a profile that allows the mount, containerd's default having `deny mount`; the
     Pod Security "baseline" level cannot be enforced on the namespace of the session pods.
 - **6.5 MCP sign-ins are credentials**: kept on the user's volume, separately per project, so the same MCP server in
-  another project asks for a new sign-in.
+  another project asks for a new sign-in. The state of a sign-in is "always read from disk because it might change any
+  point in time".
 - **6.6 Volumes.** What is under the home folder (for example `~/.secrets`) lives on a home volume per user; scratch
   data lives on the project volume. One Claude home per project, user and Claude account, on the user's
   volume; the CLI's temp folder (`CLAUDE_CODE_TMPDIR`) in a per-user subfolder of the project volume, its sockets being
@@ -273,3 +282,20 @@ Code version the session image ships.
     frontend code in its shared folder: the components the pages share are `platform-web/web/src/components/`.
 - **7.17 The interface before the server.** The frontend is drawn first, on made-up data, with no tests and no TanStack
   Query: "it's not the actual implementation server side yet so it's ok". Both come with the server (7.12).
+- **7.18 The screens.** Rulings on the interface artifact.
+  - The side bar. Entries for the projects page and the accounts page "make absolutely no sense, the projects is
+    literally below with "your projects", so just add an add icon on the right of your projects". Shared projects
+    "should be in the list of your projects with just a link icon of some kind". "the account with the avatar should be
+    in the bottom of the bar, when clicked there should be the accounts screen with the preferences, settings, whatever
+    the stuff we need".
+  - No initials of the members under a project's name: "I have no clue what the letters in the rounded squares are",
+    "they make no sense".
+  - "We don't need to explain what a container is".
+  - The session "must be MUCH MUCH MUCH more compact". It has tabs "like for the project itself": a terminal (5.17),
+    "claude code itself", "the list of processes with the ability of terminating them", "a tab with the tasks that
+    claude code is running", and MCP servers, plugins and skills, each in "its own tab" (4.3). "the context / this week
+    / fable this week and so on should be compact". "the cpu, memory and space of the project of a session should be
+    integrated in the header of the session".
+  - "no modals they are crap and unusable".
+    - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page.
+  - No footer with the name, the link to the source code and the licence: "remove it".

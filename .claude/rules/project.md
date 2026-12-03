@@ -48,7 +48,7 @@ The numbers name entries of `docs/DECISIONS.md`.
 | API | an OpenAPI contract written first; the Go server and the web client generated from it (7.12) |
 | Frontend | Vite, React, Tailwind, TanStack Query and Router, Lucide, in `platform-web/web/` (7.16), embedded in the web application; set up as the reference repository's frontend (7.1, 1.5); NO tests and NO TanStack Query until the server exists (7.17) |
 | Sessions | the Claude Code CLI, unmodified, as background sessions with Remote Control (2.2, 5.1, 5.8) |
-| Containers | one per user and project, through a provider: Kubernetes, Docker, Podman (5.5, 7.3) |
+| Containers | one per session, through a provider: Kubernetes, Docker, Podman (5.5, 7.3) |
 | Storage | a volume per user and per project, through a provider: `directory-local`, `directory-k8s`, `lvm-k8s` (6.6, 7.4) |
 | Data | no database: the volumes and their metadata (7.7) |
 | Credentials | at user level only; `.credentials.json` served by the FUSE server inside the session container (4.4, 6.3, 6.4) |

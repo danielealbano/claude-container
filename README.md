@@ -1,7 +1,7 @@
 # claude-container
 
 A web application wrapped around the Claude Code CLI. Colleagues sign in, open a shared project and work in Claude Code
-sessions from the browser: each session in a terminal, each user in a container of their own.
+sessions from the browser: each session in a terminal and in a container of its own.
 
 **Status: design.** The only code so far is the interface, drawn on made-up data in `platform-web/web/`. What is decided
 is in [`docs/DECISIONS.md`](docs/DECISIONS.md); the work to do, in order, is in [`docs/WORKLIST.md`](docs/WORKLIST.md).
@@ -24,10 +24,10 @@ The members of a project share its files, skills, MCP servers and plugins, with 
 
 ## How it works
 
-- The Claude Code CLI runs unmodified, as background sessions, in one container per user and project. Nothing a session
-  needs lives in the container: checkouts, chats and scratch data are on volumes, so a restart loses nothing.
+- The Claude Code CLI runs unmodified, as background sessions, in one container per session. Nothing a session needs
+  lives in the container: checkouts, chats and scratch data are on volumes, so a restart loses nothing.
 - The web application keeps no list of sessions and has no database. It asks the container runtime for the containers
-  and each container for its sessions; the volumes and their metadata are the only record.
+  and each container for its session; the volumes and their metadata are the only record.
 - Containers and volumes go through providers: Kubernetes, Docker and Podman for the containers; plain directories, or
   LVM volumes through LINSTOR, for the storage.
 - Credentials belong to the user, never to a project. A small FUSE server inside each session container builds Claude
