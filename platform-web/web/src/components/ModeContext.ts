@@ -1,10 +1,11 @@
 import { createContext } from 'react'
 
-import type { Mode } from '@/lib/mode'
+import type { Mode, Theme } from '@/lib/mode'
 
 export interface ModeContextValue {
+  theme: Theme
   mode: Mode
-  setMode: (mode: Mode) => void
+  setTheme: (theme: Theme) => void
 }
 
 export const ModeContext = createContext<ModeContextValue | null>(null)

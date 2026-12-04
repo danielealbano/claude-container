@@ -6,13 +6,13 @@ import { useMode } from '@/hooks/useMode'
 
 export function ModeSwitch() {
   const { t } = useTranslation()
-  const { mode, setMode } = useMode()
+  const { mode, setTheme } = useMode()
   const next = mode === 'dark' ? 'light' : 'dark'
   return (
     <IconButton
       icon={next === 'dark' ? Moon : Sun}
       label={t(`mode.${next}`)}
-      onClick={() => setMode(next)}
+      onClick={() => setTheme(next)}
     />
   )
 }

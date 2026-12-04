@@ -11,6 +11,7 @@ import { SelectField } from '@/components/SelectField'
 import { SwitchField } from '@/components/SwitchField'
 import { TextAreaField } from '@/components/TextAreaField'
 import { TextField } from '@/components/TextField'
+import { ThemeField } from '@/components/ThemeField'
 import { UploadButton } from '@/components/UploadButton'
 import {
   defaultAccount,
@@ -77,6 +78,7 @@ export function FormsSection() {
         checked={remind}
         onCheckedChange={setRemind}
       />
+      <ThemeField />
       <ChoiceCards
         legend={t('showcase.forms.kind')}
         value={kind}

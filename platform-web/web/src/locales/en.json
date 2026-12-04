@@ -38,6 +38,12 @@
     "dark": "Dark mode",
     "light": "Light mode"
   },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "system": "System",
+    "dark": "Dark"
+  },
   "nav": {
     "main": "Main",
     "projects": "Projects",

@@ -11,6 +11,7 @@ import { RowList } from '@/components/RowList'
 import { Split } from '@/components/Split'
 import { SwitchField } from '@/components/SwitchField'
 import { Text } from '@/components/Text'
+import { ThemeField } from '@/components/ThemeField'
 import { Button } from '@/components/ui/button'
 import { remindDaysBefore } from '@/demo/selectors'
 import { AccountRow } from '@/features/accounts/AccountRow'
@@ -23,13 +24,11 @@ import {
 import { SignInTerminal } from '@/features/accounts/SignInTerminal'
 import { ToolRow } from '@/features/accounts/ToolRow'
 import { useDemo } from '@/hooks/useDemo'
-import { useMode } from '@/hooks/useMode'
 import { uniqueSlug } from '@/lib/slug'
 
 export function AccountsPage() {
   const { t } = useTranslation()
   const { state, dispatch } = useDemo()
-  const { mode, setMode } = useMode()
   const [target, setTarget] = useState<SignInTarget | null>(null)
   const close = () => setTarget(null)
 
@@ -145,11 +144,7 @@ export function AccountsPage() {
         }
         aside={
           <Panel title={t('accounts.preferences')}>
-            <SwitchField
-              label={t('mode.dark')}
-              checked={mode === 'dark'}
-              onCheckedChange={(dark) => setMode(dark ? 'dark' : 'light')}
-            />
+            <ThemeField />
             <SwitchField
               label={t('accounts.remind', { count: remindDaysBefore })}
               checked={state.remind}

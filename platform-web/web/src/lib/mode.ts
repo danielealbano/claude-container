@@ -2,36 +2,58 @@ export const modes = ['dark', 'light'] as const
 
 export type Mode = (typeof modes)[number]
 
+export const themes = ['light', 'system', 'dark'] as const
+
+export type Theme = (typeof themes)[number]
+
 const storageKey = 'claude-container-mode'
 
-function viewerMode(): Mode {
+const lightViewer = '(prefers-color-scheme: light)'
+
+export function viewerMode(): Mode {
   const theme = document.documentElement.dataset.theme
   if (theme === 'dark' || theme === 'light') return theme
-  return window.matchMedia('(prefers-color-scheme: light)').matches
-    ? 'light'
-    : 'dark'
+  return window.matchMedia(lightViewer).matches ? 'light' : 'dark'
 }
 
-function rememberedMode(): Mode | undefined {
-  try {
-    const stored = window.localStorage.getItem(storageKey)
-    return modes.find((mode) => mode === stored)
-  } catch {
-    return undefined
+export function watchViewerMode(onChange: () => void) {
+  const query = window.matchMedia(lightViewer)
+  const observer = new MutationObserver(onChange)
+  query.addEventListener('change', onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  })
+  return () => {
+    query.removeEventListener('change', onChange)
+    observer.disconnect()
   }
 }
 
+export function startingTheme(): Theme {
+  try {
+    const stored = window.localStorage.getItem(storageKey)
+    return themes.find((theme) => theme === stored) ?? 'system'
+  } catch {
+    return 'system'
+  }
+}
+
+export function modeOf(theme: Theme, viewer: Mode): Mode {
+  return theme === 'system' ? viewer : theme
+}
+
 export function startingMode(): Mode {
-  return rememberedMode() ?? viewerMode()
+  return modeOf(startingTheme(), viewerMode())
 }
 
 export function applyMode(mode: Mode) {
   document.documentElement.dataset.mode = mode
 }
 
-export function rememberMode(mode: Mode) {
+export function rememberTheme(theme: Theme) {
   try {
-    window.localStorage.setItem(storageKey, mode)
+    window.localStorage.setItem(storageKey, theme)
   } catch {
     return
   }
