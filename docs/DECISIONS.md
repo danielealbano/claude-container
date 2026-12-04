@@ -57,8 +57,10 @@ Code version the session image ships.
     `cache_creation_input_tokens` is the context in use. Basis: the CLI's status line page
     (`code.claude.com/docs/en/statusline`, read on 2026-12-04) gives the same sum as the "tokens currently in the
     context window"; 190 of the 200 chat files of 5.18 hold such a reply, the other 10 no reply at all. The size of the
-    model's window, which a percentage needs, is not in the chat file. The `tokens` of `jobs/<id>/state.json` (5.3) is
-    another figure: it matched the chat file in none of 5 sessions.
+    model's window, which a percentage needs, is not in the chat file but in the CLI's cached list of models
+    (`cache/model-catalog/` in the Claude home, `max_input_tokens` per model): the model of the last reply was found
+    there, with one size, for 58 of 58 chats. The `tokens` of `jobs/<id>/state.json` (5.3) is another figure: it
+    matched the chat file in none of 5 sessions.
   - OPEN: where weekly usage and Fable usage are read from. No file found so far holds them: `stats-cache.json` counts
     tokens per day and model, not the share of the plan. The same page documents the weekly percentage handed to a
     status line command (`rate_limits.seven_day`), with no figure per model; whether that command runs for a
