@@ -39,7 +39,8 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Radius**: `edge` alone.
 - **Shadow**: dotted, to the right and below, the SAME on boxes (`Halftone`) and on buttons (the `edge-dots` utility).
   NO `shadow-*`.
-- **Mode**: `data-mode` on the root element with the `dark:` variant; `src/lib/mode.ts` reads and remembers it.
+- **Mode**: `data-mode` on the root element with the `dark:` variant. The user picks a theme, light, system or dark
+  (7.18, `ThemeField`); `src/lib/mode.ts` remembers the theme and gives the mode, system following the device.
 
 ## 3) Components
 
@@ -64,6 +65,8 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **No explanations** (7.18): a page and a box carry NO text under the title that explains them, a field NO hint, a
   choice and a switch NO line under their label, a box NO note at its bottom. What the user acts on stays: the
   instructions of a sign-in step, the message of the modal, an empty list, an error, a notice.
+- **A choice among a few** in a row of settings is `SegmentedField`: the label, then a `SegmentedControl`, which goes
+  under the label where the row is narrow. A yes or no is `SwitchField`.
 - **Icons to choose** (4.1): `IconField` shows the chosen icon and opens `IconPicker` under it, in the form:
   `SearchField`, the groups (`SegmentedControl` with `iconsOnly`) and the icons of one group (`ToggleGroup` of
   `ToggleTile`: one tab stop, the arrows move between the icons). The set is `src/lib/iconSet.ts`; the names and the
