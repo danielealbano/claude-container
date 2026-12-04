@@ -28,6 +28,9 @@
   --color-term-dim: var(--term-dim);
   --color-term-live: var(--term-live);
   --color-term-attention: var(--term-attention);
+  --color-code-keyword: var(--code-keyword);
+  --color-code-string: var(--code-string);
+  --color-code-value: var(--code-value);
 
   --font-display: var(--type);
   --font-sans: var(--type);
@@ -126,6 +129,9 @@
     --term-dim: #94a3b8;
     --term-live: #7dd3fc;
     --term-attention: #f9d949;
+    --code-keyword: #1d4ed8;
+    --code-string: #15803d;
+    --code-value: #6d28d9;
     color-scheme: light;
     font-synthesis: none;
   }
@@ -148,6 +154,9 @@
     --shade: #cbd5e1;
     --term-ground: #060a13;
     --term-raised: #0b1220;
+    --code-keyword: #7dd3fc;
+    --code-string: #86efac;
+    --code-value: #c4b5fd;
     color-scheme: dark;
   }
 

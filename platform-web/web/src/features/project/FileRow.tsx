@@ -46,7 +46,7 @@ export function FileRow({ projectId, place, path, entry }: FileRowProps) {
         params={{ projectId }}
         search={filesSearch(place, path, entry.name)}
         resetScroll={false}
-        leading={<FileIcon name={entry.name} />}
+        leading={<FileIcon name={entry.name} text={entry.text} />}
         heading={entry.name}
         description={description}
       />

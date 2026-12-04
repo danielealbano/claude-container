@@ -1,6 +1,7 @@
 import {
   File,
   FileCode,
+  FileCodeCorner,
   FilePenLine,
   FileSpreadsheet,
   FileText,
@@ -19,14 +20,16 @@ const icons: Record<FileKind, LucideIcon> = {
   word: FilePenLine,
   excel: FileSpreadsheet,
   powerpoint: Presentation,
+  text: FileCodeCorner,
 }
 
 interface FileIconProps {
   name: string
+  text?: boolean
 }
 
-export function FileIcon({ name }: FileIconProps) {
-  const kind = fileKindOf(name)
+export function FileIcon({ name, text }: FileIconProps) {
+  const kind = fileKindOf(name, text)
   return (
     <Icon
       icon={kind ? icons[kind] : File}

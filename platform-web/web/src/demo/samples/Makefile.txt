@@ -1,0 +1,12 @@
+.PHONY: build test lint
+
+BIN := bin/billing-api
+
+build:
+	go build -o $(BIN) ./cmd/api
+
+test:
+	go test ./... -race -count=1
+
+lint:
+	golangci-lint run ./...

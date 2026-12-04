@@ -40,17 +40,19 @@ export function FileList({ project, place, segments, entries }: FileListProps) {
 
   function addUploads(uploads: Upload[]) {
     if (!entries || uploads.length === 0) return
-    dispatch({
-      type: 'addFiles',
-      place,
-      projectId: project.id,
-      path: segments,
-      entries: entriesOfUploads(uploads, demoNow),
+    void entriesOfUploads(uploads, demoNow).then((added) => {
+      dispatch({
+        type: 'addFiles',
+        place,
+        projectId: project.id,
+        path: segments,
+        entries: added,
+      })
+      const files = uploads.filter((upload) => upload.file).length
+      notify(
+        files > 0 ? t('files.added', { count: files }) : t('files.folderAdded'),
+      )
     })
-    const files = uploads.filter((upload) => upload.file).length
-    notify(
-      files > 0 ? t('files.added', { count: files }) : t('files.folderAdded'),
-    )
   }
 
   return (

@@ -1,6 +1,7 @@
 import type { FileEntry } from '@/demo/types'
 import { fileKindOf, type FileSource, isOfficeKind } from '@/lib/fileKinds'
 import { formatBytes } from '@/lib/format'
+import { isTextBlob } from '@/lib/textSniff'
 import { uniqueSlug } from '@/lib/slug'
 import type { Upload } from '@/lib/uploads'
 
@@ -40,13 +41,18 @@ export function mergeEntries(
   }, entries)
 }
 
-function branchOf(upload: Upload, changedAt: string): FileEntry | null {
+function branchOf(
+  upload: Upload,
+  changedAt: string,
+  text: boolean,
+): FileEntry | null {
   const leaf: FileEntry | null = upload.file && {
     id: '',
     name: upload.file.name,
     size: formatBytes(upload.file.size),
     changedAt,
     blob: upload.file,
+    text,
   }
   return upload.path.reduceRight<FileEntry | null>(
     (inner, name) => ({
@@ -60,18 +66,23 @@ function branchOf(upload: Upload, changedAt: string): FileEntry | null {
   )
 }
 
-export function entriesOfUploads(
+export async function entriesOfUploads(
   uploads: Upload[],
   changedAt: string,
-): FileEntry[] {
-  return uploads.reduce<FileEntry[]>((entries, upload) => {
-    const branch = branchOf(upload, changedAt)
+): Promise<FileEntry[]> {
+  const texts = await Promise.all(
+    uploads.map((upload) =>
+      upload.file ? isTextBlob(upload.file).catch(() => false) : false,
+    ),
+  )
+  return uploads.reduce<FileEntry[]>((entries, upload, index) => {
+    const branch = branchOf(upload, changedAt, texts[index] ?? false)
     return branch ? mergeEntries(entries, [branch]) : entries
   }, [])
 }
 
 export function fileSourceOf(entry: FileEntry): FileSource | null {
-  const kind = fileKindOf(entry.name)
+  const kind = fileKindOf(entry.name, entry.text)
   if (!kind) return null
   if (isOfficeKind(kind)) {
     return entry.address ? { kind, address: entry.address } : null

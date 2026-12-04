@@ -7,6 +7,7 @@ import { Panel } from '@/components/Panel'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import {
   invoicesPageFile,
+  invoiceSource,
   pricingProposalAddress,
   pricingReviewFile,
   readmeFile,
@@ -14,14 +15,17 @@ import {
 import type { FileSource } from '@/lib/fileKinds'
 import { officePageAddress } from '@/lib/office'
 
-type Sample = 'markdown' | 'html' | 'pdf' | 'office'
+type Sample = 'markdown' | 'code' | 'html' | 'pdf' | 'office'
 
 const samples: Record<Sample, FileSource> = {
   markdown: { kind: 'markdown', file: readmeFile },
+  code: { kind: 'text', file: new Blob([invoiceSource]) },
   html: { kind: 'html', file: invoicesPageFile },
   pdf: { kind: 'pdf', file: pricingReviewFile },
   office: { kind: 'word', address: pricingProposalAddress },
 }
+
+const names: Partial<Record<Sample, string>> = { code: 'invoice.go' }
 
 export function FilesSection() {
   const { t } = useTranslation()
@@ -42,12 +46,16 @@ export function FilesSection() {
         onValueChange={setSample}
         segments={[
           { value: 'markdown', label: t('showcase.files.markdown') },
+          { value: 'code', label: t('showcase.files.code') },
           { value: 'html', label: t('showcase.files.html') },
           { value: 'pdf', label: t('showcase.files.pdf') },
           { value: 'office', label: t('showcase.files.office') },
         ]}
       />
-      <FileView source={samples[sample]} name={t(`showcase.files.${sample}`)} />
+      <FileView
+        source={samples[sample]}
+        name={names[sample] ?? t(`showcase.files.${sample}`)}
+      />
     </Panel>
   )
 }

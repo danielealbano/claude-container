@@ -555,7 +555,9 @@
     "zoomOut": "Zoom out",
     "zoom": "{{percent}}%",
     "openInTab": "Open in a new tab",
-    "refused": "Office cannot be drawn inside this page."
+    "refused": "Office cannot be drawn inside this page.",
+    "diagram": "Diagram",
+    "diagramFailed": "This diagram could not be drawn."
   },
   "linkRequest": {
     "finish": "Finish sign-in",
@@ -886,9 +888,10 @@
       "title": "Opened files",
       "kind": "Kind of file",
       "markdown": "Markdown",
-      "html": "HTML page",
+      "html": "HTML",
       "pdf": "PDF",
-      "office": "Office"
+      "office": "Office",
+      "code": "Code"
     }
   }
 }

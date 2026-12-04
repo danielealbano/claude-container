@@ -1,0 +1,61 @@
+// Package invoice builds the monthly invoice of a customer.
+package invoice
+
+import (
+	"errors"
+	"fmt"
+	"time"
+)
+
+const includedSeats = 5
+
+var ErrNoLines = errors.New("invoice: no lines")
+
+type Plan string
+
+const (
+	PlanStarter  Plan = "starter"
+	PlanTeam     Plan = "team"
+	PlanBusiness Plan = "business"
+)
+
+type Line struct {
+	Description string
+	Quantity    int
+	UnitCents   int64
+}
+
+type Invoice struct {
+	Customer string
+	Plan     Plan
+	Month    time.Month
+	Lines    []Line
+}
+
+func (l Line) TotalCents() int64 {
+	return int64(l.Quantity) * l.UnitCents
+}
+
+// Total sums the lines; the first five seats of a Team plan are never a line.
+func (i Invoice) Total() (int64, error) {
+	if len(i.Lines) == 0 {
+		return 0, ErrNoLines
+	}
+	var total int64
+	for _, line := range i.Lines {
+		total += line.TotalCents()
+	}
+	return total, nil
+}
+
+func SeatLine(seats int, unitCents int64) (Line, bool) {
+	billable := seats - includedSeats
+	if billable <= 0 {
+		return Line{}, false
+	}
+	return Line{
+		Description: fmt.Sprintf("%d seats above the first %d", billable, includedSeats),
+		Quantity:    billable,
+		UnitCents:   unitCents,
+	}, true
+}

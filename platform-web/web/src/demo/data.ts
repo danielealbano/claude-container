@@ -1,15 +1,23 @@
 import {
+  archiveSample,
   billingReviewAddress,
+  composeSource,
+  exportSampleSource,
+  goModSource,
   invoicesBookAddress,
+  invoiceSource,
   invoicesPageFile,
+  makefileSource,
   notesFile,
   pricingProposalAddress,
   pricingReviewFile,
   readmeFile,
+  webPackageSource,
 } from '@/demo/samples'
 import { minutesAgo } from '@/demo/time'
 import type { DemoState, FileEntry, Session } from '@/demo/types'
 import { formatBytes } from '@/lib/format'
+import { looksLikeText, sniffLength } from '@/lib/textSniff'
 
 const hour = 60
 const day = 24 * hour
@@ -32,6 +40,23 @@ function sampleFile(
     size: formatBytes(blob.size),
     changedAt: minutesAgo(minutes),
     blob,
+  }
+}
+
+function sniffedFile(
+  id: string,
+  name: string,
+  content: string | Uint8Array<ArrayBuffer>,
+  minutes: number,
+): FileEntry {
+  const bytes =
+    typeof content === 'string' ? new TextEncoder().encode(content) : content
+  return {
+    ...sampleFile(id, name, new Blob([bytes]), minutes),
+    text: looksLikeText(
+      bytes.subarray(0, sniffLength),
+      bytes.length > sniffLength,
+    ),
   }
 }
 
@@ -518,26 +543,11 @@ export const startingState: DemoState = {
             size: null,
             changedAt: minutesAgo(0),
             children: [
-              {
-                id: 'api-invoice',
-                name: 'invoice.go',
-                size: '9 KB',
-                changedAt: minutesAgo(0),
-              },
+              sniffedFile('api-invoice', 'invoice.go', invoiceSource, 0),
             ],
           },
-          {
-            id: 'api-makefile',
-            name: 'Makefile',
-            size: '1 KB',
-            changedAt: minutesAgo(6 * day),
-          },
-          {
-            id: 'api-gomod',
-            name: 'go.mod',
-            size: '1 KB',
-            changedAt: minutesAgo(9 * day),
-          },
+          sniffedFile('api-makefile', 'Makefile', makefileSource, 6 * day),
+          sniffedFile('api-gomod', 'go.mod', goModSource, 9 * day),
         ],
       },
       {
@@ -546,12 +556,7 @@ export const startingState: DemoState = {
         size: null,
         changedAt: minutesAgo(12),
         children: [
-          {
-            id: 'web-package',
-            name: 'package.json',
-            size: '2 KB',
-            changedAt: minutesAgo(2 * day),
-          },
+          sniffedFile('web-package', 'package.json', webPackageSource, 2 * day),
         ],
       },
       {
@@ -595,12 +600,9 @@ export const startingState: DemoState = {
         billingReviewAddress,
         2 * day,
       ),
-      {
-        id: 'sample',
-        name: 'export-sample.csv',
-        size: '2.1 MB',
-        changedAt: minutesAgo(day),
-      },
+      sniffedFile('compose', 'compose.yaml', composeSource, 5 * day),
+      sniffedFile('sample', 'export-sample.csv', exportSampleSource, day),
+      sniffedFile('archive', 'invoices-2025.tar.gz', archiveSample, 30 * day),
     ],
   },
   homeFiles: [

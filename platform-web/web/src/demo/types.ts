@@ -115,6 +115,7 @@ export interface FileEntry {
   changedAt: string
   children?: FileEntry[]
   blob?: Blob
+  text?: boolean
   address?: string
 }
 

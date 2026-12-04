@@ -1,7 +1,43 @@
 import { linesPdf } from '@/demo/samplePdf'
+import composeSource from '@/demo/samples/compose.yaml.txt?raw'
+import goModSource from '@/demo/samples/go.mod.txt?raw'
+import invoiceSource from '@/demo/samples/invoice.go.txt?raw'
 import invoicesPage from '@/demo/samples/invoices-per-month.html?raw'
+import makefileSource from '@/demo/samples/Makefile.txt?raw'
 import notes from '@/demo/samples/notes.md?raw'
 import readme from '@/demo/samples/readme.md?raw'
+import webPackageSource from '@/demo/samples/web-package.json.txt?raw'
+
+export {
+  composeSource,
+  goModSource,
+  invoiceSource,
+  makefileSource,
+  webPackageSource,
+}
+
+const exportPlans = ['starter', 'team', 'business']
+
+export const exportSampleSource = [
+  'invoice,customer,plan,seats,total_cents,issued_on',
+  ...Array.from({ length: 240 }, (_, row) => {
+    const seats = 3 + ((row * 7) % 40)
+    return [
+      `INV-2026-${String(row + 1).padStart(4, '0')}`,
+      `customer-${String((row * 13) % 90).padStart(3, '0')}`,
+      exportPlans[row % exportPlans.length],
+      seats,
+      7900 + Math.max(0, seats - 5) * 900,
+      `2026-${String(1 + (row % 12)).padStart(2, '0')}-01`,
+    ].join(',')
+  }),
+  '',
+].join('\n')
+
+export const archiveSample = Uint8Array.from(
+  { length: 2048 },
+  (_, at) => (at * 37 + 31) % 256,
+)
 
 const published =
   'https://raw.githubusercontent.com/danielealbano/claude-container/main/platform-web/web/src/demo/samples'

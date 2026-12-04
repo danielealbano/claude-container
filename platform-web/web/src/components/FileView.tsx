@@ -19,6 +19,12 @@ const MarkdownView = lazy(() =>
   })),
 )
 
+const TextView = lazy(() =>
+  import('@/components/TextView').then((module) => ({
+    default: module.TextView,
+  })),
+)
+
 interface FileViewProps {
   source: FileSource
   name: string
@@ -33,6 +39,9 @@ export function FileView({ source, name }: FileViewProps) {
           {source.kind === 'markdown' && <MarkdownView file={source.file} />}
           {source.kind === 'html' && (
             <HtmlView file={source.file} title={name} />
+          )}
+          {source.kind === 'text' && (
+            <TextView file={source.file} name={name} />
           )}
           {'address' in source && (
             <OfficeView
