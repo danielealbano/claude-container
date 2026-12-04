@@ -125,6 +125,33 @@ Code version the session image ships.
       drew public `.docx`, `.xlsx`, `.pptx`, `.doc`, `.xls` and `.ppt` files inside such a frame, with no Microsoft
       account; no official documentation of the service was found.
     - READING: on made-up data (7.17) the public address is the one of a sample file of this repository.
+  - Text files: "The file viewer needs also a viewer for all the files that are ascii or utf8, so the viewer needs to
+    be able to read the first 128 / 256 bytes and see if they are ascii or utf8 and if they are must be displayed, we
+    need to display the content with colors and everything else, using an editor that is appropriate visually".
+    - READING: the first 256 bytes decide. They are text when they are valid UTF-8, which ASCII is, and hold no
+      control byte other than tab, line feed, form feed, carriage return and escape; a character cut by the 256th
+      byte counts as valid, an empty file as text. A kind known by its name (PDF, Markdown, HTML, Office) keeps its
+      own view. A file that is not text has no view: its row downloads it.
+    - READING: the editor is CodeMirror 6, read-only: line numbers, a long line wrapped under its own indentation,
+      the language taken from the file's name, its syntax in colour where the language is known, plain text
+      otherwise. Basis: on 2026-12-04 CodeMirror's home page stated "Mobile Support: Use the platform's native
+      selection and editing features on phones", and the README of Monaco, the other candidate, answered "No" to "Is
+      the editor supported in mobile browsers or mobile web app frameworks?".
+    - PROPOSED: three colours for the syntax, each with a light and a dark value: blue for keywords, green for
+      strings, violet for values and types; comments in the faint ink, the rest in the ink. The look has no hue
+      besides the yellow (7.11): these three are in the interface for the user to rule on.
+    - OPEN: a text file too large to show whole.
+  - "Also we must be able to render mermaid inside markdown".
+    - READING: a `mermaid` code block of a Markdown file is drawn as a diagram, in the place of the block. A block
+      Mermaid cannot read shows a line saying so, and its source.
+    - READING: a diagram is held to the rule of an HTML page: Mermaid draws it in a sandboxed frame with no origin,
+      and the drawn diagram is shown in a second frame that runs no script. Basis: on 2026-12-04 GitHub listed
+      fourteen security advisories for Mermaid, among them two critical script injections through labels (2025), one
+      HTML injection and three CSS injections (2026). The cost: every diagram loads Mermaid's whole program, about
+      5.7 MB, into its own frame, so a diagram is drawn when it comes near the screen.
+    - READING: a diagram takes the colours and the typeface of the interface, light and dark, and keeps its own
+      size: one wider than the box scrolls inside it. A kind that tells categories apart by colour (a pie, the
+      branches of a git graph) uses tints of the yellow, of the three syntax colours and of the ink.
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
 - **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
@@ -387,6 +414,14 @@ Code version the session image ships.
     / fable this week and so on should be compact". "the cpu, memory and space of the project of a session should be
     integrated in the header of the session". On a phone "the various status / load / progress bar should be inside a
     box that opens and close": "they take too much space and are not the priority".
+  - The header of a session. Of the Restart and Stop buttons: "these should be aligned to the project name on the
+    right". Of the account the session runs on, shown there with its plan: "the name of the current user is useless
+    here, also "Team" ... there are no "Team" sessions". Of the label of the session's state: "this should be more an
+    icon of some kind in the claude code title tab or even just an higlighting of that tab (just the selector)".
+    - READING: the buttons sit on the line of the project name, at its right end, on a wide screen the line of the
+      session name too. The account leaves the header alone: the lists of sessions keep it. The state is a marker
+      in the Claude Code tab, the yellow one when the session needs the user, the pulsing one while it works, none
+      when it is idle or stopped.
   - "no modals they are crap and unusable".
     - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page. The
       one modal is the confirmation before a project is deleted (4.2).

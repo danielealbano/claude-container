@@ -11,6 +11,7 @@ yet (7.5).
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
 | 2.5 how the record of weekly usage and Fable usage is kept fresh | item 10 |
+| 4.6 the three colours of the syntax; a text file too large to show whole | item 11 |
 
 ## Work
 
