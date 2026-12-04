@@ -1,9 +1,12 @@
 import {
   File,
   FileCode,
+  FilePenLine,
+  FileSpreadsheet,
   FileText,
   FileType,
   type LucideIcon,
+  Presentation,
 } from 'lucide-react'
 
 import { Icon } from '@/components/Icon'
@@ -13,6 +16,9 @@ const icons: Record<FileKind, LucideIcon> = {
   pdf: FileText,
   markdown: FileType,
   html: FileCode,
+  word: FilePenLine,
+  excel: FileSpreadsheet,
+  powerpoint: Presentation,
 }
 
 interface FileIconProps {

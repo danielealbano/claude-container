@@ -3,6 +3,15 @@ import invoicesPage from '@/demo/samples/invoices-per-month.html?raw'
 import notes from '@/demo/samples/notes.md?raw'
 import readme from '@/demo/samples/readme.md?raw'
 
+const published =
+  'https://raw.githubusercontent.com/danielealbano/claude-container/main/platform-web/web/src/demo/samples'
+
+export const pricingProposalAddress = `${published}/pricing-proposal-2027.docx`
+
+export const invoicesBookAddress = `${published}/invoices-2026.xlsx`
+
+export const billingReviewAddress = `${published}/billing-review.pptx`
+
 export const readmeFile = new Blob([readme], { type: 'text/markdown' })
 
 export const notesFile = new Blob([notes], { type: 'text/markdown' })

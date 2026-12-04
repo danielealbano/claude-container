@@ -6,11 +6,11 @@ import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { Row } from '@/components/Row'
 import { RowLink } from '@/components/RowLink'
+import { fileSourceOf } from '@/demo/files'
 import type { FileEntry, FilePlace } from '@/demo/types'
 import { filesSearch } from '@/features/project/filesSearch'
 import { useAgo } from '@/hooks/useAgo'
 import { useNotify } from '@/hooks/useNotify'
-import { fileKindOf } from '@/lib/fileKinds'
 
 interface FileRowProps {
   projectId: string
@@ -39,7 +39,7 @@ export function FileRow({ projectId, place, path, entry }: FileRowProps) {
   const description = entry.size
     ? t('files.fileMeta', { size: entry.size, changed })
     : changed
-  if (entry.blob && fileKindOf(entry.name)) {
+  if (fileSourceOf(entry)) {
     return (
       <RowLink
         to="/projects/$projectId/files"

@@ -1,4 +1,5 @@
 import type { FileEntry } from '@/demo/types'
+import { fileKindOf, type FileSource, isOfficeKind } from '@/lib/fileKinds'
 import { formatBytes } from '@/lib/format'
 import { uniqueSlug } from '@/lib/slug'
 import type { Upload } from '@/lib/uploads'
@@ -67,4 +68,13 @@ export function entriesOfUploads(
     const branch = branchOf(upload, changedAt)
     return branch ? mergeEntries(entries, [branch]) : entries
   }, [])
+}
+
+export function fileSourceOf(entry: FileEntry): FileSource | null {
+  const kind = fileKindOf(entry.name)
+  if (!kind) return null
+  if (isOfficeKind(kind)) {
+    return entry.address ? { kind, address: entry.address } : null
+  }
+  return entry.blob ? { kind, file: entry.blob } : null
 }

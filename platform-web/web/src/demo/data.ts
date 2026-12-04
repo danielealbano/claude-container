@@ -1,6 +1,9 @@
 import {
+  billingReviewAddress,
+  invoicesBookAddress,
   invoicesPageFile,
   notesFile,
+  pricingProposalAddress,
   pricingReviewFile,
   readmeFile,
 } from '@/demo/samples'
@@ -30,6 +33,16 @@ function sampleFile(
     changedAt: minutesAgo(minutes),
     blob,
   }
+}
+
+function publishedFile(
+  id: string,
+  name: string,
+  size: string,
+  address: string,
+  minutes: number,
+): FileEntry {
+  return { id, name, size, changedAt: minutesAgo(minutes), address }
 }
 
 function quiet(
@@ -560,6 +573,27 @@ export const startingState: DemoState = {
         'invoices-per-month.html',
         invoicesPageFile,
         26 * hour,
+      ),
+      publishedFile(
+        'pricing-proposal',
+        'pricing-proposal-2027.docx',
+        '36 KB',
+        pricingProposalAddress,
+        3 * hour,
+      ),
+      publishedFile(
+        'invoices-book',
+        'invoices-2026.xlsx',
+        '7.5 KB',
+        invoicesBookAddress,
+        6 * hour,
+      ),
+      publishedFile(
+        'billing-review',
+        'billing-review.pptx',
+        '30 KB',
+        billingReviewAddress,
+        2 * day,
       ),
       {
         id: 'sample',

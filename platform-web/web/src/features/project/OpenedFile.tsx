@@ -13,7 +13,7 @@ import { FilePath } from '@/features/project/FilePath'
 import { filesSearch } from '@/features/project/filesSearch'
 import { useAgo } from '@/hooks/useAgo'
 import { useNotify } from '@/hooks/useNotify'
-import type { FileKind } from '@/lib/fileKinds'
+import type { FileSource } from '@/lib/fileKinds'
 import { showAtTop } from '@/lib/refs'
 
 interface OpenedFileProps {
@@ -21,8 +21,7 @@ interface OpenedFileProps {
   place: FilePlace
   segments: string[]
   entry: FileEntry
-  file: Blob
-  kind: FileKind
+  source: FileSource
 }
 
 export function OpenedFile({
@@ -30,8 +29,7 @@ export function OpenedFile({
   place,
   segments,
   entry,
-  file,
-  kind,
+  source,
 }: OpenedFileProps) {
   const { t } = useTranslation()
   const ago = useAgo()
@@ -77,7 +75,7 @@ export function OpenedFile({
         segments={segments}
         file={entry.name}
       />
-      <FileView kind={kind} file={file} name={entry.name} />
+      <FileView source={source} name={entry.name} />
     </Panel>
   )
 }

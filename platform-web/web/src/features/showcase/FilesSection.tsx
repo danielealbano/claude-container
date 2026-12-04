@@ -4,35 +4,40 @@ import { useTranslation } from 'react-i18next'
 import { FileView } from '@/components/FileView'
 import { Panel } from '@/components/Panel'
 import { SegmentedControl } from '@/components/SegmentedControl'
-import { invoicesPageFile, pricingReviewFile, readmeFile } from '@/demo/samples'
-import type { FileKind } from '@/lib/fileKinds'
+import {
+  invoicesPageFile,
+  pricingProposalAddress,
+  pricingReviewFile,
+  readmeFile,
+} from '@/demo/samples'
+import type { FileSource } from '@/lib/fileKinds'
 
-const samples: Record<FileKind, Blob> = {
-  markdown: readmeFile,
-  html: invoicesPageFile,
-  pdf: pricingReviewFile,
+type Sample = 'markdown' | 'html' | 'pdf' | 'office'
+
+const samples: Record<Sample, FileSource> = {
+  markdown: { kind: 'markdown', file: readmeFile },
+  html: { kind: 'html', file: invoicesPageFile },
+  pdf: { kind: 'pdf', file: pricingReviewFile },
+  office: { kind: 'word', address: pricingProposalAddress },
 }
 
 export function FilesSection() {
   const { t } = useTranslation()
-  const [kind, setKind] = useState<FileKind>('markdown')
+  const [sample, setSample] = useState<Sample>('markdown')
   return (
     <Panel title={t('showcase.files.title')} className="md:col-span-2">
       <SegmentedControl
         label={t('showcase.files.kind')}
-        value={kind}
-        onValueChange={setKind}
+        value={sample}
+        onValueChange={setSample}
         segments={[
           { value: 'markdown', label: t('showcase.files.markdown') },
           { value: 'html', label: t('showcase.files.html') },
           { value: 'pdf', label: t('showcase.files.pdf') },
+          { value: 'office', label: t('showcase.files.office') },
         ]}
       />
-      <FileView
-        kind={kind}
-        file={samples[kind]}
-        name={t(`showcase.files.${kind}`)}
-      />
+      <FileView source={samples[sample]} name={t(`showcase.files.${sample}`)} />
     </Panel>
   )
 }

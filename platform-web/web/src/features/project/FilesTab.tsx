@@ -1,9 +1,9 @@
+import { fileSourceOf } from '@/demo/files'
 import { entriesAt } from '@/demo/selectors'
 import type { FilePlace, Project } from '@/demo/types'
 import { FileList } from '@/features/project/FileList'
 import { OpenedFile } from '@/features/project/OpenedFile'
 import { useDemo } from '@/hooks/useDemo'
-import { fileKindOf } from '@/lib/fileKinds'
 
 interface FilesTabProps {
   project: Project
@@ -23,16 +23,15 @@ export function FilesTab({ project, place, path, file }: FilesTabProps) {
   const opened = entries?.find(
     (entry) => entry.name === file && !entry.children,
   )
-  const kind = opened ? fileKindOf(opened.name) : null
-  if (opened?.blob && kind) {
+  const source = opened ? fileSourceOf(opened) : null
+  if (opened && source) {
     return (
       <OpenedFile
         project={project}
         place={place}
         segments={segments}
         entry={opened}
-        file={opened.blob}
-        kind={kind}
+        source={source}
       />
     )
   }
