@@ -48,9 +48,17 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Lines**: heavy on frames (`Panel`, its title on the border), thin on controls and rows.
 - **Layout** (`docs/DECISIONS.md` 7.15): full width up to a maximum, left aligned; `AppShell` shows the sidebar on a
   wide screen, a top bar and a bottom bar on a narrow one. Lists are drawn as rows (`Row`, `RowLink`).
-- **No windows** (`docs/DECISIONS.md` 7.18): a form, a list or a confirmation opens in the page, NEVER in a modal
-  window. A menu of actions and a notice are not windows.
+- **No windows** (`docs/DECISIONS.md` 7.18): a form or a list opens in the page, in the box of the list it belongs
+  to, NEVER in a modal window. The ONE modal is `ConfirmDialog`, before a project is deleted (4.2). A menu of actions
+  and a notice are not windows.
+- **Adding** (7.18): the Add button of a list sits in the list's box (`AddButton`) and opens the form as its first row
+  (`AddRow`), as editing opens under its row. NEVER a form left open beside the list.
+- **Rows** (7.18): the action of a row sits on its right, the same width down the list (`Button size="row"`). A row
+  shows a state ONLY when it needs the user (a sign-in required, an error), NEVER "signed in" or "logged in".
+- **Files** (4.6, 7.18): `UploadButton` picks files or a folder, `FileDrop` takes what is dropped on it, with NO
+  message asking for it.
 - **Visual cues** (7.18): an icon takes the place of a text label wherever the icon is clear (`Mark`, `Stat`, the icons
   of the tabs), ALWAYS with an accessible label.
 - **On a phone too**: every screen is checked at phone width, light and dark: nothing scrolls sideways, and a tap target
-  is at least 44px high and wide. Tabs scroll inside their strip, the active one in view.
+  is at least 44px high and wide. Tabs scroll inside their strip, the active one in view. What is not the priority of
+  a screen goes in a `Fold`, a box that opens and closes on a phone and stays open on a wide screen.
