@@ -1,4 +1,4 @@
-import { Folder, Share2, SquareTerminal, Users } from 'lucide-react'
+import { Share2, SquareTerminal, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from '@/components/Icon'
@@ -10,6 +10,7 @@ import { StatList } from '@/components/StatList'
 import { activeSessions, isOwner } from '@/demo/selectors'
 import type { Project, SessionState } from '@/demo/types'
 import { useDemo } from '@/hooks/useDemo'
+import { iconOf } from '@/lib/iconSet'
 
 const shownStates: SessionState[] = ['needsYou', 'working']
 
@@ -29,7 +30,9 @@ export function ProjectRow({ project }: ProjectRowProps) {
     <RowLink
       to="/projects/$projectId"
       params={{ projectId: project.id }}
-      leading={<Icon icon={Folder} size="lg" className="text-ink-2" />}
+      leading={
+        <Icon icon={iconOf(project.icon)} size="lg" className="text-ink-2" />
+      }
       heading={project.name}
       mark={
         state.quickProjectId === project.id && (

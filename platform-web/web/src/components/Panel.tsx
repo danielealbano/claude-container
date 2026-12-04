@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { type ReactNode, useId } from 'react'
+import { type ReactNode, type Ref, useId } from 'react'
 
 import { Heading } from '@/components/Heading'
 import { Text } from '@/components/Text'
@@ -41,6 +41,7 @@ const titleVariants = cva(
 )
 
 interface PanelProps {
+  ref?: Ref<HTMLDivElement>
   title?: string
   description?: string
   action?: ReactNode
@@ -51,6 +52,7 @@ interface PanelProps {
 }
 
 export function Panel({
+  ref,
   title,
   description,
   action,
@@ -62,7 +64,7 @@ export function Panel({
   const headingId = useId()
   const titled = Boolean(title)
   return (
-    <div className={cn(wrapVariants({ titled }), className)}>
+    <div ref={ref} className={cn(wrapVariants({ titled }), className)}>
       <Halftone />
       <section
         aria-labelledby={title ? headingId : undefined}
@@ -80,7 +82,7 @@ export function Panel({
                 {description}
               </Text>
             )}
-            {action}
+            {action && <div className="ml-auto">{action}</div>}
           </div>
         )}
         {children}

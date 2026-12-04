@@ -8,11 +8,7 @@ import { RowList } from '@/components/RowList'
 import { Text } from '@/components/Text'
 import { TextLink } from '@/components/TextLink'
 import { Button } from '@/components/ui/button'
-import {
-  archiveAfterDays,
-  archivedSessions,
-  remindDaysBefore,
-} from '@/demo/selectors'
+import { archivedSessions, remindDaysBefore } from '@/demo/selectors'
 import type { Project, Session } from '@/demo/types'
 import { SessionStats } from '@/features/project/SessionStats'
 import { useDemo } from '@/hooks/useDemo'
@@ -36,10 +32,7 @@ export function ArchivedTab({ project }: ArchivedTabProps) {
   }
 
   return (
-    <Panel
-      title={t('archived.title')}
-      description={t('archived.text', { count: archiveAfterDays })}
-    >
+    <Panel title={t('archived.title')}>
       <DataState
         empty={sessions.length === 0 ? t('archived.empty') : undefined}
       >

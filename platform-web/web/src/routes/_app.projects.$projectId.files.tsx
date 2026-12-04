@@ -7,6 +7,7 @@ import { useProject } from '@/hooks/useProject'
 interface FilesSearch {
   place?: FilePlace
   path?: string
+  file?: string
 }
 
 export const Route = createFileRoute('/_app/projects/$projectId/files')({
@@ -14,13 +15,15 @@ export const Route = createFileRoute('/_app/projects/$projectId/files')({
     place: search.place === 'home' ? 'home' : undefined,
     path:
       typeof search.path === 'string' && search.path ? search.path : undefined,
+    file:
+      typeof search.file === 'string' && search.file ? search.file : undefined,
   }),
   component: function FilesTabRoute() {
     const { projectId } = Route.useParams()
-    const { place = 'project', path = '' } = Route.useSearch()
+    const { place = 'project', path = '', file = '' } = Route.useSearch()
     const project = useProject(projectId)
     return project ? (
-      <FilesTab project={project} place={place} path={path} />
+      <FilesTab project={project} place={place} path={path} file={file} />
     ) : null
   },
 })

@@ -45,6 +45,7 @@ function branchOf(upload: Upload, changedAt: string): FileEntry | null {
     name: upload.file.name,
     size: formatBytes(upload.file.size),
     changedAt,
+    blob: upload.file,
   }
   return upload.path.reduceRight<FileEntry | null>(
     (inner, name) => ({

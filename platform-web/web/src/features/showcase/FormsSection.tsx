@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { ChoiceCards } from '@/components/ChoiceCards'
 import { Cluster } from '@/components/Cluster'
 import { FileDrop } from '@/components/FileDrop'
+import { IconField } from '@/components/IconField'
 import { Panel } from '@/components/Panel'
 import { SelectField } from '@/components/SelectField'
 import { SwitchField } from '@/components/SwitchField'
@@ -17,6 +18,7 @@ import {
   sampleSessions,
 } from '@/features/showcase/data'
 import { useNotify } from '@/hooks/useNotify'
+import { defaultIcon } from '@/lib/iconSet'
 import { canPickFolders, type Upload } from '@/lib/uploads'
 
 export function FormsSection() {
@@ -25,6 +27,7 @@ export function FormsSection() {
   const [address, setAddress] = useState('http://mcp.example.com')
   const [account, setAccount] = useState(defaultAccount)
   const [remind, setRemind] = useState(true)
+  const [icon, setIcon] = useState(defaultIcon)
   const [kind, setKind] = useState<'remote' | 'local'>('remote')
   const uploaded = (uploads: Upload[]) =>
     notify(t('showcase.forms.uploaded', { count: uploads.length }))
@@ -59,6 +62,12 @@ export function FormsSection() {
         options={sampleAccounts}
         value={account}
         onValueChange={setAccount}
+      />
+      <IconField
+        id="showcase-icon"
+        label={t('showcase.forms.icon')}
+        value={icon}
+        onValueChange={setIcon}
       />
       <TextAreaField
         id="showcase-instructions"

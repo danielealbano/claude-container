@@ -17,7 +17,7 @@ export function SessionsTab({ project }: SessionsTabProps) {
   const { state } = useDemo()
   const sessions = activeSessions(state, project.id)
   return (
-    <Panel title={t('sessions.title')} description={t('sessions.note')}>
+    <Panel title={t('sessions.title')}>
       <DataState
         empty={sessions.length === 0 ? t('sessions.empty') : undefined}
       >

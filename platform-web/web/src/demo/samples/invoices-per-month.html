@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invoices per month</title>
+  <style>
+    body {
+      margin: 1.5rem;
+      background: #ffffff;
+      color: #1d1d1b;
+      font-family: system-ui, sans-serif;
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      color: #5c5c57;
+    }
+    .chart {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 3rem 1fr 3.5rem;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .bar {
+      height: 1.25rem;
+      background: #2f6f4f;
+    }
+    .count {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <h1>Invoices per month</h1>
+  <p>Second half of 2026. The bars are drawn by the page's own script.</p>
+  <div class="chart" id="chart"></div>
+  <script>
+    const months = [
+      ['Jul', 412],
+      ['Aug', 298],
+      ['Sep', 455],
+      ['Oct', 510],
+      ['Nov', 487],
+      ['Dec', 126],
+    ]
+    const most = Math.max(...months.map(([, count]) => count))
+    const chart = document.getElementById('chart')
+    for (const [month, count] of months) {
+      const row = document.createElement('div')
+      row.className = 'row'
+      const label = document.createElement('span')
+      label.textContent = month
+      const bar = document.createElement('div')
+      bar.className = 'bar'
+      bar.style.width = `${(count / most) * 100}%`
+      const figure = document.createElement('span')
+      figure.className = 'count'
+      figure.textContent = String(count)
+      row.append(label, bar, figure)
+      chart.append(row)
+    }
+  </script>
+</html>

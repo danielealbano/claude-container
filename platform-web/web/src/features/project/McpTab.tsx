@@ -32,7 +32,6 @@ export function McpTab({ project }: McpTabProps) {
   return (
     <Panel
       title={t('tools.mcp')}
-      description={t('tools.mcpText')}
       action={
         !adding && (
           <AddButton

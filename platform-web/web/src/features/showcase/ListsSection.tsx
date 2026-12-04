@@ -44,7 +44,6 @@ export function ListsSection() {
   return (
     <Panel
       title={t('showcase.lists.title')}
-      description={t('showcase.lists.description')}
       action={
         !adding && (
           <AddButton

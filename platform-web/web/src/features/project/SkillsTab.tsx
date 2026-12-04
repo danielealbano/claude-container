@@ -31,7 +31,6 @@ export function SkillsTab({ project }: SkillsTabProps) {
   return (
     <Panel
       title={t('tools.skills')}
-      description={t('tools.skillsText')}
       action={
         !adding && (
           <AddButton

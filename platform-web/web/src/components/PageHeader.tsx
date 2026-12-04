@@ -1,24 +1,25 @@
+import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { Heading } from '@/components/Heading'
-import { Text } from '@/components/Text'
+import { Icon } from '@/components/Icon'
 
 interface PageHeaderProps {
   back?: ReactNode
+  icon?: LucideIcon
   title: ReactNode
   titleAction?: ReactNode
   meta?: ReactNode
-  description?: string
   aside?: ReactNode
   actions?: ReactNode
 }
 
 export function PageHeader({
   back,
+  icon,
   title,
   titleAction,
   meta,
-  description,
   aside,
   actions,
 }: PageHeaderProps) {
@@ -28,6 +29,7 @@ export function PageHeader({
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="flex min-w-0 flex-1 basis-64 flex-col gap-2">
           <div className="flex items-center gap-2">
+            {icon && <Icon icon={icon} size="lg" className="text-ink-2" />}
             <Heading level={1} size="display" className="min-w-0 break-words">
               {title}
             </Heading>
@@ -38,7 +40,6 @@ export function PageHeader({
               {meta}
             </div>
           )}
-          {description && <Text className="max-w-prose">{description}</Text>}
         </div>
         {aside}
         {actions && (

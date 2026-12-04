@@ -1,5 +1,12 @@
+import {
+  invoicesPageFile,
+  notesFile,
+  pricingReviewFile,
+  readmeFile,
+} from '@/demo/samples'
 import { minutesAgo } from '@/demo/time'
-import type { DemoState, Session } from '@/demo/types'
+import type { DemoState, FileEntry, Session } from '@/demo/types'
+import { formatBytes } from '@/lib/format'
 
 const hour = 60
 const day = 24 * hour
@@ -9,6 +16,21 @@ const marco = 'marco@example.com'
 const lin = 'lin@example.com'
 const sam = 'sam@example.com'
 const noor = 'noor@example.com'
+
+function sampleFile(
+  id: string,
+  name: string,
+  blob: Blob,
+  minutes: number,
+): FileEntry {
+  return {
+    id,
+    name,
+    size: formatBytes(blob.size),
+    changedAt: minutesAgo(minutes),
+    blob,
+  }
+}
 
 function quiet(
   id: string,
@@ -70,6 +92,7 @@ export const startingState: DemoState = {
     {
       id: 'billing-service',
       name: 'billing-service',
+      icon: 'receipt',
       members: [
         { email: ada, owner: true },
         { email: marco, owner: false },
@@ -83,6 +106,7 @@ export const startingState: DemoState = {
     {
       id: 'data-pipeline',
       name: 'data-pipeline',
+      icon: 'workflow',
       members: [{ email: ada, owner: true }],
       usedGb: null,
       capGb: null,
@@ -92,6 +116,7 @@ export const startingState: DemoState = {
     {
       id: 'website-redesign',
       name: 'website-redesign',
+      icon: 'palette',
       members: [
         { email: marco, owner: true },
         { email: ada, owner: false },
@@ -107,6 +132,7 @@ export const startingState: DemoState = {
     {
       id: 'mobile-app',
       name: 'mobile-app',
+      icon: 'smartphone',
       members: [
         { email: lin, owner: true },
         { email: ada, owner: false },
@@ -522,12 +548,19 @@ export const startingState: DemoState = {
         changedAt: minutesAgo(2 * hour),
         children: [],
       },
-      {
-        id: 'readme',
-        name: 'README.md',
-        size: '4 KB',
-        changedAt: minutesAgo(3 * day),
-      },
+      sampleFile('readme', 'README.md', readmeFile, 3 * day),
+      sampleFile(
+        'pricing-review',
+        'pricing-review-2027.pdf',
+        pricingReviewFile,
+        4 * hour,
+      ),
+      sampleFile(
+        'invoices-page',
+        'invoices-per-month.html',
+        invoicesPageFile,
+        26 * hour,
+      ),
       {
         id: 'sample',
         name: 'export-sample.csv',
@@ -552,11 +585,6 @@ export const startingState: DemoState = {
         },
       ],
     },
-    {
-      id: 'notes',
-      name: 'notes.md',
-      size: '2 KB',
-      changedAt: minutesAgo(5 * hour),
-    },
+    sampleFile('notes', 'notes.md', notesFile, 5 * hour),
   ],
 }

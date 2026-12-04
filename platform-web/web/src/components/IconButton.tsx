@@ -9,6 +9,7 @@ interface IconButtonProps {
   icon: LucideIcon
   label: string
   variant?: VariantProps<typeof buttonVariants>['variant']
+  disabled?: boolean
   onClick: () => void
 }
 
@@ -16,6 +17,7 @@ export function IconButton({
   icon,
   label,
   variant = 'ghost',
+  disabled,
   onClick,
 }: IconButtonProps) {
   return (
@@ -23,6 +25,7 @@ export function IconButton({
       size="iconSm"
       variant={variant}
       aria-label={label}
+      disabled={disabled}
       onClick={onClick}
     >
       <Icon icon={icon} />

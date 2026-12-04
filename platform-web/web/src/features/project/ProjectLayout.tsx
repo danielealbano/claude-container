@@ -26,6 +26,7 @@ import { TabNav } from '@/components/TabNav'
 import { archivedSessions, isOwner } from '@/demo/selectors'
 import { useDemo } from '@/hooks/useDemo'
 import { useProject } from '@/hooks/useProject'
+import { iconOf } from '@/lib/iconSet'
 
 interface ProjectLayoutProps {
   projectId: string
@@ -42,6 +43,7 @@ export function ProjectLayout({ projectId }: ProjectLayoutProps) {
     <>
       <PageHeader
         back={<BackLink to="/projects">{t('nav.projects')}</BackLink>}
+        icon={iconOf(project.icon)}
         title={project.name}
         titleAction={
           state.quickProjectId === projectId && (

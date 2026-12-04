@@ -12,7 +12,7 @@ interface ProcessesTabProps {
 export function ProcessesTab({ session }: ProcessesTabProps) {
   const { t } = useTranslation()
   return (
-    <Panel title={t('processes.title')} description={t('processes.text')}>
+    <Panel title={t('processes.title')}>
       <DataState
         empty={session.processes.length === 0 ? t('processes.none') : undefined}
       >

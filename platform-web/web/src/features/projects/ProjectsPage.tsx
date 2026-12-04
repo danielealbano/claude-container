@@ -20,7 +20,6 @@ export function ProjectsPage() {
     <>
       <PageHeader
         title={t('projects.title')}
-        description={t('projects.description')}
         actions={
           <ButtonLink to="/projects/new" variant="primary">
             <Icon icon={Plus} />

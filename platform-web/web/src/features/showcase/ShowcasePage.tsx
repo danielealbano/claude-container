@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button'
 import { Wordmark } from '@/components/Wordmark'
 import { ButtonsSection } from '@/features/showcase/ButtonsSection'
 import { sampleProjects, sampleUser } from '@/features/showcase/data'
+import { FilesSection } from '@/features/showcase/FilesSection'
 import { FormsSection } from '@/features/showcase/FormsSection'
 import { HeaderSection } from '@/features/showcase/HeaderSection'
 import { ListsSection } from '@/features/showcase/ListsSection'
@@ -105,11 +106,7 @@ export function ShowcasePage() {
         </BottomBar>
       }
     >
-      <PageHeader
-        title={t('showcase.title')}
-        titleAction={<ModeSwitch />}
-        description={t('showcase.description')}
-      />
+      <PageHeader title={t('showcase.title')} titleAction={<ModeSwitch />} />
       <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
         <ButtonsSection />
         <MetersSection />
@@ -118,6 +115,7 @@ export function ShowcasePage() {
         <TabsSection />
         <FormsSection />
         <HeaderSection />
+        <FilesSection />
         <TypeSection />
         <TerminalSection />
       </div>

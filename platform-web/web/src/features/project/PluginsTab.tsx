@@ -28,7 +28,6 @@ export function PluginsTab({ project }: PluginsTabProps) {
   return (
     <Panel
       title={t('tools.plugins')}
-      description={t('tools.pluginsText')}
       action={
         !adding && (
           <AddButton

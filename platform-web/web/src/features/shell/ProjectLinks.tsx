@@ -1,4 +1,4 @@
-import { Folder, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { ButtonLink } from '@/components/ButtonLink'
@@ -10,6 +10,7 @@ import { SidebarLink } from '@/components/SidebarLink'
 import { StatusDot } from '@/components/StatusDot'
 import { isOwner, needsYou, ownedFirst } from '@/demo/selectors'
 import { useDemo } from '@/hooks/useDemo'
+import { iconOf } from '@/lib/iconSet'
 
 export function ProjectLinks() {
   const { t } = useTranslation()
@@ -31,7 +32,7 @@ export function ProjectLinks() {
       {ownedFirst(state).map((project) => (
         <SidebarLink
           key={project.id}
-          icon={Folder}
+          icon={iconOf(project.icon)}
           to="/projects/$projectId"
           params={{ projectId: project.id }}
           trailing={

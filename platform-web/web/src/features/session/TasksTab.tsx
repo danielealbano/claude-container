@@ -18,7 +18,7 @@ export function TasksTab({ session }: TasksTabProps) {
   const { dispatch } = useDemo()
   const tasks = tasksOf(session)
   return (
-    <Panel title={t('session.tasksTitle')} description={t('session.tasksText')}>
+    <Panel title={t('session.tasksTitle')}>
       <DataState
         empty={tasks.length === 0 ? t('session.tasksEmpty') : undefined}
       >

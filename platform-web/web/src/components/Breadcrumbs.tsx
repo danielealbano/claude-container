@@ -2,10 +2,11 @@ import { Children, type ReactNode } from 'react'
 
 interface BreadcrumbsProps {
   label: string
+  current?: string
   children: ReactNode
 }
 
-export function Breadcrumbs({ label, children }: BreadcrumbsProps) {
+export function Breadcrumbs({ label, current, children }: BreadcrumbsProps) {
   return (
     <nav aria-label={label}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body">
@@ -14,6 +15,11 @@ export function Breadcrumbs({ label, children }: BreadcrumbsProps) {
             {child}
           </li>
         ))}
+        {current && (
+          <li aria-current="page" className="font-medium break-all text-ink">
+            {current}
+          </li>
+        )}
       </ol>
     </nav>
   )

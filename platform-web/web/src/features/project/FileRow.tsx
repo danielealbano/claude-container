@@ -1,13 +1,16 @@
-import { Download, FileText, Folder } from 'lucide-react'
+import { Download, Folder } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
+import { FileIcon } from '@/components/FileIcon'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { Row } from '@/components/Row'
 import { RowLink } from '@/components/RowLink'
 import type { FileEntry, FilePlace } from '@/demo/types'
+import { filesSearch } from '@/features/project/filesSearch'
 import { useAgo } from '@/hooks/useAgo'
 import { useNotify } from '@/hooks/useNotify'
+import { fileKindOf } from '@/lib/fileKinds'
 
 interface FileRowProps {
   projectId: string
@@ -26,22 +29,34 @@ export function FileRow({ projectId, place, path, entry }: FileRowProps) {
       <RowLink
         to="/projects/$projectId/files"
         params={{ projectId }}
-        search={{ place, path: [...path, entry.name].join('/') }}
+        search={filesSearch(place, [...path, entry.name])}
         leading={<Icon icon={Folder} size="lg" className="text-ink-2" />}
         heading={t('files.folderName', { name: entry.name })}
         description={changed}
       />
     )
   }
+  const description = entry.size
+    ? t('files.fileMeta', { size: entry.size, changed })
+    : changed
+  if (entry.blob && fileKindOf(entry.name)) {
+    return (
+      <RowLink
+        to="/projects/$projectId/files"
+        params={{ projectId }}
+        search={filesSearch(place, path, entry.name)}
+        resetScroll={false}
+        leading={<FileIcon name={entry.name} />}
+        heading={entry.name}
+        description={description}
+      />
+    )
+  }
   return (
     <Row
-      leading={<Icon icon={FileText} size="lg" className="text-ink-3" />}
+      leading={<FileIcon name={entry.name} />}
       title={entry.name}
-      description={
-        entry.size
-          ? t('files.fileMeta', { size: entry.size, changed })
-          : changed
-      }
+      description={description}
       trailing={
         <IconButton
           icon={Download}

@@ -1,4 +1,5 @@
 import type { TerminalLine } from '@/components/Terminal'
+import type { IconId } from '@/lib/iconSet'
 
 export type SessionState = 'working' | 'needsYou' | 'idle' | 'stopped'
 export type Plan = 'team' | 'ultra'
@@ -21,6 +22,7 @@ export interface Member {
 export interface Project {
   id: string
   name: string
+  icon: IconId
   members: Member[]
   usedGb: number | null
   capGb: number | null
@@ -112,6 +114,7 @@ export interface FileEntry {
   size: string | null
   changedAt: string
   children?: FileEntry[]
+  blob?: Blob
 }
 
 export interface DemoState {
@@ -136,9 +139,8 @@ export type DemoAction =
   | { type: 'signIn' }
   | { type: 'refuse' }
   | { type: 'signOut' }
-  | { type: 'addProject'; id: string; name: string }
+  | { type: 'addProject'; id: string; name: string; icon: IconId }
   | { type: 'addMember'; projectId: string; email: string }
-  | { type: 'removeMember'; projectId: string; email: string }
   | { type: 'deleteProject'; projectId: string }
   | { type: 'setQuickProject'; projectId: string | null }
   | { type: 'requestSpace'; projectId: string }

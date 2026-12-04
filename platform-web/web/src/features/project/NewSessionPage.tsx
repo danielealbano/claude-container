@@ -24,7 +24,6 @@ export function NewSessionPage({ projectId }: NewSessionPageProps) {
           </BackLink>
         }
         title={t('newSession.title')}
-        description={t('newSession.description')}
       />
       <Panel className="max-w-2xl">
         <NewSessionForm project={project} />

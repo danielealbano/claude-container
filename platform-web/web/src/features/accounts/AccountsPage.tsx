@@ -81,7 +81,6 @@ export function AccountsPage() {
             {state.user}
           </Text>
         }
-        description={t('accounts.description')}
         actions={
           <Button onClick={() => dispatch({ type: 'signOut' })}>
             <Icon icon={LogOut} />
@@ -94,7 +93,6 @@ export function AccountsPage() {
           <>
             <Panel
               title={t('accounts.claude')}
-              description={t('accounts.claudeText')}
               action={
                 <AddButton
                   label={t('accounts.addClaude')}
@@ -123,10 +121,7 @@ export function AccountsPage() {
                 )}
               </RowList>
             </Panel>
-            <Panel
-              title={t('accounts.toolsTitle')}
-              description={t('accounts.toolsText')}
-            >
+            <Panel title={t('accounts.toolsTitle')}>
               <RowList>
                 {toolOrder.map((toolId) => (
                   <ToolRow

@@ -93,6 +93,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
           {
             id: action.id,
             name: action.name,
+            icon: action.icon,
             members: [{ email: state.user, owner: true }],
             usedGb: 0,
             capGb: 20,
@@ -112,23 +113,6 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
                   ...project.members,
                   { email: action.email, owner: false },
                 ],
-              }
-            : project,
-        ),
-      }
-    case 'removeMember':
-      if (action.email === state.user) {
-        return withoutProject(state, action.projectId)
-      }
-      return {
-        ...state,
-        projects: state.projects.map((project) =>
-          project.id === action.projectId
-            ? {
-                ...project,
-                members: project.members.filter(
-                  (member) => member.email !== action.email,
-                ),
               }
             : project,
         ),
