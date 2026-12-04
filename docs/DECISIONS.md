@@ -102,10 +102,10 @@ Code version the session image ships.
     "yes, we can make it reachable".
     - READING: the link is an address of that one file that needs no sign-in, long, random and valid a few minutes;
       Microsoft's viewer (`view.officeapps.live.com`) fetches it and draws the file in a sandboxed frame, in the box
-      of the files, under a link that opens the viewer in a new tab. Where the page refuses the frame, a notice takes
-      its place and the link remains. Basis: on 2026-12-04 the `op/embed.aspx` form of the viewer drew public
-      `.docx`, `.xlsx`, `.pptx`, `.doc`, `.xls` and `.ppt` files inside such a frame, with no Microsoft account; no
-      official documentation of the service was found.
+      of the files, with a button that opens the viewer in a new tab (7.18). Where the page refuses the frame, a
+      notice takes its place and the button remains. Basis: on 2026-12-04 the `op/embed.aspx` form of the viewer
+      drew public `.docx`, `.xlsx`, `.pptx`, `.doc`, `.xls` and `.ppt` files inside such a frame, with no Microsoft
+      account; no official documentation of the service was found.
     - READING: on made-up data (7.17) the public address is the one of a sample file of this repository.
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
@@ -349,6 +349,8 @@ Code version the session image ships.
     the drag and drop just work automatically" (4.6).
     - READING: a file opens in the box of the files, in the place of the list, and comes to the top of the screen; its
       row is the link that opens it.
+  - An opened file: "The open in a new tab must be next to the back and download buttons, no reason to waste all this
+    space, also the file size and change time must be below the path to the file not the other way around".
   - No footer with the name, the link to the source code and the licence: "remove it".
   - The project of the quick sessions (4.5) carries no label: "place a ... golden star next to the name (or on the
     right) in the project list".
