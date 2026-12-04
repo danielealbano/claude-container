@@ -11,6 +11,7 @@ yet (7.5).
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
 | 4.6 how Word, Excel and PowerPoint files are opened | item 11 |
+| 7.18 whether the hints of the forms and the other short texts go, as the explanations under the titles did | item 6 |
 
 ## Work
 
@@ -26,7 +27,7 @@ yet (7.5).
    (6.7), the MCP plugins and transports, the start program and the FUSE server.
 6. **Sign-in and the frame of the interface** (3, 7.11): the two providers behind their flags, the list of allowed
    Google addresses, the pages' common layout.
-7. **Projects** (4.1, 4.2, 4.4, 7.7): created, listed from the volumes, shared.
+7. **Projects** (4.1, 4.2, 4.4, 7.7): created with a name and an icon, listed from the volumes, shared.
 8. **Accounts** (6.1, 6.2, 5.6, 6.7): the central Claude login, logout and account switch in their own container; the
    sign-ins of the tools (git, `gh`, `az`, `gcloud`).
 9. **Sessions** (5.1 to 5.9, 5.13, 5.14, 6.5, 6.6): started with an account, a name and Remote Control; listed live;

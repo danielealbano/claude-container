@@ -65,6 +65,11 @@ Code version the session image ships.
 ## 4. Projects
 
 - **4.1 A project is a space** holding checkouts and sessions, in its root folder or in subfolders.
+  - A project has an icon, chosen in the form that creates it: "would be cool to have an icon selector with a search
+    bar, somewhat like whatsapp / telegram style but of course with our graphic, style, etc."
+    - READING: the icons are the line icons of the interface, not emoji: 180 of them in six groups, found by name
+      or by a related word. The icon stands beside the project's name in the list of projects, in the side bar and
+      on the project's pages.
 - **4.2 Sharing.** "Everyone can share a project with other people, everything inside a shared project is shared."
   Members start sessions in the same folders, in new empty ones or in ones created from repositories. "The project can
   be deleted by any user of the project with a modal that confirms." Who removes a member: "No one at the moment".
@@ -93,7 +98,8 @@ Code version the session image ships.
     - READING: the frame lets the page's own scripts run, with no origin: no storage, no cookies, no reach into the
       application.
   - OPEN: how Word, Excel and PowerPoint files open. The user asks: "perhaps when we go through office we trigger a
-    special link that gives public access?"
+    special link that gives public access?" and "what would require for it to be "editable"?". The application
+    can be reached from the internet, which such a link needs: "yes, we can make it reachable".
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
 - **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
@@ -338,6 +344,12 @@ Code version the session image ships.
   - No footer with the name, the link to the source code and the licence: "remove it".
   - The project of the quick sessions (4.5) carries no label: "place a ... golden star next to the name (or on the
     right) in the project list".
+  - "no need for these silly explanations", said of the text under the title of the Projects page, of the Tasks
+    box and of the Processes box.
+    - READING: no page and no box carries a text under its title that explains it. What a box shows of its content
+      (the size and date of an opened file) and the warning in the box that deletes a project are not explanations.
+    - OPEN: whether the other short texts go too: the hints under a field, the lines that tell the choices of a
+      form apart, the line under a switch, the notes at the bottom of a box.
   - "You need to use better the visual cues".
     - READING: an icon takes the place of a text label wherever the icon is clear: the tabs, the counts in a row, the
       kind of an MCP server.
