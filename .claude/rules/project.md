@@ -63,6 +63,8 @@ The numbers name entries of `docs/DECISIONS.md`.
 
 - The CLI binary runs unmodified; usage figures come from its state files, NEVER from Claude.ai APIs (2.2, 2.5).
 - A figure that cannot be read shows a dash; reading it NEVER fails anything (2.5).
+- A session's name, folder and state are read from the CLI's files, NEVER through `claude agents` (5.3).
+- A chat file is read from its end, in 64 KB blocks and 8 MB back at most, NEVER whole (5.18).
 - NO database (7.7).
 - NO credential at project level; users NEVER share a container (4.4, 5.5).
 - NO `claude setup-token` (6.2).
