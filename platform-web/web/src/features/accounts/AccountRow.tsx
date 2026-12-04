@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Columns } from '@/components/Columns'
 import { Row } from '@/components/Row'
-import { Tag } from '@/components/Tag'
+import { StatList } from '@/components/StatList'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { UsageMeter } from '@/components/UsageMeter'
@@ -22,31 +22,34 @@ export function AccountRow({ account, onLogIn, children }: AccountRowProps) {
   return (
     <Row
       title={account.email}
-      description={t(`plan.${account.plan}`)}
+      description={
+        <StatList>
+          {t(`plan.${account.plan}`)}
+          {!account.loggedIn && (
+            <Badge tone="attention" wrap>
+              {t('accounts.loggedOut')}
+            </Badge>
+          )}
+        </StatList>
+      }
       trailing={
         account.loggedIn ? (
-          <>
-            <Badge tone="live">{t('accounts.loggedIn')}</Badge>
-            <Button
-              size="sm"
-              onClick={() =>
-                dispatch({
-                  type: 'setAccountLogin',
-                  accountId: account.id,
-                  loggedIn: false,
-                })
-              }
-            >
-              {t('accounts.logOut')}
-            </Button>
-          </>
+          <Button
+            size="row"
+            onClick={() =>
+              dispatch({
+                type: 'setAccountLogin',
+                accountId: account.id,
+                loggedIn: false,
+              })
+            }
+          >
+            {t('accounts.logOut')}
+          </Button>
         ) : (
-          <>
-            <Tag>{t('accounts.loggedOut')}</Tag>
-            <Button size="sm" variant="primary" onClick={onLogIn}>
-              {t('accounts.logIn')}
-            </Button>
-          </>
+          <Button size="row" variant="primary" onClick={onLogIn}>
+            {t('accounts.logIn')}
+          </Button>
         )
       }
     >

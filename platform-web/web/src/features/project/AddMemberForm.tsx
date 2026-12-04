@@ -15,9 +15,10 @@ import { useNotify } from '@/hooks/useNotify'
 
 interface AddMemberFormProps {
   project: Project
+  onDone: () => void
 }
 
-export function AddMemberForm({ project }: AddMemberFormProps) {
+export function AddMemberForm({ project, onDone }: AddMemberFormProps) {
   const { t } = useTranslation()
   const { dispatch } = useDemo()
   const notify = useNotify()
@@ -35,7 +36,7 @@ export function AddMemberForm({ project }: AddMemberFormProps) {
   const add = form.handleSubmit(({ email }) => {
     dispatch({ type: 'addMember', projectId: project.id, email })
     notify(t('members.added', { email }))
-    form.reset()
+    onDone()
   })
   return (
     <Form onSubmit={(event) => void add(event)}>
@@ -51,6 +52,9 @@ export function AddMemberForm({ project }: AddMemberFormProps) {
         <Button variant="primary" type="submit">
           <Icon icon={UserPlus} />
           {t('members.addButton')}
+        </Button>
+        <Button variant="ghost" onClick={onDone}>
+          {t('common.cancel')}
         </Button>
       </Cluster>
     </Form>

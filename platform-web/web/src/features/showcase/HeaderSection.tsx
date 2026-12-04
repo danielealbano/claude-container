@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import { BackAnchor } from '@/components/BackAnchor'
 import { CompactHeader } from '@/components/CompactHeader'
+import { Fold } from '@/components/Fold'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { MeterStrip } from '@/components/MeterStrip'
@@ -56,40 +57,45 @@ export function HeaderSection() {
           </>
         }
       >
-        <MeterStrip label={t('showcase.header.usage')}>
-          <UsageMeter
-            size="sm"
-            label={t('showcase.header.context')}
-            fraction={0.34}
-          />
-          <UsageMeter
-            size="sm"
-            label={t('showcase.header.week')}
-            fraction={0.52}
-          />
-          <UsageMeter
-            size="sm"
-            label={t('showcase.header.fable')}
-            fraction={null}
-          />
-          <UsageMeter
-            size="sm"
-            label={t('showcase.header.cpu')}
-            fraction={0.93}
-          />
-          <SpaceMeter
-            size="sm"
-            label={t('showcase.header.memory')}
-            usedGb={1.9}
-            capGb={4}
-          />
-          <SpaceMeter
-            size="sm"
-            label={t('showcase.header.space')}
-            usedGb={31}
-            capGb={50}
-          />
-        </MeterStrip>
+        <Fold
+          label={t('showcase.header.usage')}
+          summary={t('showcase.header.summary')}
+        >
+          <MeterStrip label={t('showcase.header.usage')}>
+            <UsageMeter
+              size="sm"
+              label={t('showcase.header.context')}
+              fraction={0.34}
+            />
+            <UsageMeter
+              size="sm"
+              label={t('showcase.header.week')}
+              fraction={0.52}
+            />
+            <UsageMeter
+              size="sm"
+              label={t('showcase.header.fable')}
+              fraction={null}
+            />
+            <UsageMeter
+              size="sm"
+              label={t('showcase.header.cpu')}
+              fraction={0.93}
+            />
+            <SpaceMeter
+              size="sm"
+              label={t('showcase.header.memory')}
+              usedGb={1.9}
+              capGb={4}
+            />
+            <SpaceMeter
+              size="sm"
+              label={t('showcase.header.space')}
+              usedGb={31}
+              capGb={50}
+            />
+          </MeterStrip>
+        </Fold>
       </CompactHeader>
     </Panel>
   )

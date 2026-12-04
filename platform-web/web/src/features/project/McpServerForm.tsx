@@ -16,7 +16,7 @@ import { uniqueSlug } from '@/lib/slug'
 interface McpServerFormProps {
   projectId: string
   server?: McpServer
-  onDone?: () => void
+  onDone: () => void
 }
 
 export function McpServerForm({
@@ -33,16 +33,21 @@ export function McpServerForm({
     defaultValues: {
       name: server?.name ?? '',
       kind: server?.kind ?? ('remote' as const),
+      auth: server?.auth ?? ('oauth' as const),
       address: server?.kind === 'remote' ? server.target : '',
       command: server?.kind === 'command' ? server.target : '',
     },
   })
   const kind = useWatch({ control: form.control, name: 'kind' })
+  const auth = useWatch({ control: form.control, name: 'auth' })
   const errors = form.formState.errors
 
   const save = form.handleSubmit((values) => {
     const target = values.kind === 'remote' ? values.address : values.command
-    const same = server?.kind === values.kind && server.target === target
+    const same =
+      server?.kind === values.kind &&
+      server.target === target &&
+      server.auth === values.auth
     dispatch({
       type: 'saveMcpServer',
       server: {
@@ -56,13 +61,16 @@ export function McpServerForm({
         name: values.name,
         kind: values.kind,
         target,
-        needsSignIn: same ? server.needsSignIn : values.kind === 'remote',
+        auth: values.auth,
+        needsSignIn: same
+          ? server.needsSignIn
+          : values.auth === 'token' || values.kind === 'remote',
         signedIn: same ? server.signedIn : false,
+        failed: same ? server.failed : false,
       },
     })
     notify(t('mcpForm.saved', { name: values.name }))
-    form.reset()
-    onDone?.()
+    onDone()
   })
 
   return (
@@ -109,15 +117,30 @@ export function McpServerForm({
           },
         ]}
       />
+      <ChoiceCards
+        legend={t('mcpForm.auth')}
+        value={auth}
+        onValueChange={(next) => form.setValue('auth', next)}
+        choices={[
+          {
+            value: 'oauth',
+            label: t('mcpForm.oauth'),
+            description: t('mcpForm.oauthText'),
+          },
+          {
+            value: 'token',
+            label: t('mcpForm.token'),
+            description: t('mcpForm.tokenText'),
+          },
+        ]}
+      />
       <Cluster>
         <Button variant="primary" type="submit">
           {server ? t('common.save') : t('mcpForm.add')}
         </Button>
-        {onDone && (
-          <Button variant="ghost" onClick={onDone}>
-            {t('common.cancel')}
-          </Button>
-        )}
+        <Button variant="ghost" onClick={onDone}>
+          {t('common.cancel')}
+        </Button>
       </Cluster>
     </Form>
   )

@@ -1,8 +1,10 @@
 import { Pencil, Plus, Power, Settings, Trash2 } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ActionMenu } from '@/components/ActionMenu'
 import { Cluster } from '@/components/Cluster'
+import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { Icon } from '@/components/Icon'
 import { Panel } from '@/components/Panel'
 import { TextAnchor } from '@/components/TextAnchor'
@@ -12,6 +14,7 @@ import { useNotify } from '@/hooks/useNotify'
 export function ButtonsSection() {
   const { t } = useTranslation()
   const notify = useNotify()
+  const [confirming, setConfirming] = useState(false)
   return (
     <Panel title={t('showcase.buttons.title')} gap="md">
       <Cluster>
@@ -59,9 +62,28 @@ export function ButtonsSection() {
           {t('showcase.buttons.link')}
         </TextAnchor>
       </Cluster>
+      <Cluster>
+        <Button size="row" variant="primary">
+          {t('showcase.buttons.signIn')}
+        </Button>
+        <Button size="row">{t('showcase.buttons.signOut')}</Button>
+        <Button variant="danger" onClick={() => setConfirming(true)}>
+          <Icon icon={Trash2} />
+          {t('showcase.buttons.delete')}
+        </Button>
+      </Cluster>
       <Button variant="primary" wide>
         {t('showcase.buttons.wide')}
       </Button>
+      <ConfirmDialog
+        open={confirming}
+        onOpenChange={setConfirming}
+        title={t('showcase.buttons.confirmTitle')}
+        text={t('showcase.buttons.confirmText')}
+        icon={Trash2}
+        confirm={t('showcase.buttons.delete')}
+        onConfirm={() => notify(t('showcase.buttons.deleted'))}
+      />
     </Panel>
   )
 }

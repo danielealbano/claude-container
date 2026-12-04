@@ -1,14 +1,16 @@
+import { Plug } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Icon } from '@/components/Icon'
 import { Panel } from '@/components/Panel'
-import { Tag } from '@/components/Tag'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { McpServer, Session } from '@/demo/types'
 import { McpServerRows } from '@/features/project/McpServerRows'
 import { ManageLink } from '@/features/session/ManageLink'
 import { McpSignInSteps } from '@/features/session/McpSignInSteps'
+import { McpTokenForm } from '@/features/session/McpTokenForm'
 import { useDemo } from '@/hooks/useDemo'
 
 interface SessionMcpTabProps {
@@ -35,26 +37,39 @@ export function SessionMcpTab({ session }: SessionMcpTabProps) {
   }
 
   function stateOf(server: McpServer) {
-    if (!server.needsSignIn) return <Tag>{t('tools.noSignIn')}</Tag>
+    if (server.failed) {
+      return (
+        <Badge tone="danger" wrap>
+          {t('tools.failed')}
+        </Badge>
+      )
+    }
+    if (server.needsSignIn && !server.signedIn) {
+      return (
+        <Badge tone="attention" wrap>
+          {t(`tools.required.${server.auth}`)}
+        </Badge>
+      )
+    }
+    return null
+  }
+
+  function actionOf(server: McpServer) {
+    if (!server.needsSignIn) return null
     if (server.signedIn) {
       return (
-        <>
-          <Badge tone="live">{t('tools.signedIn')}</Badge>
-          <Button
-            size="sm"
-            onClick={() =>
-              dispatch({ type: 'signOutMcp', serverId: server.id })
-            }
-          >
-            {t('common.signOut')}
-          </Button>
-        </>
+        <Button
+          size="row"
+          onClick={() => dispatch({ type: 'signOutMcp', serverId: server.id })}
+        >
+          {t('common.signOut')}
+        </Button>
       )
     }
     return (
       signingIn !== server.id && (
         <Button
-          size="sm"
+          size="row"
           variant="primary"
           onClick={() => setSigningIn(server.id)}
         >
@@ -64,21 +79,34 @@ export function SessionMcpTab({ session }: SessionMcpTabProps) {
     )
   }
 
+  function signInOf(server: McpServer) {
+    if (signingIn !== server.id || server.signedIn) return null
+    if (server.auth === 'token') {
+      return (
+        <McpTokenForm
+          server={server}
+          onFinish={() => setSigningIn(null)}
+          onCancel={() => cancel(server)}
+        />
+      )
+    }
+    return (
+      <McpSignInSteps
+        server={server}
+        onFinish={() => setSigningIn(null)}
+        onCancel={() => cancel(server)}
+      />
+    )
+  }
+
   return (
     <Panel title={t('tools.mcp')}>
       <McpServerRows
         projectId={session.projectId}
-        trailing={stateOf}
-        detail={(server) =>
-          signingIn === server.id &&
-          !server.signedIn && (
-            <McpSignInSteps
-              server={server}
-              onFinish={() => setSigningIn(null)}
-              onCancel={() => cancel(server)}
-            />
-          )
-        }
+        leading={() => <Icon icon={Plug} className="text-ink-2" />}
+        description={stateOf}
+        trailing={actionOf}
+        detail={signInOf}
       />
       <ManageLink projectId={session.projectId} part="mcp" />
     </Panel>

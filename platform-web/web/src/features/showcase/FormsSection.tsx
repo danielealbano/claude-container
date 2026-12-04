@@ -1,19 +1,23 @@
+import { FolderUp, Upload as UploadIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ChoiceCards } from '@/components/ChoiceCards'
-import { DropZone } from '@/components/DropZone'
+import { Cluster } from '@/components/Cluster'
+import { FileDrop } from '@/components/FileDrop'
 import { Panel } from '@/components/Panel'
 import { SelectField } from '@/components/SelectField'
 import { SwitchField } from '@/components/SwitchField'
 import { TextAreaField } from '@/components/TextAreaField'
 import { TextField } from '@/components/TextField'
+import { UploadButton } from '@/components/UploadButton'
 import {
   defaultAccount,
   sampleAccounts,
   sampleSessions,
 } from '@/features/showcase/data'
 import { useNotify } from '@/hooks/useNotify'
+import { canPickFolders, type Upload } from '@/lib/uploads'
 
 export function FormsSection() {
   const { t } = useTranslation()
@@ -22,6 +26,8 @@ export function FormsSection() {
   const [account, setAccount] = useState(defaultAccount)
   const [remind, setRemind] = useState(true)
   const [kind, setKind] = useState<'remote' | 'local'>('remote')
+  const uploaded = (uploads: Upload[]) =>
+    notify(t('showcase.forms.uploaded', { count: uploads.length }))
   return (
     <Panel title={t('showcase.forms.title')}>
       <TextField
@@ -81,12 +87,28 @@ export function FormsSection() {
           },
         ]}
       />
-      <DropZone
-        label={t('showcase.forms.drop')}
-        onFiles={(files) =>
-          notify(t('showcase.forms.uploaded', { count: files.length }))
-        }
-      />
+      <FileDrop
+        onUploads={uploaded}
+        onError={() => notify(t('showcase.forms.uploadFailed'))}
+      >
+        <Cluster gap="sm">
+          <UploadButton
+            variant="primary"
+            icon={UploadIcon}
+            label={t('showcase.forms.upload')}
+            onUploads={uploaded}
+          />
+          {canPickFolders && (
+            <UploadButton
+              icon={FolderUp}
+              label={t('showcase.forms.uploadFolder')}
+              folders
+              compact
+              onUploads={uploaded}
+            />
+          )}
+        </Cluster>
+      </FileDrop>
     </Panel>
   )
 }

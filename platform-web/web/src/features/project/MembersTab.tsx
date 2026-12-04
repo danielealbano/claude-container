@@ -1,12 +1,14 @@
 import { useNavigate } from '@tanstack/react-router'
 import { UserMinus } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { AddButton } from '@/components/AddButton'
+import { AddRow } from '@/components/AddRow'
 import { Icon } from '@/components/Icon'
 import { Panel } from '@/components/Panel'
 import { Row } from '@/components/Row'
 import { RowList } from '@/components/RowList'
-import { Split } from '@/components/Split'
 import { Tag } from '@/components/Tag'
 import { Button } from '@/components/ui/button'
 import type { Member, Project } from '@/demo/types'
@@ -23,6 +25,7 @@ export function MembersTab({ project }: MembersTabProps) {
   const { state, dispatch } = useDemo()
   const navigate = useNavigate()
   const notify = useNotify()
+  const [adding, setAdding] = useState(false)
 
   function remove(member: Member) {
     dispatch({
@@ -40,54 +43,59 @@ export function MembersTab({ project }: MembersTabProps) {
   }
 
   return (
-    <Split
-      main={
-        <Panel title={t('members.title')} description={t('members.text')}>
-          <RowList>
-            {project.members.map((member) => {
-              const you = member.email === state.user
-              return (
-                <Row
-                  key={member.email}
-                  title={member.email}
-                  description={
-                    member.owner
-                      ? t('members.roleOwner')
-                      : t('members.roleMember')
-                  }
-                  trailing={
-                    <>
-                      {you && <Tag>{t('common.you')}</Tag>}
-                      {you && !member.owner && (
-                        <Button size="sm" onClick={leave}>
-                          {t('members.leave')}
-                        </Button>
-                      )}
-                      {!you && !member.owner && (
-                        <Button
-                          size="sm"
-                          aria-label={t('members.removeNamed', {
-                            email: member.email,
-                          })}
-                          onClick={() => remove(member)}
-                        >
-                          <Icon icon={UserMinus} />
-                          {t('common.remove')}
-                        </Button>
-                      )}
-                    </>
-                  }
-                />
-              )
-            })}
-          </RowList>
-        </Panel>
+    <Panel
+      title={t('members.title')}
+      description={t('members.text')}
+      action={
+        !adding && (
+          <AddButton
+            label={t('members.addTitle')}
+            onClick={() => setAdding(true)}
+          />
+        )
       }
-      aside={
-        <Panel title={t('members.addTitle')}>
-          <AddMemberForm project={project} />
-        </Panel>
-      }
-    />
+    >
+      <RowList>
+        {adding && (
+          <AddRow title={t('members.newTitle')}>
+            <AddMemberForm project={project} onDone={() => setAdding(false)} />
+          </AddRow>
+        )}
+        {project.members.map((member) => {
+          const you = member.email === state.user
+          return (
+            <Row
+              key={member.email}
+              title={member.email}
+              description={
+                member.owner ? t('members.roleOwner') : t('members.roleMember')
+              }
+              trailing={
+                <>
+                  {you && <Tag>{t('common.you')}</Tag>}
+                  {you && !member.owner && (
+                    <Button size="sm" onClick={leave}>
+                      {t('members.leave')}
+                    </Button>
+                  )}
+                  {!you && !member.owner && (
+                    <Button
+                      size="sm"
+                      aria-label={t('members.removeNamed', {
+                        email: member.email,
+                      })}
+                      onClick={() => remove(member)}
+                    >
+                      <Icon icon={UserMinus} />
+                      {t('common.remove')}
+                    </Button>
+                  )}
+                </>
+              }
+            />
+          )
+        })}
+      </RowList>
+    </Panel>
   )
 }

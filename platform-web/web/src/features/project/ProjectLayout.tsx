@@ -2,11 +2,11 @@ import { Outlet } from '@tanstack/react-router'
 import {
   Archive,
   Folder,
-  Link2,
   Plug,
   Plus,
   Puzzle,
   Settings,
+  Share2,
   Sparkles,
   SquareTerminal,
   Users,
@@ -51,7 +51,7 @@ export function ProjectLayout({ projectId }: ProjectLayoutProps) {
         meta={
           <StatList>
             {!isOwner(state, projectId) && (
-              <Stat icon={Link2} label={t('projects.sharedBy')}>
+              <Stat icon={Share2} label={t('projects.sharedBy')}>
                 {owner?.email}
               </Stat>
             )}

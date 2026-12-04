@@ -62,14 +62,18 @@ export interface Session {
 
 export type McpServerKind = 'remote' | 'command'
 
+export type McpServerAuth = 'oauth' | 'token'
+
 export interface McpServer {
   id: string
   projectId: string
   name: string
   kind: McpServerKind
   target: string
+  auth: McpServerAuth
   needsSignIn: boolean
   signedIn: boolean
+  failed: boolean
 }
 
 export interface Plugin {
@@ -157,7 +161,7 @@ export type DemoAction =
       place: FilePlace
       projectId: string
       path: string[]
-      files: FileEntry[]
+      entries: FileEntry[]
     }
   | { type: 'dismissLinkRequest'; requestId: string }
   | { type: 'setTool'; toolId: ToolId; signedIn: boolean }

@@ -1,3 +1,4 @@
+import { mergeEntries } from '@/demo/files'
 import { startingContainer } from '@/demo/sessions'
 import { demoNow } from '@/demo/time'
 import type {
@@ -26,13 +27,13 @@ function upsert<T extends { id: string }>(items: T[], item: T): T[] {
 function withFiles(
   entries: FileEntry[],
   path: string[],
-  files: FileEntry[],
+  added: FileEntry[],
 ): FileEntry[] {
   const [head, ...rest] = path
-  if (head === undefined) return [...entries, ...files]
+  if (head === undefined) return mergeEntries(entries, added)
   return entries.map((entry) =>
     entry.name === head && entry.children
-      ? { ...entry, children: withFiles(entry.children, rest, files) }
+      ? { ...entry, children: withFiles(entry.children, rest, added) }
       : entry,
   )
 }
@@ -246,7 +247,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
       return action.place === 'home'
         ? {
             ...state,
-            homeFiles: withFiles(state.homeFiles, action.path, action.files),
+            homeFiles: withFiles(state.homeFiles, action.path, action.entries),
           }
         : {
             ...state,
@@ -255,7 +256,7 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
               [action.projectId]: withFiles(
                 state.projectFiles[action.projectId] ?? [],
                 action.path,
-                action.files,
+                action.entries,
               ),
             },
           }

@@ -22,7 +22,7 @@ const schema = z.object({
 interface SkillFormProps {
   projectId: string
   skill?: Skill
-  onDone?: () => void
+  onDone: () => void
 }
 
 export function SkillForm({ projectId, skill, onDone }: SkillFormProps) {
@@ -56,8 +56,7 @@ export function SkillForm({ projectId, skill, onDone }: SkillFormProps) {
       },
     })
     notify(t('skillForm.saved', { name: values.name }))
-    form.reset()
-    onDone?.()
+    onDone()
   })
 
   return (
@@ -85,11 +84,9 @@ export function SkillForm({ projectId, skill, onDone }: SkillFormProps) {
         <Button variant="primary" type="submit">
           {skill ? t('common.save') : t('skillForm.add')}
         </Button>
-        {onDone && (
-          <Button variant="ghost" onClick={onDone}>
-            {t('common.cancel')}
-          </Button>
-        )}
+        <Button variant="ghost" onClick={onDone}>
+          {t('common.cancel')}
+        </Button>
       </Cluster>
     </Form>
   )

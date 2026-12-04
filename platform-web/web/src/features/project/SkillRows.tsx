@@ -11,17 +11,26 @@ import { useDemo } from '@/hooks/useDemo'
 
 interface SkillRowsProps {
   projectId: string
+  first?: ReactNode
   trailing?: (skill: Skill) => ReactNode
   detail?: (skill: Skill) => ReactNode
 }
 
-export function SkillRows({ projectId, trailing, detail }: SkillRowsProps) {
+export function SkillRows({
+  projectId,
+  first,
+  trailing,
+  detail,
+}: SkillRowsProps) {
   const { t } = useTranslation()
   const { state } = useDemo()
   const skills = state.skills.filter((skill) => skill.projectId === projectId)
   return (
-    <DataState empty={skills.length === 0 ? t('tools.skillsEmpty') : undefined}>
+    <DataState
+      empty={skills.length === 0 && !first ? t('tools.skillsEmpty') : undefined}
+    >
       <RowList>
+        {first}
         {skills.map((skill) => (
           <Row
             key={skill.id}

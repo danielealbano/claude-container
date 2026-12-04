@@ -160,7 +160,6 @@
     "home": "Your home folder",
     "homeRoot": "home",
     "path": "Folder",
-    "drop": "Drop files here, or tap to choose them",
     "empty": "This folder is empty.",
     "missing": "This folder does not exist.",
     "added_one": "{{count}} file added",
@@ -168,7 +167,11 @@
     "changed": "changed {{when}}",
     "folderName": "{{name}}/",
     "fileMeta": "{{size}} · {{changed}}",
-    "downloadNamed": "Download {{name}}"
+    "downloadNamed": "Download {{name}}",
+    "upload": "Upload",
+    "uploadFolder": "Upload a folder",
+    "uploadFailed": "The files could not be read.",
+    "folderAdded": "Folder added"
   },
   "linkRequest": {
     "finish": "Finish sign-in",
@@ -186,10 +189,9 @@
     "mcpText": "Every member gets them and signs in for themselves, from a session. A running session uses a change once Claude Code is restarted in it.",
     "mcpEmpty": "This project has no MCP server.",
     "kinds": {
-      "remote": "Remote server · {{target}}",
-      "command": "Command · {{target}}"
+      "remote": "Remote server · {{target}} · {{auth}}",
+      "command": "Command · {{target}} · {{auth}}"
     },
-    "signedIn": "Signed in",
     "actionsFor": "Actions for {{name}}",
     "plugins": "Plugins",
     "pluginsText": "Each one is a folder of the project, taken from a repository.",
@@ -199,7 +201,15 @@
     "skillsEmpty": "This project has no skill.",
     "removed": "{{name}} removed",
     "removeNamed": "Remove {{name}}",
-    "noSignIn": "No sign-in needed"
+    "auths": {
+      "oauth": "OAuth",
+      "token": "token"
+    },
+    "required": {
+      "oauth": "Sign-in required",
+      "token": "Token required"
+    },
+    "failed": "Cannot connect"
   },
   "mcpForm": {
     "addTitle": "Add MCP server",
@@ -216,7 +226,19 @@
     "command": "Command",
     "commandText": "Started with each session.",
     "commandLine": "Command line",
-    "commandRequired": "Write the command that starts the server."
+    "commandRequired": "Write the command that starts the server.",
+    "newTitle": "New MCP server",
+    "auth": "Authentication",
+    "oauth": "OAuth",
+    "oauthText": "Each member signs in from a session, when the server asks.",
+    "token": "Token",
+    "tokenText": "Each member enters their own token from a session. It is never kept in the project."
+  },
+  "mcpToken": {
+    "label": "Your token for {{name}}",
+    "hint": "It is kept in your own storage, for you alone. The other members enter theirs.",
+    "required": "Paste your token.",
+    "save": "Save token"
   },
   "pluginForm": {
     "title": "Add plugin",
@@ -224,7 +246,8 @@
     "added": "{{name}} added",
     "repository": "Address of its repository",
     "repositoryHint": "The plugin is named after its repository.",
-    "repositoryInvalid": "Write the whole address. It starts with https://"
+    "repositoryInvalid": "Write the whole address. It starts with https://",
+    "newTitle": "New plugin"
   },
   "skillForm": {
     "addTitle": "Add skill",
@@ -236,7 +259,8 @@
     "whenHint": "One sentence. Claude reads it to decide.",
     "whenRequired": "Say when Claude should use it.",
     "instructions": "Instructions",
-    "instructionsRequired": "Write what Claude should do."
+    "instructionsRequired": "Write what Claude should do.",
+    "newTitle": "New skill"
   },
   "members": {
     "title": "Members",
@@ -244,14 +268,15 @@
     "addTitle": "Add a colleague",
     "add": "Email address of the colleague",
     "emailInvalid": "Write the full email address of a colleague who is not a member yet.",
-    "addButton": "Add to the project",
+    "addButton": "Add member",
     "added": "{{email}} added",
     "removed": "{{email}} removed",
     "left": "You left {{project}}",
     "leave": "Leave the project",
     "removeNamed": "Remove {{email}}",
     "roleOwner": "Owner",
-    "roleMember": "Member"
+    "roleMember": "Member",
+    "newTitle": "New member"
   },
   "settings": {
     "quickTitle": "Quick sessions",
@@ -267,7 +292,7 @@
     "delete": "Delete the project",
     "deleteConfirmText": "Its files, its sessions and its chats are deleted for every member. This cannot be undone.",
     "deleted": "{{project}} deleted",
-    "deleteConfirm": "Delete {{project}}"
+    "deleteConfirmTitle": "Delete {{project}}?"
   },
   "project": {
     "tabs": {
@@ -297,13 +322,14 @@
     "taskMeta": "{{minutes}} min · {{cpu}}% CPU · {{memory}} MB",
     "stopTask": "Stop {{command}}",
     "meters": {
-      "label": "Usage",
+      "label": "Usage and load",
       "context": "Context",
       "week": "This week",
       "fable": "Fable week",
       "cpu": "CPU",
       "memory": "Memory",
-      "space": "Space"
+      "space": "Space",
+      "summary": "Context {{value}}"
     },
     "tabs": {
       "label": "Parts of the session",
@@ -321,7 +347,6 @@
     "claudeText": "You pick one of them when you start a session. You log in once: every session of yours uses the same login.",
     "claudeName": "Claude",
     "addClaude": "Add Claude account",
-    "loggedIn": "Logged in",
     "loggedOut": "Logged out",
     "week": "This week",
     "fable": "Fable this week",
@@ -411,7 +436,13 @@
       "edit": "Edit",
       "remove": "Remove",
       "wide": "Full width, as on a phone",
-      "link": "A link in a sentence"
+      "link": "A link in a sentence",
+      "delete": "Delete the project",
+      "confirmTitle": "Delete billing-service?",
+      "confirmText": "Its files, its sessions and its chats are deleted for every member. This cannot be undone.",
+      "deleted": "Nothing was deleted: this is the components page.",
+      "signIn": "Sign in",
+      "signOut": "Sign out"
     },
     "meters": {
       "title": "Progress bars",
@@ -439,8 +470,11 @@
       "meta": "{{state}} · {{folder}}",
       "remote": "Remote server · {{address}}",
       "command": "Command · {{command}}",
-      "signedIn": "Signed in",
-      "empty": "No archived session."
+      "empty": "No archived session.",
+      "add": "Add server",
+      "new": "New server",
+      "name": "Name",
+      "required": "Sign-in required"
     },
     "tabs": {
       "title": "Tabs",
@@ -468,7 +502,8 @@
       "memory": "Memory",
       "space": "Space",
       "restart": "Restart",
-      "stop": "Stop"
+      "stop": "Stop",
+      "summary": "Context 34%"
     },
     "forms": {
       "title": "Forms",
@@ -486,9 +521,11 @@
       "remoteDescription": "Reached over HTTP.",
       "local": "Command",
       "localDescription": "Started with the session.",
-      "drop": "Drop files here, or tap to choose",
       "uploaded_one": "{{count}} file added",
-      "uploaded_other": "{{count}} files added"
+      "uploaded_other": "{{count}} files added",
+      "upload": "Upload",
+      "uploadFolder": "Upload a folder",
+      "uploadFailed": "The files could not be read."
     },
     "terminal": {
       "title": "Terminal",

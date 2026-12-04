@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Row } from '@/components/Row'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { ToolId } from '@/demo/types'
 import { toolsWithoutCommand } from '@/features/accounts/signInTargets'
@@ -30,10 +29,9 @@ export function ToolRow({ toolId, onSignIn, children }: ToolRowProps) {
       }
       trailing={
         <>
-          {signedIn && <Badge tone="live">{t('tools.signedIn')}</Badge>}
           {signedIn && (
             <Button
-              size="sm"
+              size="row"
               onClick={() =>
                 dispatch({ type: 'setTool', toolId, signedIn: false })
               }
@@ -42,7 +40,7 @@ export function ToolRow({ toolId, onSignIn, children }: ToolRowProps) {
             </Button>
           )}
           {!signedIn && !asked && (
-            <Button size="sm" variant="primary" onClick={onSignIn}>
+            <Button size="row" variant="primary" onClick={onSignIn}>
               {t('common.signIn')}
             </Button>
           )}

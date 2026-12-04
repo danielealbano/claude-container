@@ -1,11 +1,12 @@
-import { LogOut, Plus } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { AddButton } from '@/components/AddButton'
+import { AddRow } from '@/components/AddRow'
 import { Icon } from '@/components/Icon'
 import { PageHeader } from '@/components/PageHeader'
 import { Panel } from '@/components/Panel'
-import { Row } from '@/components/Row'
 import { RowList } from '@/components/RowList'
 import { Split } from '@/components/Split'
 import { SwitchField } from '@/components/SwitchField'
@@ -95,13 +96,10 @@ export function AccountsPage() {
               title={t('accounts.claude')}
               description={t('accounts.claudeText')}
               action={
-                <Button
-                  size="sm"
+                <AddButton
+                  label={t('accounts.addClaude')}
                   onClick={() => setTarget({ kind: 'claude', accountId: null })}
-                >
-                  <Icon icon={Plus} />
-                  {t('accounts.addClaude')}
-                </Button>
+                />
               }
             >
               <RowList>
@@ -119,7 +117,9 @@ export function AccountsPage() {
                   </AccountRow>
                 ))}
                 {target?.kind === 'claude' && target.accountId === null && (
-                  <Row title={t('accounts.newClaude')}>{claudeTerminal}</Row>
+                  <AddRow title={t('accounts.newClaude')}>
+                    {claudeTerminal}
+                  </AddRow>
                 )}
               </RowList>
             </Panel>

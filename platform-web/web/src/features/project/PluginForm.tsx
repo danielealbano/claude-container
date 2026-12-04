@@ -25,9 +25,10 @@ function nameOf(repository: string): string {
 
 interface PluginFormProps {
   projectId: string
+  onDone: () => void
 }
 
-export function PluginForm({ projectId }: PluginFormProps) {
+export function PluginForm({ projectId, onDone }: PluginFormProps) {
   const { t } = useTranslation()
   const { state, dispatch } = useDemo()
   const notify = useNotify()
@@ -52,7 +53,7 @@ export function PluginForm({ projectId }: PluginFormProps) {
       },
     })
     notify(t('pluginForm.added', { name }))
-    form.reset()
+    onDone()
   })
 
   return (
@@ -70,6 +71,9 @@ export function PluginForm({ projectId }: PluginFormProps) {
       <Cluster>
         <Button variant="primary" type="submit">
           {t('pluginForm.add')}
+        </Button>
+        <Button variant="ghost" onClick={onDone}>
+          {t('common.cancel')}
         </Button>
       </Cluster>
     </Form>

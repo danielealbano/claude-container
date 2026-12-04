@@ -9,8 +9,10 @@ interface BadgeProps extends VariantProps<typeof badgeVariants> {
   children: ReactNode
 }
 
-export function Badge({ tone, className, children }: BadgeProps) {
+export function Badge({ tone, wrap, className, children }: BadgeProps) {
   return (
-    <span className={cn(badgeVariants({ tone }), className)}>{children}</span>
+    <span className={cn(badgeVariants({ tone, wrap }), className)}>
+      {children}
+    </span>
   )
 }

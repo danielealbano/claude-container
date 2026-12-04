@@ -1,4 +1,4 @@
-import { Link2 } from 'lucide-react'
+import { Share2 } from 'lucide-react'
 
 import { Mark } from '@/components/Mark'
 
@@ -7,5 +7,5 @@ interface SharedMarkProps {
 }
 
 export function SharedMark({ label }: SharedMarkProps) {
-  return <Mark icon={Link2} label={label} />
+  return <Mark icon={Share2} label={label} />
 }

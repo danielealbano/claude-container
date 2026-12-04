@@ -1,9 +1,7 @@
-import { Globe, SquareTerminal } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { DataState } from '@/components/DataState'
-import { Icon } from '@/components/Icon'
 import { Row } from '@/components/Row'
 import { RowList } from '@/components/RowList'
 import type { McpServer } from '@/demo/types'
@@ -11,12 +9,18 @@ import { useDemo } from '@/hooks/useDemo'
 
 interface McpServerRowsProps {
   projectId: string
+  first?: ReactNode
+  leading: (server: McpServer) => ReactNode
+  description: (server: McpServer) => ReactNode
   trailing: (server: McpServer) => ReactNode
   detail: (server: McpServer) => ReactNode
 }
 
 export function McpServerRows({
   projectId,
+  first,
+  leading,
+  description,
   trailing,
   detail,
 }: McpServerRowsProps) {
@@ -26,21 +30,17 @@ export function McpServerRows({
     (server) => server.projectId === projectId,
   )
   return (
-    <DataState empty={servers.length === 0 ? t('tools.mcpEmpty') : undefined}>
+    <DataState
+      empty={servers.length === 0 && !first ? t('tools.mcpEmpty') : undefined}
+    >
       <RowList>
+        {first}
         {servers.map((server) => (
           <Row
             key={server.id}
-            leading={
-              <Icon
-                icon={server.kind === 'remote' ? Globe : SquareTerminal}
-                className="text-ink-2"
-              />
-            }
+            leading={leading(server)}
             title={server.name}
-            description={t(`tools.kinds.${server.kind}`, {
-              target: server.target,
-            })}
+            description={description(server)}
             trailing={trailing(server)}
           >
             {detail(server)}

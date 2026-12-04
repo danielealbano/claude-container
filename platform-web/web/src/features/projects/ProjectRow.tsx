@@ -1,4 +1,4 @@
-import { Folder, Link2, SquareTerminal, Users } from 'lucide-react'
+import { Folder, Share2, SquareTerminal, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from '@/components/Icon'
@@ -39,7 +39,7 @@ export function ProjectRow({ project }: ProjectRowProps) {
       description={
         <StatList>
           {!isOwner(state, project.id) && (
-            <Stat icon={Link2} label={t('projects.sharedBy')}>
+            <Stat icon={Share2} label={t('projects.sharedBy')}>
               {owner?.email}
             </Stat>
           )}

@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Columns } from '@/components/Columns'
-import { Cluster } from '@/components/Cluster'
+import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { Icon } from '@/components/Icon'
 import { Notice } from '@/components/Notice'
 import { Panel } from '@/components/Panel'
@@ -12,7 +12,6 @@ import { SpaceMeter } from '@/components/SpaceMeter'
 import { SwitchField } from '@/components/SwitchField'
 import { Text } from '@/components/Text'
 import { Button } from '@/components/ui/button'
-import { isOwner } from '@/demo/selectors'
 import type { Project } from '@/demo/types'
 import { useDemo } from '@/hooks/useDemo'
 import { useNotify } from '@/hooks/useNotify'
@@ -72,38 +71,27 @@ export function SettingsTab({ project }: SettingsTabProps) {
           </Text>
         </Panel>
       </Columns>
-      {isOwner(state, project.id) && (
-        <Panel
-          tone="danger"
-          title={t('settings.deleteTitle')}
-          description={t('settings.deleteText')}
-          action={
-            !deleting && (
-              <Button variant="danger" onClick={() => setDeleting(true)}>
-                <Icon icon={Trash2} />
-                {t('settings.delete')}
-              </Button>
-            )
-          }
-        >
-          {deleting && (
-            <>
-              <Text tone="danger" weight="strong">
-                {t('settings.deleteConfirmText')}
-              </Text>
-              <Cluster>
-                <Button variant="danger" onClick={deleteProject}>
-                  <Icon icon={Trash2} />
-                  {t('settings.deleteConfirm', { project: project.name })}
-                </Button>
-                <Button variant="ghost" onClick={() => setDeleting(false)}>
-                  {t('common.cancel')}
-                </Button>
-              </Cluster>
-            </>
-          )}
-        </Panel>
-      )}
+      <Panel
+        tone="danger"
+        title={t('settings.deleteTitle')}
+        description={t('settings.deleteText')}
+        action={
+          <Button variant="danger" onClick={() => setDeleting(true)}>
+            <Icon icon={Trash2} />
+            {t('settings.delete')}
+          </Button>
+        }
+      >
+        <ConfirmDialog
+          open={deleting}
+          onOpenChange={setDeleting}
+          title={t('settings.deleteConfirmTitle', { project: project.name })}
+          text={t('settings.deleteConfirmText')}
+          icon={Trash2}
+          confirm={t('settings.delete')}
+          onConfirm={deleteProject}
+        />
+      </Panel>
     </>
   )
 }
