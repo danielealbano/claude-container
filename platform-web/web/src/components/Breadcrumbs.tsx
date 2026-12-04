@@ -20,7 +20,7 @@ export function Breadcrumbs({
       <nav aria-label={label}>
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body">
           {Children.map(children, (child) => (
-            <li className="flex items-center gap-2 *:min-h-11 after:text-ink-3 after:content-['/'] last:after:hidden">
+            <li className="flex items-center gap-2 *:min-h-11 *:min-w-11 *:justify-center after:text-ink-3 after:content-['/'] last:after:hidden">
               {child}
             </li>
           ))}
