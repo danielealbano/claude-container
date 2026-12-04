@@ -34,6 +34,23 @@ export const exportSampleSource = [
   '',
 ].join('\n')
 
+const logLevels = ['INFO ', 'INFO ', 'DEBUG', 'INFO ', 'WARN ']
+
+const logRoutes = ['GET /invoices', 'POST /invoices', 'GET /customers']
+
+function twoDigits(value: number): string {
+  return String(value).padStart(2, '0')
+}
+
+export const apiLogSource = Array.from({ length: 26000 }, (_, row) => {
+  const stamp = `2026-12-03T${twoDigits(8 + Math.floor(row / 3600))}:${twoDigits(Math.floor(row / 60) % 60)}:${twoDigits(row % 60)}Z`
+  const level = logLevels[row % logLevels.length] ?? 'INFO '
+  const route = (logRoutes[row % logRoutes.length] ?? '').padEnd(14)
+  const request = String(row + 1).padStart(6, '0')
+  const took = String(3 + ((row * 17) % 240)).padStart(3, '0')
+  return `${stamp} ${level} billing-api request=${request} ${route} status=200 took=${took}ms`
+}).join('\n')
+
 export const archiveSample = Uint8Array.from(
   { length: 2048 },
   (_, at) => (at * 37 + 31) % 256,

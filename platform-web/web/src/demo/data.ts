@@ -1,4 +1,5 @@
 import {
+  apiLogSource,
   archiveSample,
   billingReviewAddress,
   composeSource,
@@ -601,6 +602,7 @@ export const startingState: DemoState = {
         2 * day,
       ),
       sniffedFile('compose', 'compose.yaml', composeSource, 5 * day),
+      sniffedFile('api-log', 'api.log', apiLogSource, 5),
       sniffedFile('sample', 'export-sample.csv', exportSampleSource, day),
       sniffedFile('archive', 'invoices-2025.tar.gz', archiveSample, 30 * day),
     ],

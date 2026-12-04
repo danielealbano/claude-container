@@ -6,6 +6,7 @@ import { OpenInTabButton } from '@/components/OpenInTabButton'
 import { Panel } from '@/components/Panel'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import {
+  apiLogSource,
   invoicesPageFile,
   invoiceSource,
   pricingProposalAddress,
@@ -15,17 +16,21 @@ import {
 import type { FileSource } from '@/lib/fileKinds'
 import { officePageAddress } from '@/lib/office'
 
-type Sample = 'markdown' | 'code' | 'html' | 'pdf' | 'office'
+type Sample = 'markdown' | 'code' | 'log' | 'html' | 'pdf' | 'office'
 
 const samples: Record<Sample, FileSource> = {
   markdown: { kind: 'markdown', file: readmeFile },
   code: { kind: 'text', file: new Blob([invoiceSource]) },
+  log: { kind: 'text', file: new Blob([apiLogSource]) },
   html: { kind: 'html', file: invoicesPageFile },
   pdf: { kind: 'pdf', file: pricingReviewFile },
   office: { kind: 'word', address: pricingProposalAddress },
 }
 
-const names: Partial<Record<Sample, string>> = { code: 'invoice.go' }
+const names: Partial<Record<Sample, string>> = {
+  code: 'invoice.go',
+  log: 'api.log',
+}
 
 export function FilesSection() {
   const { t } = useTranslation()
@@ -47,6 +52,7 @@ export function FilesSection() {
         segments={[
           { value: 'markdown', label: t('showcase.files.markdown') },
           { value: 'code', label: t('showcase.files.code') },
+          { value: 'log', label: t('showcase.files.log') },
           { value: 'html', label: t('showcase.files.html') },
           { value: 'pdf', label: t('showcase.files.pdf') },
           { value: 'office', label: t('showcase.files.office') },

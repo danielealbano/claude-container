@@ -557,7 +557,8 @@
     "openInTab": "Open in a new tab",
     "refused": "Office cannot be drawn inside this page.",
     "diagram": "Diagram",
-    "diagramFailed": "This diagram could not be drawn."
+    "diagramFailed": "This diagram could not be drawn.",
+    "cut": "The first {{shown}} of {{size}} are shown. Download the file for the rest."
   },
   "linkRequest": {
     "finish": "Finish sign-in",
@@ -887,11 +888,12 @@
     "files": {
       "title": "Opened files",
       "kind": "Kind of file",
-      "markdown": "Markdown",
+      "markdown": "MD",
       "html": "HTML",
       "pdf": "PDF",
       "office": "Office",
-      "code": "Code"
+      "code": "Code",
+      "log": "Log"
     }
   }
 }
