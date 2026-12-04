@@ -10,6 +10,7 @@ yet (7.5).
 | Entry | Needed before |
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
+| 4.6 how each kind of file is opened | item 11 |
 
 ## Work
 
@@ -51,6 +52,7 @@ on it.
 | `claude attach` through exec, shown on several pages at once (5.4) | item 9 |
 | two containers refreshing the same account at once (6.3) | item 9 |
 | a completed MCP sign-in through the virtual credentials file, with the stand-in MCP server (6.3, 6.7) | item 4 |
+| a token of the user, kept on their volume, reaching an MCP server that authenticates with a token (6.5) | item 4 |
 | the `/mcp` panel inside a session calling the `BROWSER` command; an `az` sign-in completed through the pasted address (6.7) | items 4 and 8 |
 | two containers of one user using the same tool's sign-in at once (6.7) | item 9 |
 | inside the k3s that Testcontainers starts (7.10): `/dev/fuse` from a device plugin, the mount under an AppArmor profile, a LINSTOR volume resized and used from another node, the metadata of 7.7 kept on the volume objects | item 13 |

@@ -66,7 +66,8 @@ Code version the session image ships.
 
 - **4.1 A project is a space** holding checkouts and sessions, in its root folder or in subfolders.
 - **4.2 Sharing.** "Everyone can share a project with other people, everything inside a shared project is shared."
-  Members start sessions in the same folders, in new empty ones or in ones created from repositories.
+  Members start sessions in the same folders, in new empty ones or in ones created from repositories. "The project can
+  be deleted by any user of the project with a modal that confirms."
 - **4.3 Shared skills, MCP servers and plugins.** They live in the project; every member views, edits and changes them.
   Each session receives them through the CLI's launch flags `--add-dir`, `--mcp-config` and `--plugin-dir`. A member's
   change reaches the others immediately, with no approval; the interface lists a project's plugins, skills and MCP
@@ -74,11 +75,18 @@ Code version the session image ships.
   sessions is wanted and accepted (1.2). Where they are managed: "no clue if they should be manageable per session,
   especially because they are shared per project so they should probably be there and in this tab just have the auth
   for the MCP" (7.18).
+  - The form of an MCP server says "if the authentication is oauth (default) or token" (6.5).
+  - A plugin is added by the address of its repository; a skill is written in a form with a name, when Claude should
+    use it, and its instructions.
 - **4.4 Credentials are never at project level.** "There is no shared credentials, only shared projects": every
   credential is at user level (6).
 - **4.5 Quick sessions.** A project can be marked as the default for quick sessions. "New quick session" starts a
   session in a new folder of it named `quicksession-YYYYMMDDHHMMSS`.
-- **4.6 Files** can be uploaded to and downloaded from a project and its containers.
+- **4.6 Files** can be uploaded to and downloaded from a project and its containers. "we must support multiple files
+  (and folder if supported by the browser)". "There must also be an easy way to open files": "pdfs, markdown, html
+  pages, excel and word files and PowerPoint", opened "properly, the last three would be great to open them via the
+  Microsoft office web somehow".
+  - OPEN: how each kind is opened ("not sure how").
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
 - **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
@@ -170,7 +178,12 @@ Code version the session image ships.
     Pod Security "baseline" level cannot be enforced on the namespace of the session pods.
 - **6.5 MCP sign-ins are credentials**: kept on the user's volume, separately per project, so the same MCP server in
   another project asks for a new sign-in. The state of a sign-in is "always read from disk because it might change any
-  point in time".
+  point in time". For an MCP server that authenticates with a token (4.3), each member enters their own token, kept on
+  their volume like the sign-ins.
+  - Basis: the CLI's MCP page (`code.claude.com/docs/en/mcp`) documents `headers` and `env` in a server's entry,
+    `${VAR}` expanded in them "in `.mcp.json`" without saying whether a file given with `--mcp-config` is expanded
+    too, and `headersHelper`, a command run at each connection that prints the headers, listed for servers given with
+    `--mcp-config`. NOT tested: which of them carries a token per user is a proof owed (`docs/WORKLIST.md`).
 - **6.6 Volumes.** What is under the home folder (for example `~/.secrets`) lives on a home volume per user; scratch
   data lives on the project volume. One Claude home per project, user and Claude account, on the user's
   volume; the CLI's temp folder (`CLAUDE_CODE_TMPDIR`) in a per-user subfolder of the project volume, its sockets being
@@ -285,7 +298,8 @@ Code version the session image ships.
 - **7.18 The screens.** Rulings on the interface artifact.
   - The side bar. Entries for the projects page and the accounts page "make absolutely no sense, the projects is
     literally below with "your projects", so just add an add icon on the right of your projects". Shared projects
-    "should be in the list of your projects with just a link icon of some kind". "the account with the avatar should be
+    "should be in the list of your projects" with an icon "so they are clear that are shared", not the link one: "I
+    don't really like the sharing icon, because it's the link one". "the account with the avatar should be
     in the bottom of the bar, when clicked there should be the accounts screen with the preferences, settings, whatever
     the stuff we need".
   - No initials of the members under a project's name: "I have no clue what the letters in the rounded squares are",
@@ -295,9 +309,23 @@ Code version the session image ships.
     "claude code itself", "the list of processes with the ability of terminating them", "a tab with the tasks that
     claude code is running", and MCP servers, plugins and skills, each in "its own tab" (4.3). "the context / this week
     / fable this week and so on should be compact". "the cpu, memory and space of the project of a session should be
-    integrated in the header of the session".
+    integrated in the header of the session". On a phone "the various status / load / progress bar should be inside a
+    box that opens and close": "they take too much space and are not the priority".
   - "no modals they are crap and unusable".
-    - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page.
+    - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page. The
+      one modal is the confirmation before a project is deleted (4.2).
+  - Adding: "the add mcp should just be a button in the mcp list that opens the add inside the same box like edit
+    does. The same goes for plug-ins and skills and the members".
+  - The MCP servers tab of a session: "buttons sign in sign out should be aligned on the right and have the same size,
+    no need to indicate signed in if it's signed in only an indication when there is an error of some kind or the Auth
+    is required"; "no need to give details on if the mcp is a remote address, the Auth type or if it's a command".
+    - READING: a server that takes a token (6.5) has the same two buttons; Sign in opens a field for the token.
+  - The account screen: "is useless to indicate logged in and the sign out button should be on the right aligned
+    properly, like the sign in on the right in other sections". "This also apply to the tools, no signed in tag, sign
+    out in the right like the sign in button".
+    - READING: an account that is logged out keeps its label, as the indication that a login is required.
+  - Files: the message "Drop files here, or tap to choose them" "can be removed, we need a simple upload button and
+    the drag and drop just work automatically" (4.6).
   - No footer with the name, the link to the source code and the licence: "remove it".
   - The project of the quick sessions (4.5) carries no label: "place a ... golden star next to the name (or on the
     right) in the project list".
