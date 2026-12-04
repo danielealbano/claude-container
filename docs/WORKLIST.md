@@ -10,8 +10,6 @@ yet (7.5).
 | Entry | Needed before |
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
-| 4.6 how Word, Excel and PowerPoint files are opened | item 11 |
-| 7.18 whether the hints of the forms and the other short texts go, as the explanations under the titles did | item 6 |
 
 ## Work
 
@@ -34,8 +32,9 @@ yet (7.5).
    shown in the terminal; stopped and resumed.
 10. **Around a session**: tasks and processes (5.10), MCP servers and plugins (5.11), usage and context figures (2.5),
     caps and space usage (7.6).
-11. **Around a project**: files (4.6), shared skills, MCP servers and plugins with each user's sign-in to them (4.3,
-    6.5, 6.7), repositories (4.7, 3.4), quick sessions (4.5), the request for more space (4.8, 7.9).
+11. **Around a project**: files and the public address Microsoft's viewer reads an Office file from (4.6), shared
+    skills, MCP servers and plugins with each user's sign-in to them (4.3, 6.5, 6.7), repositories (4.7, 3.4), quick
+    sessions (4.5), the request for more space (4.8, 7.9).
 12. **Archiving** (5.15, 5.16): the daily pass, the reminder and its switch in the user's settings file (7.7), the tab of
     archived sessions.
 13. **Kubernetes** (7.3, 7.4, 7.5, 6.4): its container provider, `directory-k8s` and `lvm-k8s`, tested on the k3s that

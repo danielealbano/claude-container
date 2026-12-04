@@ -97,9 +97,16 @@ Code version the session image ships.
     act as the viewer in the application ("All three").
     - READING: the frame lets the page's own scripts run, with no origin: no storage, no cookies, no reach into the
       application.
-  - OPEN: how Word, Excel and PowerPoint files open. The user asks: "perhaps when we go through office we trigger a
-    special link that gives public access?" and "what would require for it to be "editable"?". The application
-    can be reached from the internet, which such a link needs: "yes, we can make it reachable".
+  - Word, Excel and PowerPoint files open for viewing, through Office with "a special link that gives public access":
+    "viewing is enough for starters". The application can be reached from the internet, which such a link needs:
+    "yes, we can make it reachable".
+    - READING: the link is an address of that one file that needs no sign-in, long, random and valid a few minutes;
+      Microsoft's viewer (`view.officeapps.live.com`) fetches it and draws the file in a sandboxed frame, in the box
+      of the files, under a link that opens the viewer in a new tab. Where the page refuses the frame, a notice takes
+      its place and the link remains. Basis: on 2026-12-04 the `op/embed.aspx` form of the viewer drew public
+      `.docx`, `.xlsx`, `.pptx`, `.doc`, `.xls` and `.ppt` files inside such a frame, with no Microsoft account; no
+      official documentation of the service was found.
+    - READING: on made-up data (7.17) the public address is the one of a sample file of this repository.
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
 - **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
@@ -253,7 +260,7 @@ Code version the session image ships.
   LVM without Kubernetes (`lvm-local`) is "unnecessary" and not built. A storage provider creates, removes and, where
   it can, resizes a volume, lists the volumes by kind (user or project) and keeps a small metadata record on each (7.7).
 - **7.5 Cluster.** k3s. One server at first, perhaps a second. Each volume has one copy and is read and written over the
-  network from the other server (LINSTOR).
+  network from the other server (LINSTOR). No Azure Key Vault: "ignore key vault and such, this is not going to azure".
 - **7.6 Caps.** A container has a CPU, a memory and a disk cap. The interface shows space usage and the caps, so the
   user is aware of them. Basis: a container reads its own memory and CPU limits and use from its cgroup files.
 - **7.7 No database.** "I would very much like to avoid having to use a database." The volumes and their metadata are
@@ -327,6 +334,7 @@ Code version the session image ships.
   - "no modals they are crap and unusable".
     - READING: it holds for the whole interface, not for the session alone: a form or a list opens in the page. The
       one modal is the confirmation before a project is deleted (4.2).
+    - "in general modals must always have some messaging".
   - Adding: "the add mcp should just be a button in the mcp list that opens the add inside the same box like edit
     does. The same goes for plug-ins and skills and the members".
   - The MCP servers tab of a session: "buttons sign in sign out should be aligned on the right and have the same size,
@@ -347,9 +355,13 @@ Code version the session image ships.
   - "no need for these silly explanations", said of the text under the title of the Projects page, of the Tasks
     box and of the Processes box.
     - READING: no page and no box carries a text under its title that explains it. What a box shows of its content
-      (the size and date of an opened file) and the warning in the box that deletes a project are not explanations.
-    - OPEN: whether the other short texts go too: the hints under a field, the lines that tell the choices of a
-      form apart, the line under a switch, the notes at the bottom of a box.
+      (the size and date of an opened file) is not an explanation.
+  - The other short texts go too: "the things you showed me in the screenshot can be removed", said of the seventeen
+    marked on screenshots of the interface: the hints under a field, the lines that tell the choices of a form
+    apart, the line under a switch, the notes at the bottom of a box, the lines under the tools of the account
+    screen, the line in the box that deletes a project and the line of the sign-in page.
+    - READING: what stays is what the user acts on: the instructions inside a sign-in step, the message of the
+      modal, a state that needs the user, an empty list, an error and a notice.
   - "You need to use better the visual cues".
     - READING: an icon takes the place of a text label wherever the icon is clear: the tabs, the counts in a row, the
       kind of an MCP server.
