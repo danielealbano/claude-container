@@ -67,7 +67,8 @@ Code version the session image ships.
 - **4.1 A project is a space** holding checkouts and sessions, in its root folder or in subfolders.
 - **4.2 Sharing.** "Everyone can share a project with other people, everything inside a shared project is shared."
   Members start sessions in the same folders, in new empty ones or in ones created from repositories. "The project can
-  be deleted by any user of the project with a modal that confirms."
+  be deleted by any user of the project with a modal that confirms." Who removes a member: "No one at the moment".
+  - READING: a member does not leave a project either.
 - **4.3 Shared skills, MCP servers and plugins.** They live in the project; every member views, edits and changes them.
   Each session receives them through the CLI's launch flags `--add-dir`, `--mcp-config` and `--plugin-dir`. A member's
   change reaches the others immediately, with no approval; the interface lists a project's plugins, skills and MCP
@@ -86,7 +87,13 @@ Code version the session image ships.
   (and folder if supported by the browser)". "There must also be an easy way to open files": "pdfs, markdown, html
   pages, excel and word files and PowerPoint", opened "properly, the last three would be great to open them via the
   Microsoft office web somehow".
-  - OPEN: how each kind is opened ("not sure how").
+  - A PDF opens with PDF.js inside the page, the same on phone and desktop. Markdown is rendered in the page, with raw
+    HTML left out. An HTML page opens in a sandboxed frame, so that a page written by a session or a colleague cannot
+    act as the viewer in the application ("All three").
+    - READING: the frame lets the page's own scripts run, with no origin: no storage, no cookies, no reach into the
+      application.
+  - OPEN: how Word, Excel and PowerPoint files open. The user asks: "perhaps when we go through office we trigger a
+    special link that gives public access?"
 - **4.7 Repositories** from Azure DevOps and GitHub (personal accounts or organisations) can be checked out into a
   project in advance, behind a flag, authenticated as 6.7 rules.
 - **4.8 More space.** A button asks for a space increase and the administrator gets an email, sent with the mail code of
@@ -326,6 +333,8 @@ Code version the session image ships.
     - READING: an account that is logged out keeps its label, as the indication that a login is required.
   - Files: the message "Drop files here, or tap to choose them" "can be removed, we need a simple upload button and
     the drag and drop just work automatically" (4.6).
+    - READING: a file opens in the box of the files, in the place of the list, and comes to the top of the screen; its
+      row is the link that opens it.
   - No footer with the name, the link to the source code and the licence: "remove it".
   - The project of the quick sessions (4.5) carries no label: "place a ... golden star next to the name (or on the
     right) in the project list".

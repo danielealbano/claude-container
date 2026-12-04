@@ -10,7 +10,7 @@ yet (7.5).
 | Entry | Needed before |
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
-| 4.6 how each kind of file is opened | item 11 |
+| 4.6 how Word, Excel and PowerPoint files are opened | item 11 |
 
 ## Work
 
