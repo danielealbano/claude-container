@@ -56,7 +56,15 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Rows** (7.18): the action of a row sits on its right, the same width down the list (`Button size="row"`). A row
   shows a state ONLY when it needs the user (a sign-in required, an error), NEVER "signed in" or "logged in".
 - **Files** (4.6, 7.18): `UploadButton` picks files or a folder, `FileDrop` takes what is dropped on it, with NO
-  message asking for it.
+  message asking for it. `FileView` shows an opened file by its kind (`PdfView`, `MarkdownView`, `HtmlView`) in the box
+  of the list, in the place of the list. The document keeps its own colours; everything around it uses the tokens.
+- **No explanations** (7.18): a page and a box carry NO text under the title that explains them. `Panel`'s
+  `description` holds a fact of what the box shows (the size and date of an opened file) or the consequence of a
+  danger, NEVER an explanation.
+- **Icons to choose** (4.1): `IconField` shows the chosen icon and opens `IconPicker` under it, in the form:
+  `SearchField`, the groups (`SegmentedControl` with `iconsOnly`) and the icons of one group (`ToggleGroup` of
+  `ToggleTile`: one tab stop, the arrows move between the icons). The set is `src/lib/iconSet.ts`; the names and the
+  search words of its icons are in the locale file.
 - **Visual cues** (7.18): an icon takes the place of a text label wherever the icon is clear (`Mark`, `Stat`, the icons
   of the tabs), ALWAYS with an accessible label.
 - **On a phone too**: every screen is checked at phone width, light and dark: nothing scrolls sideways, and a tap target
