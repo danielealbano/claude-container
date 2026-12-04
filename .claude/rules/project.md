@@ -46,7 +46,7 @@ The numbers name entries of `docs/DECISIONS.md`.
 |---|---|
 | Backend | Go; two separate commands, the web application and the FUSE server (7.1, 7.2); the tooling of the reference repository's server (7.13) |
 | API | an OpenAPI contract written first; the Go server and the web client generated from it (7.12) |
-| Frontend | Vite, React, Tailwind, TanStack Query and Router, Lucide, in `platform-web/web/` (7.16), embedded in the web application; set up as the reference repository's frontend (7.1, 1.5); PDF.js and react-markdown show opened files (4.6); NO tests and NO TanStack Query until the server exists (7.17) |
+| Frontend | Vite, React, Tailwind, TanStack Query and Router, Lucide, in `platform-web/web/` (7.16), embedded in the web application; set up as the reference repository's frontend (7.1, 1.5); PDF.js, react-markdown and, for Office files, Microsoft's viewer in a frame show opened files (4.6); NO tests and NO TanStack Query until the server exists (7.17) |
 | Sessions | the Claude Code CLI, unmodified, as background sessions with Remote Control (2.2, 5.1, 5.8) |
 | Containers | one per session, through a provider: Kubernetes, Docker, Podman (5.5, 7.3) |
 | Storage | a volume per user and per project, through a provider: `directory-local`, `directory-k8s`, `lvm-k8s` (6.6, 7.4) |

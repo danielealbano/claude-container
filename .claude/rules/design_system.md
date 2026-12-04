@@ -49,18 +49,21 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Layout** (`docs/DECISIONS.md` 7.15): full width up to a maximum, left aligned; `AppShell` shows the sidebar on a
   wide screen, a top bar and a bottom bar on a narrow one. Lists are drawn as rows (`Row`, `RowLink`).
 - **No windows** (`docs/DECISIONS.md` 7.18): a form or a list opens in the page, in the box of the list it belongs
-  to, NEVER in a modal window. The ONE modal is `ConfirmDialog`, before a project is deleted (4.2). A menu of actions
-  and a notice are not windows.
+  to, NEVER in a modal window. The ONE modal is `ConfirmDialog`, before a project is deleted (4.2), ALWAYS with a
+  message. A menu of actions and a notice are not windows.
 - **Adding** (7.18): the Add button of a list sits in the list's box (`AddButton`) and opens the form as its first row
   (`AddRow`), as editing opens under its row. NEVER a form left open beside the list.
 - **Rows** (7.18): the action of a row sits on its right, the same width down the list (`Button size="row"`). A row
   shows a state ONLY when it needs the user (a sign-in required, an error), NEVER "signed in" or "logged in".
 - **Files** (4.6, 7.18): `UploadButton` picks files or a folder, `FileDrop` takes what is dropped on it, with NO
-  message asking for it. `FileView` shows an opened file by its kind (`PdfView`, `MarkdownView`, `HtmlView`) in the box
-  of the list, in the place of the list. The document keeps its own colours; everything around it uses the tokens.
-- **No explanations** (7.18): a page and a box carry NO text under the title that explains them. `Panel`'s
-  `description` holds a fact of what the box shows (the size and date of an opened file) or the consequence of a
-  danger, NEVER an explanation.
+  message asking for it. `FileView` shows an opened file by its kind (`PdfView`, `MarkdownView`, `HtmlView`,
+  `OfficeView`) in the box of the list, in the place of the list. The document keeps its own colours; everything around
+  it uses the tokens. `OfficeView` frames Microsoft's viewer, sandboxed and with no referrer, under a link that opens
+  it in a new tab; a refused frame gives way to a `Notice`.
+- **No explanations** (7.18): a page and a box carry NO text under the title that explains them, a field NO hint, a
+  choice and a switch NO line under their label, a box NO note at its bottom. `Panel`'s `description` holds a fact of
+  what the box shows (the size and date of an opened file), NEVER an explanation. What the user acts on stays: the
+  instructions of a sign-in step, the message of the modal, an empty list, an error, a notice.
 - **Icons to choose** (4.1): `IconField` shows the chosen icon and opens `IconPicker` under it, in the form:
   `SearchField`, the groups (`SegmentedControl` with `iconsOnly`) and the icons of one group (`ToggleGroup` of
   `ToggleTile`: one tab stop, the arrows move between the icons). The set is `src/lib/iconSet.ts`; the names and the
