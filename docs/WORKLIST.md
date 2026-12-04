@@ -10,7 +10,7 @@ yet (7.5).
 | Entry | Needed before |
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
-| 2.5 where weekly usage and Fable usage are read from | item 10 |
+| 2.5 how the record of weekly usage and Fable usage is kept fresh | item 10 |
 
 ## Work
 
@@ -29,8 +29,8 @@ yet (7.5).
 7. **Projects** (4.1, 4.2, 4.4, 7.7): created with a name and an icon, listed from the volumes, shared.
 8. **Accounts** (6.1, 6.2, 5.6, 6.7): the central Claude login, logout and account switch in their own container; the
    sign-ins of the tools (git, `gh`, `az`, `gcloud`).
-9. **Sessions** (5.1 to 5.9, 5.13, 5.14, 6.5, 6.6): started with an account, a name and Remote Control; listed live;
-   shown in the terminal; stopped and resumed.
+9. **Sessions** (5.1 to 5.9, 5.13, 5.14, 5.19, 6.5, 6.6): started with an account, a name and Remote Control; listed
+   live; shown in the terminal; stopped and resumed; restarted onto a new version when their user decides.
 10. **Around a session**: tasks and processes (5.10), MCP servers and plugins (5.11), usage and context figures (2.5),
     caps and space usage (7.6).
 11. **Around a project**: files and the public address Microsoft's viewer reads an Office file from (4.6), shared
@@ -52,6 +52,7 @@ on it.
 | `claude --bg` together with `--remote-control` (5.8) | item 9, on its first real run; no separate test |
 | `claude attach` through exec, shown on several pages at once (5.4) | item 9 |
 | two containers refreshing the same account at once (6.3) | item 9 |
+| `/usage` in a session rewriting the record of weekly usage (2.5); it needs a real login (1.8) | item 10 |
 | the state of a running background session with a real login, `busy`, `waiting` and what it waits for, and its Remote Control session, read from the files of 5.3 | item 9 |
 | a completed MCP sign-in through the virtual credentials file, with the stand-in MCP server (6.3, 6.7) | item 4 |
 | a token of the user, kept on their volume, reaching an MCP server that authenticates with a token (6.5) | item 4 |

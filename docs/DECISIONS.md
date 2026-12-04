@@ -61,10 +61,15 @@ Code version the session image ships.
     (`cache/model-catalog/` in the Claude home, `max_input_tokens` per model): the model of the last reply was found
     there, with one size, for 58 of 58 chats. The `tokens` of `jobs/<id>/state.json` (5.3) is another figure: it
     matched the chat file in none of 5 sessions.
-  - OPEN: where weekly usage and Fable usage are read from. No file found so far holds them: `stats-cache.json` counts
-    tokens per day and model, not the share of the plan. The same page documents the weekly percentage handed to a
-    status line command (`rate_limits.seven_day`), with no figure per model; whether that command runs for a
-    background session is not tested.
+  - READING: weekly usage and Fable usage are read from the record `cachedUsageUtilization` of the CLI's user config
+    (`.claude.json` in the Claude home): when it was fetched, for which account, the share of the week used (`limits`,
+    kind `weekly_all`) and the share per model (kind `weekly_scoped`, with the model's name), each with its reset
+    time. Basis (the program of Claude Code 2.1.336 read on 2026-12-04, and the file of one PC): the CLI writes the
+    record when it asks its own usage address, which `/usage` in a session and a `get_usage` control request do. No
+    other file of the Claude home and no line of a chat file holds the figures; those of each reply's headers stay in
+    memory and go to a status line command. Ordinary work does not refresh the record: with 25 sessions open on that
+    PC it was 7.8 days old.
+  - OPEN: how the record is kept fresh, since it changes only when the CLI is asked for the usage.
 
 ## 3. Sign-in and identity
 
@@ -135,7 +140,12 @@ Code version the session image ships.
   its Claude home, through exec, NOT through `claude agents`: "I don't really want to use claude agents --json, there
   must be some other file that give the status or report the remote session or something"; "I would very much like to
   avoid having to use claude agents, this stuff will be in a file, no?".
-  - READING: the files are `jobs/<id>/state.json`, one per background session and kept when its process is gone (name,
+  - The files' format is not promised by the CLI: "That's fine, we need a relaxed parsing and we simply need to always
+    run the tests using the version of claude code in the image and see if we can parse the output, if we cannot it
+    means we need to fix our code".
+    - READING: relaxed means that a key the code does not know is ignored and a field that is missing or of another
+      shape gives a dash (2.5), never an error. The tests read files written by the Claude Code of the session image.
+  - The files are `jobs/<id>/state.json`, one per background session and kept when its process is gone (name,
     folder, session id, state, what it needs, the path of its chat file), and `sessions/<pid>.json`, one per running
     session (process id, `busy`, `waiting` or `idle`, what it waits for, the Remote Control session). A chat file
     names itself too: its lines carry the folder and, when the session has a name, the name is repeated near its end.
@@ -203,6 +213,13 @@ Code version the session image ships.
   MB), 190 hold a reply with token counts; its line starts a median 3.8 KB and at most 172 KB before the end of the
   file, inside the first block in 182 files and inside three blocks in all 190; no file ended with a line that does
   not parse. One line can be larger than a block: 2.2 MB was seen.
+- **5.19 New versions of Claude Code.** It "will be necessary to restart claude code from time to time (eg once or
+  twice biweekly) because new versions might be released ... the user has to decide of course".
+  - READING: a new version comes with a new session image, on which the tests of 5.3 ran first, and the CLI does not
+    update itself inside a container. A session moves to it when its user restarts it, NEVER on its own; a restart
+    kills the running tasks (5.10) and loses nothing else (5.9). Basis: the CLI's setup page
+    (`code.claude.com/docs/en/setup`) says a native installation updates itself in the background and that
+    `DISABLE_AUTOUPDATER` turns that off.
 
 ## 6. Credentials
 
@@ -384,6 +401,10 @@ Code version the session image ships.
     properly, like the sign in on the right in other sections". "This also apply to the tools, no signed in tag, sign
     out in the right like the sign in button".
     - READING: an account that is logged out keeps its label, as the indication that a login is required.
+  - The preferences, of the switch that read "Dark mode": "it should be "Theme" with light mode, system, dark mode ...
+    like with a switch selector of some kind".
+    - READING: one row, "Theme", with three segments, Light, System and Dark, each with its icon. System follows the
+      device, also while the page is open, and is where a new visitor starts; the choice is remembered in the browser.
   - Files: the message "Drop files here, or tap to choose them" "can be removed, we need a simple upload button and
     the drag and drop just work automatically" (4.6).
     - READING: a file opens in the box of the files, in the place of the list, and comes to the top of the screen; its
