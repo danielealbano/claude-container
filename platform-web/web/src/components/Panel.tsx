@@ -2,7 +2,6 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { type ReactNode, type Ref, useId } from 'react'
 
 import { Heading } from '@/components/Heading'
-import { Text } from '@/components/Text'
 import { Halftone } from '@/components/ui/halftone'
 import { cn } from '@/lib/utils'
 
@@ -43,7 +42,6 @@ const titleVariants = cva(
 interface PanelProps {
   ref?: Ref<HTMLDivElement>
   title?: string
-  description?: string
   action?: ReactNode
   tone?: VariantProps<typeof panelVariants>['tone']
   gap?: VariantProps<typeof panelVariants>['gap']
@@ -54,7 +52,6 @@ interface PanelProps {
 export function Panel({
   ref,
   title,
-  description,
   action,
   tone,
   gap,
@@ -75,14 +72,9 @@ export function Panel({
             {title}
           </Heading>
         )}
-        {(description || action) && (
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-            {description && (
-              <Text size="small" className="min-w-0 flex-1 basis-48">
-                {description}
-              </Text>
-            )}
-            {action && <div className="ml-auto">{action}</div>}
+        {action && (
+          <div className="flex">
+            <div className="ml-auto">{action}</div>
           </div>
         )}
         {children}

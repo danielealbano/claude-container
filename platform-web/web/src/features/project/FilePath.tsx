@@ -10,12 +10,19 @@ interface FilePathProps {
   place: FilePlace
   segments: string[]
   file?: string
+  note?: string
 }
 
-export function FilePath({ project, place, segments, file }: FilePathProps) {
+export function FilePath({
+  project,
+  place,
+  segments,
+  file,
+  note,
+}: FilePathProps) {
   const { t } = useTranslation()
   return (
-    <Breadcrumbs label={t('files.path')} current={file}>
+    <Breadcrumbs label={t('files.path')} current={file} note={note}>
       <TextLink
         to="/projects/$projectId/files"
         params={{ projectId: project.id }}

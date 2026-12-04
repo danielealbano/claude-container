@@ -5,6 +5,7 @@ import { ButtonLink } from '@/components/ButtonLink'
 import { Cluster } from '@/components/Cluster'
 import { FileView } from '@/components/FileView'
 import { Icon } from '@/components/Icon'
+import { OpenInTabButton } from '@/components/OpenInTabButton'
 import { Panel } from '@/components/Panel'
 import { Button } from '@/components/ui/button'
 import { WideText } from '@/components/WideText'
@@ -14,6 +15,7 @@ import { filesSearch } from '@/features/project/filesSearch'
 import { useAgo } from '@/hooks/useAgo'
 import { useNotify } from '@/hooks/useNotify'
 import type { FileSource } from '@/lib/fileKinds'
+import { officePageAddress } from '@/lib/office'
 import { showAtTop } from '@/lib/refs'
 
 interface OpenedFileProps {
@@ -40,11 +42,6 @@ export function OpenedFile({
       ref={showAtTop}
       className="scroll-mt-4"
       title={t('files.title')}
-      description={
-        entry.size
-          ? t('files.fileMeta', { size: entry.size, changed })
-          : changed
-      }
       action={
         <Cluster gap="sm">
           <ButtonLink
@@ -66,6 +63,9 @@ export function OpenedFile({
               {t('files.downloadNamed', { name: entry.name })}
             </WideText>
           </Button>
+          {'address' in source && (
+            <OpenInTabButton href={officePageAddress(source.address)} />
+          )}
         </Cluster>
       }
     >
@@ -74,6 +74,11 @@ export function OpenedFile({
         place={place}
         segments={segments}
         file={entry.name}
+        note={
+          entry.size
+            ? t('files.fileMeta', { size: entry.size, changed })
+            : changed
+        }
       />
       <FileView source={source} name={entry.name} />
     </Panel>

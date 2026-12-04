@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { FileView } from '@/components/FileView'
+import { OpenInTabButton } from '@/components/OpenInTabButton'
 import { Panel } from '@/components/Panel'
 import { SegmentedControl } from '@/components/SegmentedControl'
 import {
@@ -11,6 +12,7 @@ import {
   readmeFile,
 } from '@/demo/samples'
 import type { FileSource } from '@/lib/fileKinds'
+import { officePageAddress } from '@/lib/office'
 
 type Sample = 'markdown' | 'html' | 'pdf' | 'office'
 
@@ -25,7 +27,15 @@ export function FilesSection() {
   const { t } = useTranslation()
   const [sample, setSample] = useState<Sample>('markdown')
   return (
-    <Panel title={t('showcase.files.title')} className="md:col-span-2">
+    <Panel
+      title={t('showcase.files.title')}
+      className="md:col-span-2"
+      action={
+        sample === 'office' && (
+          <OpenInTabButton href={officePageAddress(pricingProposalAddress)} />
+        )
+      }
+    >
       <SegmentedControl
         label={t('showcase.files.kind')}
         value={sample}
