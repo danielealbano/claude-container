@@ -10,6 +10,7 @@ yet (7.5).
 | Entry | Needed before |
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
+| 2.5 where weekly usage and Fable usage are read from | item 10 |
 
 ## Work
 
@@ -51,6 +52,7 @@ on it.
 | `claude --bg` together with `--remote-control` (5.8) | item 9, on its first real run; no separate test |
 | `claude attach` through exec, shown on several pages at once (5.4) | item 9 |
 | two containers refreshing the same account at once (6.3) | item 9 |
+| the state of a running background session with a real login, `busy`, `waiting` and what it waits for, and its Remote Control session, read from the files of 5.3 | item 9 |
 | a completed MCP sign-in through the virtual credentials file, with the stand-in MCP server (6.3, 6.7) | item 4 |
 | a token of the user, kept on their volume, reaching an MCP server that authenticates with a token (6.5) | item 4 |
 | the `/mcp` panel inside a session calling the `BROWSER` command; an `az` sign-in completed through the pasted address (6.7) | items 4 and 8 |

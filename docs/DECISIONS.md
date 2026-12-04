@@ -52,6 +52,17 @@ Code version the session image ships.
 - **2.5 Usage and context figures.** Weekly usage, Fable usage included, and the context size in use are read from the
   CLI's own state files, NEVER from Claude.ai APIs. A figure that cannot be read shows a dash; reading NEVER fails
   anything.
+  - READING: the context size in use is read from the end of the chat file (5.18): the last reply that is not a
+    subagent's carries the token counts of its request, and the sum of `input_tokens`, `cache_read_input_tokens` and
+    `cache_creation_input_tokens` is the context in use. Basis: the CLI's status line page
+    (`code.claude.com/docs/en/statusline`, read on 2026-12-04) gives the same sum as the "tokens currently in the
+    context window"; 190 of the 200 chat files of 5.18 hold such a reply, the other 10 no reply at all. The size of the
+    model's window, which a percentage needs, is not in the chat file. The `tokens` of `jobs/<id>/state.json` (5.3) is
+    another figure: it matched the chat file in none of 5 sessions.
+  - OPEN: where weekly usage and Fable usage are read from. No file found so far holds them: `stats-cache.json` counts
+    tokens per day and model, not the share of the plan. The same page documents the weekly percentage handed to a
+    status line command (`rate_limits.seven_day`), with no figure per model; whether that command runs for a
+    background session is not tested.
 
 ## 3. Sign-in and identity
 
@@ -118,16 +129,32 @@ Code version the session image ships.
 - **5.2 No worktrees by default** (the CLI setting `worktree.bgIsolation` at `"none"`): an agent creates one only when
   asked.
 - **5.3 Discovered live.** Sessions are not tied to the web application, which keeps no list of its own: it finds the
-  containers through the container provider (7.3) and asks inside each one for its sessions (`claude agents --json`
-  through exec, which sees one Claude home only).
+  containers through the container provider (7.3) and reads each session's name, folder and state from the files of
+  its Claude home, through exec, NOT through `claude agents`: "I don't really want to use claude agents --json, there
+  must be some other file that give the status or report the remote session or something"; "I would very much like to
+  avoid having to use claude agents, this stuff will be in a file, no?".
+  - READING: the files are `jobs/<id>/state.json`, one per background session and kept when its process is gone (name,
+    folder, session id, state, what it needs, the path of its chat file), and `sessions/<pid>.json`, one per running
+    session (process id, `busy`, `waiting` or `idle`, what it waits for, the Remote Control session). A chat file
+    names itself too: its lines carry the folder and, when the session has a name, the name is repeated near its end.
+    Basis (2026-12-04): on Claude Code 2.1.336 `claude agents --json` itself opened `jobs/<id>/state.json`,
+    `jobs/pins.json`, `sessions/<pid>.json` and `daemon/roster.json` and no chat file, and what it printed (id, folder,
+    start time, session id, name, state) is in `state.json`; the background session of the test of 5.14 wrote both
+    files and its name into its chat file, and its `sessions/<pid>.json` outlived the removed container; on a PC with
+    a real login the Remote Control id in the `sessions/<pid>.json` of an interactive session is the one in its
+    claude.ai address. The CLI's agent view page (`code.claude.com/docs/en/agent-view`) calls the files under
+    `jobs/<id>/` "not a stable interface" and `claude agents --json` "the supported way to read session state from
+    outside Claude Code"; its sessions page calls the format of a chat file "internal to Claude Code".
 - **5.4 Terminal.** The web application holds ONE attachment per session (`claude attach <id>` through exec) and fans it
   out to every page showing that session. Basis: a terminal opened through exec is tested on Docker and Podman (7.3);
   `claude attach` through it, shown on several pages at once, is not tested yet.
 - **5.5 One container per session.** "there is a container per session AND NOT a container for ALL the sessions in a
   project". Users never share a container. Users share projects, folders and files; sessions are always separate and
   tied to the user's account, login and MCP sign-ins.
-  - OPEN: how the web application tells which container runs which session. `claude agents --json` lists every session
-    of the Claude home (5.14), and the sessions of one user, project and account share that home (6.6).
+  - OPEN: how the web application tells which container runs which session. The files of 5.3 list every session of
+    the Claude home (5.14), and the sessions of one user, project and account share that home (6.6);
+    `sessions/<pid>.json` names the process and its process namespace (`pidDomain`), which differed between the two
+    containers of the test of 5.14.
 - **5.6 Claude accounts.** A user has several. Starting a session in a project, the user picks one of them; sessions
   under different accounts may run at the same time in one project.
 - **5.7 Names.** A session is named at start (`claude --bg --name`) and renamed with `/rename`. The same name is the
@@ -164,6 +191,16 @@ Code version the session image ships.
 - **5.17 A terminal beside Claude Code.** A session has "a double logic where you can run command via the terminal (it
   should be a sort of persistent session via an exec)".
   - OPEN: how that shell stays open between two visits of the page; 5.1 rules tmux out for the sessions.
+- **5.18 Reading a chat file.** "we need to be smart about the chat session files, they can become REALLY big and we
+  probably care only about the last messages (they are jsonl files) so perhaps we should always load the last 64kb of
+  data, identify the new line from the start and then read what we need and if we don't find load more previous data,
+  appending the part of the previous load that was a partial json at the end of the new load, process it and repeat".
+  A last line that does not parse is skipped. The reading goes back 8 MB at most ("we can do 8mb, it's plenty"), then
+  the figure is a dash (2.5). The 64 KB block stays: "let's keep this min amount anyway for the sake of being safe".
+  Basis: of the 200 chat files last changed on one PC (2026-12-04, Claude Code 2.1.201 to 2.1.335, the largest 910
+  MB), 190 hold a reply with token counts; its line starts a median 3.8 KB and at most 172 KB before the end of the
+  file, inside the first block in 182 files and inside three blocks in all 190; no file ended with a line that does
+  not parse. One line can be larger than a block: 2.2 MB was seen.
 
 ## 6. Credentials
 
