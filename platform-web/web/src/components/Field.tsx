@@ -7,7 +7,6 @@ interface FieldProps {
   id: string
   label: string
   labelHidden?: boolean
-  hint?: string
   error?: string
   children: ReactNode
 }
@@ -16,7 +15,6 @@ export function Field({
   id,
   label,
   labelHidden = false,
-  hint,
   error,
   children,
 }: FieldProps) {
@@ -26,11 +24,6 @@ export function Field({
         {label}
       </Label>
       {children}
-      {hint && !error && (
-        <Text id={`${id}-hint`} size="small">
-          {hint}
-        </Text>
-      )}
       {error && (
         <Text id={`${id}-error`} size="small" tone="danger" weight="strong">
           {error}

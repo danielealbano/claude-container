@@ -78,7 +78,6 @@ export function McpServerForm({
       <TextField
         id={`${fieldId}-name`}
         label={t('mcpForm.name')}
-        hint={t('mcpForm.nameHint')}
         error={errors.name && t('mcpForm.nameRequired')}
         {...form.register('name')}
       />
@@ -90,7 +89,6 @@ export function McpServerForm({
           {
             value: 'remote',
             label: t('mcpForm.remote'),
-            description: t('mcpForm.remoteText'),
             content: (
               <TextField
                 id={`${fieldId}-address`}
@@ -104,7 +102,6 @@ export function McpServerForm({
           {
             value: 'command',
             label: t('mcpForm.command'),
-            description: t('mcpForm.commandText'),
             content: (
               <TextField
                 id={`${fieldId}-command`}
@@ -125,12 +122,10 @@ export function McpServerForm({
           {
             value: 'oauth',
             label: t('mcpForm.oauth'),
-            description: t('mcpForm.oauthText'),
           },
           {
             value: 'token',
             label: t('mcpForm.token'),
-            description: t('mcpForm.tokenText'),
           },
         ]}
       />

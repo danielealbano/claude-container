@@ -7,7 +7,6 @@ import { RadioGroup, RadioMark } from '@/components/ui/radio'
 export interface Choice<T extends string> {
   value: T
   label: string
-  description?: string
   content?: ReactNode
 }
 
@@ -44,16 +43,14 @@ export function ChoiceCards<T extends string>({
           >
             <label className="flex cursor-pointer items-start gap-3 p-3">
               <RadioMark value={choice.value} />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <Text as="span" tone="default" weight="strong">
-                  {choice.label}
-                </Text>
-                {choice.description && (
-                  <Text as="span" size="small">
-                    {choice.description}
-                  </Text>
-                )}
-              </span>
+              <Text
+                as="span"
+                tone="default"
+                weight="strong"
+                className="min-w-0"
+              >
+                {choice.label}
+              </Text>
             </label>
             {choice.value === value && choice.content && (
               <div className="flex flex-col gap-4 px-3 pb-3">

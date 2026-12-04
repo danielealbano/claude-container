@@ -70,7 +70,6 @@ export function SkillForm({ projectId, skill, onDone }: SkillFormProps) {
       <TextField
         id={`${fieldId}-description`}
         label={t('skillForm.when')}
-        hint={t('skillForm.whenHint')}
         error={errors.description && t('skillForm.whenRequired')}
         {...form.register('description')}
       />

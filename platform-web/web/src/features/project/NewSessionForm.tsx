@@ -95,7 +95,6 @@ export function NewSessionForm({ project }: NewSessionFormProps) {
       <TextField
         id="new-session-name"
         label={t('newSession.name')}
-        hint={t('newSession.nameHint')}
         error={errors.name && t('newSession.nameRequired')}
         {...form.register('name')}
       />
@@ -141,7 +140,6 @@ export function NewSessionForm({ project }: NewSessionFormProps) {
           {
             value: 'repository',
             label: t('newSession.repository'),
-            description: t('newSession.repositoryNote'),
             content: (
               <TextField
                 id="new-session-repository"

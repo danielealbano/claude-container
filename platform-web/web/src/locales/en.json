@@ -67,7 +67,6 @@
   "signIn": {
     "headline": "Claude Code sessions, in your browser.",
     "title": "Sign in",
-    "text": "Use your company account. Your email address is your user here.",
     "microsoft": "Continue with Microsoft",
     "google": "Continue with Google",
     "refused": "This Google address is not on the list of allowed addresses. Ask the administrator to add it.",
@@ -499,7 +498,6 @@
     "title": "New session",
     "start": "Start session",
     "name": "Name",
-    "nameHint": "You can rename it later.",
     "nameRequired": "Give the session a name.",
     "where": "Where it works",
     "existing": "A folder of the project",
@@ -509,7 +507,6 @@
     "newFolder": "Name of the new folder",
     "newFolderRequired": "Give the folder a name.",
     "repository": "A new folder from a repository",
-    "repositoryNote": "From GitHub or Azure DevOps. The sign-in to git happens inside the session, with your own account.",
     "repositoryAddress": "Address of the repository",
     "repositoryRequired": "Paste the address of the repository.",
     "account": "Claude account",
@@ -519,9 +516,7 @@
   },
   "archived": {
     "title": "Archived sessions",
-    "empty": "No archived session in this project.",
-    "reminder": "You get an email {{count}} days before a session is archived.",
-    "reminderLink": "Turn it off in your account."
+    "empty": "No archived session in this project."
   },
   "files": {
     "title": "Files",
@@ -552,7 +547,9 @@
     "page": "Page {{page}} of {{count}}",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "zoom": "{{percent}}%"
+    "zoom": "{{percent}}%",
+    "openInTab": "Open in a new tab",
+    "refused": "Office cannot be drawn inside this page."
   },
   "linkRequest": {
     "finish": "Finish sign-in",
@@ -594,27 +591,21 @@
     "add": "Add server",
     "saved": "{{name}} saved",
     "name": "Name",
-    "nameHint": "How Claude and the members see it.",
     "nameRequired": "Give the server a name.",
     "kind": "Kind of server",
     "remote": "Remote server",
-    "remoteText": "Reached over HTTP.",
     "address": "Address",
     "addressInvalid": "Write the whole address. It starts with https://",
     "command": "Command",
-    "commandText": "Started with each session.",
     "commandLine": "Command line",
     "commandRequired": "Write the command that starts the server.",
     "newTitle": "New MCP server",
     "auth": "Authentication",
     "oauth": "OAuth",
-    "oauthText": "Each member signs in from a session, when the server asks.",
-    "token": "Token",
-    "tokenText": "Each member enters their own token from a session. It is never kept in the project."
+    "token": "Token"
   },
   "mcpToken": {
     "label": "Your token for {{name}}",
-    "hint": "It is kept in your own storage, for you alone. The other members enter theirs.",
     "required": "Paste your token.",
     "save": "Save token"
   },
@@ -623,7 +614,6 @@
     "add": "Add plugin",
     "added": "{{name}} added",
     "repository": "Address of its repository",
-    "repositoryHint": "The plugin is named after its repository.",
     "repositoryInvalid": "Write the whole address. It starts with https://",
     "newTitle": "New plugin"
   },
@@ -634,7 +624,6 @@
     "name": "Name",
     "nameRequired": "Give the skill a name.",
     "when": "When Claude should use it",
-    "whenHint": "One sentence. Claude reads it to decide.",
     "whenRequired": "Say when Claude should use it.",
     "instructions": "Instructions",
     "instructionsRequired": "Write what Claude should do.",
@@ -654,14 +643,11 @@
   "settings": {
     "quickTitle": "Quick sessions",
     "quickSwitch": "Start my quick sessions here",
-    "quickText": "New quick session starts a session in this project, in a new folder named quicksession- and the date and time.",
     "spaceTitle": "Space",
     "spaceUsed": "Used by the project",
     "spaceRequested": "The administrator got an email with your request.",
     "requestSpace": "Request more space",
-    "spaceNote": "The request goes to the administrator by email.",
     "deleteTitle": "Delete the project",
-    "deleteText": "Its files, its sessions and its chats are deleted for every member.",
     "delete": "Delete the project",
     "deleteConfirmText": "Its files, its sessions and its chats are deleted for every member. This cannot be undone.",
     "deleted": "{{project}} deleted",
@@ -726,29 +712,23 @@
     "askedInSession": "Asked at your first clone or push, as a link in the session",
     "tools": {
       "gitGithub": {
-        "name": "Git on GitHub",
-        "text": "Clone, pull and push with your GitHub account"
+        "name": "Git on GitHub"
       },
       "gitAzure": {
-        "name": "Git on Azure DevOps",
-        "text": "Clone, pull and push with your Azure DevOps account"
+        "name": "Git on Azure DevOps"
       },
       "gh": {
-        "name": "GitHub CLI",
-        "text": "The gh command"
+        "name": "GitHub CLI"
       },
       "az": {
-        "name": "Azure CLI",
-        "text": "The az command"
+        "name": "Azure CLI"
       },
       "gcloud": {
-        "name": "Google Cloud CLI",
-        "text": "The gcloud command"
+        "name": "Google Cloud CLI"
       }
     },
     "remind_one": "Email me {{count}} day before a session is archived",
     "remind_other": "Email me {{count}} days before a session is archived",
-    "remindText": "Switching this off stops the email, not the archiving.",
     "preferences": "Preferences",
     "newClaude": "New Claude account"
   },
@@ -876,18 +856,14 @@
       "title": "Forms",
       "name": "Name",
       "folder": "Folder",
-      "folderHint": "Inside the project. Leave empty for its root.",
       "address": "Address",
       "addressError": "The address must start with https://",
       "account": "Account",
       "instructions": "Instructions",
       "remind": "Remind me before a session is archived",
-      "remindDescription": "By mail, three days before.",
       "kind": "Kind of server",
       "remote": "Remote server",
-      "remoteDescription": "Reached over HTTP.",
       "local": "Command",
-      "localDescription": "Started with the session.",
       "uploaded_one": "{{count}} file added",
       "uploaded_other": "{{count}} files added",
       "upload": "Upload",
@@ -905,7 +881,8 @@
       "kind": "Kind of file",
       "markdown": "Markdown",
       "html": "HTML page",
-      "pdf": "PDF"
+      "pdf": "PDF",
+      "office": "Office"
     }
   }
 }

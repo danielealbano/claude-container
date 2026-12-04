@@ -152,7 +152,6 @@ export function AccountsPage() {
             />
             <SwitchField
               label={t('accounts.remind', { count: remindDaysBefore })}
-              description={t('accounts.remindText')}
               checked={state.remind}
               onCheckedChange={(remind) =>
                 dispatch({ type: 'setRemind', remind })

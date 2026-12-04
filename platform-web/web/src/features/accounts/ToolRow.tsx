@@ -23,9 +23,7 @@ export function ToolRow({ toolId, onSignIn, children }: ToolRowProps) {
     <Row
       title={t(`accounts.tools.${toolId}.name`)}
       description={
-        asked && !signedIn
-          ? t('accounts.askedInSession')
-          : t(`accounts.tools.${toolId}.text`)
+        asked && !signedIn ? t('accounts.askedInSession') : undefined
       }
       trailing={
         <>

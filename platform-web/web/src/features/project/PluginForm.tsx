@@ -61,7 +61,6 @@ export function PluginForm({ projectId, onDone }: PluginFormProps) {
       <TextField
         id="plugin-repository"
         label={t('pluginForm.repository')}
-        hint={t('pluginForm.repositoryHint')}
         placeholder="https://github.com/example/team-conventions.git"
         error={
           form.formState.errors.repository && t('pluginForm.repositoryInvalid')

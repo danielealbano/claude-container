@@ -26,7 +26,6 @@ export function SignInPage() {
     <AuthShell brand={<Wordmark />} actions={<ModeSwitch />}>
       <PageHeader title={t('signIn.headline')} />
       <Panel title={t('signIn.title')}>
-        <Text>{t('signIn.text')}</Text>
         <Button variant="primary" wide onClick={signIn}>
           {t('signIn.microsoft')}
         </Button>

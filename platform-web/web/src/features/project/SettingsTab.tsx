@@ -10,7 +10,6 @@ import { Notice } from '@/components/Notice'
 import { Panel } from '@/components/Panel'
 import { SpaceMeter } from '@/components/SpaceMeter'
 import { SwitchField } from '@/components/SwitchField'
-import { Text } from '@/components/Text'
 import { Button } from '@/components/ui/button'
 import type { Project } from '@/demo/types'
 import { useDemo } from '@/hooks/useDemo'
@@ -39,7 +38,6 @@ export function SettingsTab({ project }: SettingsTabProps) {
         <Panel title={t('settings.quickTitle')}>
           <SwitchField
             label={t('settings.quickSwitch')}
-            description={t('settings.quickText')}
             checked={state.quickProjectId === project.id}
             onCheckedChange={(checked) =>
               dispatch({
@@ -66,15 +64,11 @@ export function SettingsTab({ project }: SettingsTabProps) {
               {t('settings.requestSpace')}
             </Button>
           )}
-          <Text size="small" tone="faint">
-            {t('settings.spaceNote')}
-          </Text>
         </Panel>
       </Columns>
       <Panel
         tone="danger"
         title={t('settings.deleteTitle')}
-        description={t('settings.deleteText')}
         action={
           <Button variant="danger" onClick={() => setDeleting(true)}>
             <Icon icon={Trash2} />

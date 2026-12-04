@@ -44,7 +44,6 @@ export function McpTokenForm({
         type="password"
         autoComplete="off"
         label={t('mcpToken.label', { name: server.name })}
-        hint={t('mcpToken.hint')}
         error={form.formState.errors.token && t('mcpToken.required')}
         {...form.register('token')}
       />

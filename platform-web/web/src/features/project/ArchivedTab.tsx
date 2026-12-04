@@ -5,10 +5,8 @@ import { DataState } from '@/components/DataState'
 import { Panel } from '@/components/Panel'
 import { Row } from '@/components/Row'
 import { RowList } from '@/components/RowList'
-import { Text } from '@/components/Text'
-import { TextLink } from '@/components/TextLink'
 import { Button } from '@/components/ui/button'
-import { archivedSessions, remindDaysBefore } from '@/demo/selectors'
+import { archivedSessions } from '@/demo/selectors'
 import type { Project, Session } from '@/demo/types'
 import { SessionStats } from '@/features/project/SessionStats'
 import { useDemo } from '@/hooks/useDemo'
@@ -51,10 +49,6 @@ export function ArchivedTab({ project }: ArchivedTabProps) {
           ))}
         </RowList>
       </DataState>
-      <Text size="small" tone="faint">
-        {t('archived.reminder', { count: remindDaysBefore })}{' '}
-        <TextLink to="/accounts">{t('archived.reminderLink')}</TextLink>
-      </Text>
     </Panel>
   )
 }

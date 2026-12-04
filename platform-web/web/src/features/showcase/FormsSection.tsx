@@ -41,7 +41,6 @@ export function FormsSection() {
       <TextField
         id="showcase-folder"
         label={t('showcase.forms.folder')}
-        hint={t('showcase.forms.folderHint')}
         defaultValue={sampleSessions[0]?.folder}
         mono
       />
@@ -75,7 +74,6 @@ export function FormsSection() {
       />
       <SwitchField
         label={t('showcase.forms.remind')}
-        description={t('showcase.forms.remindDescription')}
         checked={remind}
         onCheckedChange={setRemind}
       />
@@ -87,12 +85,10 @@ export function FormsSection() {
           {
             value: 'remote',
             label: t('showcase.forms.remote'),
-            description: t('showcase.forms.remoteDescription'),
           },
           {
             value: 'local',
             label: t('showcase.forms.local'),
-            description: t('showcase.forms.localDescription'),
           },
         ]}
       />
