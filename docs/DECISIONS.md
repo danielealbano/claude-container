@@ -69,7 +69,8 @@ Code version the session image ships.
     other file of the Claude home and no line of a chat file holds the figures; those of each reply's headers stay in
     memory and go to a status line command. Ordinary work does not refresh the record: with 25 sessions open on that
     PC it was 7.8 days old.
-  - OPEN: how the record is kept fresh, since it changes only when the CLI is asked for the usage.
+  - DEFERRED: how the record is kept fresh, since it changes only when the CLI is asked for the usage: "we will
+    discuss later".
 
 ## 3. Sign-in and identity
 
@@ -137,10 +138,10 @@ Code version the session image ships.
       otherwise. Basis: on 2026-12-04 CodeMirror's home page stated "Mobile Support: Use the platform's native
       selection and editing features on phones", and the README of Monaco, the other candidate, answered "No" to "Is
       the editor supported in mobile browsers or mobile web app frameworks?".
-    - PROPOSED: three colours for the syntax, each with a light and a dark value: blue for keywords, green for
-      strings, violet for values and types; comments in the faint ink, the rest in the ink. The look has no hue
-      besides the yellow (7.11): these three are in the interface for the user to rule on.
-    - OPEN: a text file too large to show whole.
+    - Three colours for the syntax, each with a light and a dark value: blue for keywords, green for strings, violet
+      for values and types; comments in the faint ink, the rest in the ink: "syntax color ok".
+    - A text file too large to show whole shows its first 2 MB, with a line saying so; Download gives the rest:
+      "agreed".
   - "Also we must be able to render mermaid inside markdown".
     - READING: a `mermaid` code block of a Markdown file is drawn as a diagram, in the place of the block. A block
       Mermaid cannot read shows a line saying so, and its source.
@@ -241,12 +242,62 @@ Code version the session image ships.
   file, inside the first block in 182 files and inside three blocks in all 190; no file ended with a line that does
   not parse. One line can be larger than a block: 2.2 MB was seen.
 - **5.19 New versions of Claude Code.** It "will be necessary to restart claude code from time to time (eg once or
-  twice biweekly) because new versions might be released ... the user has to decide of course".
-  - READING: a new version comes with a new session image, on which the tests of 5.3 ran first, and the CLI does not
-    update itself inside a container. A session moves to it when its user restarts it, NEVER on its own; a restart
-    kills the running tasks (5.10) and loses nothing else (5.9). Basis: the CLI's setup page
-    (`code.claude.com/docs/en/setup`) says a native installation updates itself in the background and that
-    `DISABLE_AUTOUPDATER` turns that off.
+  twice biweekly) because new versions might be released ... the user has to decide of course". Asked whether a new
+  version comes with a new session image or through the CLI's own update in the background: "well I would prefer the
+  second, we need to update the image to get the newer version of claude code".
+  - READING: the CLI updates itself, so that a new version does not wait for a new session image. A session moves to
+    it when its user restarts it, NEVER on its own; a restart kills the running tasks (5.10) and loses nothing else
+    (5.9). Basis: the CLI's setup page (`code.claude.com/docs/en/setup`, read on 2026-12-04): "Updates download and
+    install in the background, then take effect the next time you start Claude Code"; a native installation keeps
+    its versions in `~/.local/share/claude/versions/`, the launcher `~/.local/bin/claude` being a link into it.
+  - OPEN: the tests of 5.3 run on the Claude Code of the session image, and a CLI that updates itself runs ahead of
+    that version.
+  - OPEN: where the versions are kept. Under the home folder they are on the user's volume (6.6), which every
+    container of the user mounts. The same page: "A running session reads parts of the Claude Code executable from
+    disk as it works", and crashes when that file is deleted; the installer deletes old versions, keeping the one
+    the launcher points to, "any version a session on the same machine is running" and "the two newest". A container
+    does not see the processes of another.
+- **5.20 Ports of a session.** "we MUST ABSOLUTELY support the ability to expose local webservers or ports but I am not
+  entirely sure of how, I was thinking of using cloudflared (without account) but not sure about the limits (eg not
+  sure if there are limits on the number of tunnels)"; "not sure how to deal with non http connections".
+  - OPEN: how, for web servers and for the other connections.
+  - Of the web application relaying the ports itself, each web server under its own address of a wildcard domain:
+    "We would have to request acme certificates, we can do it but it's annoying, we would have to use a combination
+    of lets encrypt and gts (google trust services) as fallback".
+  - Basis (read on 2026-12-04): Cloudflare's Quick Tunnels page
+    (`developers.cloudflare.com/tunnel/get-started/quick-tunnels`) calls the tunnels made without an account "for
+    testing and development", with "no uptime guarantee", "up to 200 in-flight requests" each, no Server-Sent Events
+    and a hostname that "changes each time", open to "Anyone with the URL" unless `--allowed-mail` asks the visitor
+    for a one-time PIN; it names no limit on their number. Its Arbitrary TCP page asks for a Cloudflare account, a
+    site on Cloudflare and `cloudflared` "on the host and client machines".
+  - Basis (read on 2026-12-04): Let's Encrypt issues a wildcard certificate through the DNS challenge alone, which a
+    CNAME record can delegate to another zone (its challenge types page). Google Trust Services issues one through
+    the DNS challenge too, at no charge, to an ACME account bound to a Google Cloud project by a key (its Public CA
+    pages). CertMagic, a Go library, takes several issuers, "tried in turn until one succeeds" (its source).
+- **5.21 Containers inside a session.** "we use a lot testcontainer with claude for development BUT if claude runs
+  inside a container we cannot run it"; "I wonder if the solution is to use microvm perhaphs or something like that
+  but then what if we have 50 or 100 sessions? The server I would use is beefy (384gb of ram".
+  - OPEN: how a session runs containers of its own.
+  - Basis (read on 2026-12-04): Testcontainers "requires a Docker-API compatible container runtime" and, inside a
+    container, takes the host's Docker socket or a Docker inside that container (its Go documentation); its `k3s`
+    module (7.10) starts a privileged container (its source). Docker's rootless page: "`--privileged` is required"
+    for a rootless Docker inside a container. Sysbox (its README) runs Docker inside a container with no privilege
+    and no virtual machine, and "does not (yet) provide the same level of isolation as VM-based alternatives". Kata
+    Containers (its installation page and its Docker-in-Docker guide) runs each pod in a virtual machine, needs
+    `/dev/kvm`, installs on k3s and under Docker 26 or later, and a Docker inside it needs its image store off the
+    file system shared with the host. gVisor (its Docker tutorial) runs a Docker whose containers publish no port
+    unless they use the host's network. Docker Hub (its usage page) gives 100 pulls per 6 hours to one address that
+    is not signed in.
+  - Basis (one PC, 2026-12-04): 29 `claude` processes held a median 219 MB of memory each, 572 MB at most.
+  - Basis (read on 2026-12-04), on the processors and the memory of such a virtual machine. Kata's configuration: a
+    `default_vcpus` below 0 gives it every core of the server; `default_maxmemory` at 0 lets it grow to the server's
+    memory; its memory is not taken in advance (`enable_mem_prealloc`, off); `reclaim_guest_freed_memory`, off by
+    default, lets "the hypervisor ... reclaim guest freed memory" and "may sometimes reduce the speed of memory
+    access". The kernel's free page reporting page: the guest reports the pages "currently unused by the system", 2
+    seconds after "any page of a sufficiently high order is freed". The kernel's KSM page: built "to fit more virtual
+    machines into physical memory, by sharing the data common between them", off until `run` is set to 1; QEMU marks
+    its guests for it by default (`mem-merge`), Cloud Hypervisor with `mergeable=on`. Proxmox's page on KSM: "it can
+    expose VMs to side-channel attacks".
 
 ## 6. Credentials
 

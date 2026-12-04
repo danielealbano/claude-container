@@ -11,7 +11,9 @@ yet (7.5).
 |---|---|
 | 7.11, 7.15 the screens, redrawn in the ruled look on the interface artifact | item 6 |
 | 2.5 how the record of weekly usage and Fable usage is kept fresh | item 10 |
-| 4.6 the three colours of the syntax; a text file too large to show whole | item 11 |
+| 5.21 how a session runs containers of its own, which decides the runtime of a session | item 2 |
+| 5.19 the CLI's own update: the tests against a newer version, where the versions are kept | item 5 |
+| 5.20 how the ports of a session are reached, web servers and other connections | item 10 |
 
 ## Work
 
@@ -19,7 +21,7 @@ yet (7.5).
    generators (7.12); `platform-web/web/` (7.16), which holds the interface drawn on made-up data (7.17), embedded in
    the web application (1.5, 7.1); the root `Makefile` with the quality gates, its targets listed in
    `.claude/rules/project.md`.
-2. **Container providers** (7.3): the interface, then the one implementation that serves Docker and Podman.
+2. **Container providers** (7.3, 5.21): the interface, then the one implementation that serves Docker and Podman.
 3. **Storage providers** (7.4): the interface, then `directory-local` with the metadata record of each volume (7.7).
 4. **FUSE server and the container's start program** (6.3, 6.4), and the `BROWSER` command (6.7), with tests for every
    "Basis" behaviour of the CLI they rely on; the MCP ones run against a stand-in MCP server that requires a sign-in.
@@ -33,7 +35,7 @@ yet (7.5).
 9. **Sessions** (5.1 to 5.9, 5.13, 5.14, 5.19, 6.5, 6.6): started with an account, a name and Remote Control; listed
    live; shown in the terminal; stopped and resumed; restarted onto a new version when their user decides.
 10. **Around a session**: tasks and processes (5.10), MCP servers and plugins (5.11), usage and context figures (2.5),
-    caps and space usage (7.6).
+    caps and space usage (7.6), its ports (5.20).
 11. **Around a project**: files and the public address Microsoft's viewer reads an Office file from (4.6), shared
     skills, MCP servers and plugins with each user's sign-in to them (4.3, 6.5, 6.7), repositories (4.7, 3.4), quick
     sessions (4.5), the request for more space (4.8, 7.9).
