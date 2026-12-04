@@ -58,11 +58,11 @@ does not show yet (`showcase.html`, `src/features/showcase/`) is added there FIR
 - **Files** (4.6, 7.18): `UploadButton` picks files or a folder, `FileDrop` takes what is dropped on it, with NO
   message asking for it. `FileView` shows an opened file by its kind (`PdfView`, `MarkdownView`, `HtmlView`,
   `OfficeView`) in the box of the list, in the place of the list. The document keeps its own colours; everything around
-  it uses the tokens. `OfficeView` frames Microsoft's viewer, sandboxed and with no referrer, under a link that opens
-  it in a new tab; a refused frame gives way to a `Notice`.
+  it uses the tokens. `OfficeView` frames Microsoft's viewer, sandboxed and with no referrer; a refused frame gives way
+  to a `Notice`. The actions of an opened file sit together in the box's action group (back, download and, for an
+  Office file, `OpenInTabButton`); its size and change time sit UNDER its path (the `note` of `Breadcrumbs`).
 - **No explanations** (7.18): a page and a box carry NO text under the title that explains them, a field NO hint, a
-  choice and a switch NO line under their label, a box NO note at its bottom. `Panel`'s `description` holds a fact of
-  what the box shows (the size and date of an opened file), NEVER an explanation. What the user acts on stays: the
+  choice and a switch NO line under their label, a box NO note at its bottom. What the user acts on stays: the
   instructions of a sign-in step, the message of the modal, an empty list, an error, a notice.
 - **Icons to choose** (4.1): `IconField` shows the chosen icon and opens `IconPicker` under it, in the form:
   `SearchField`, the groups (`SegmentedControl` with `iconsOnly`) and the icons of one group (`ToggleGroup` of
