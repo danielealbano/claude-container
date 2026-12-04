@@ -4,12 +4,17 @@ import remarkGfm from 'remark-gfm'
 import { DataState } from '@/components/DataState'
 import { MarkdownAnchor } from '@/components/MarkdownAnchor'
 import { MarkdownImage } from '@/components/MarkdownImage'
+import { MarkdownPre } from '@/components/MarkdownPre'
 import { useBlobText } from '@/hooks/useBlobText'
 import { reachableAddress } from '@/lib/markdown'
 import { cn } from '@/lib/utils'
 
 const plugins = [remarkGfm]
-const components: Components = { a: MarkdownAnchor, img: MarkdownImage }
+const components: Components = {
+  a: MarkdownAnchor,
+  img: MarkdownImage,
+  pre: MarkdownPre,
+}
 
 const prose = cn(
   'flex min-w-0 flex-col gap-3 text-body break-words text-ink',

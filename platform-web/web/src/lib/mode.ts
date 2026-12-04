@@ -51,6 +51,19 @@ export function applyMode(mode: Mode) {
   document.documentElement.dataset.mode = mode
 }
 
+export function appliedMode(): Mode {
+  return document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light'
+}
+
+export function watchAppliedMode(onChange: () => void) {
+  const observer = new MutationObserver(onChange)
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-mode'],
+  })
+  return () => observer.disconnect()
+}
+
 export function rememberTheme(theme: Theme) {
   try {
     window.localStorage.setItem(storageKey, theme)

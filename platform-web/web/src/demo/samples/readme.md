@@ -25,6 +25,31 @@ func Next(year int, last int) string {
 
 > A number is never reused, even when its invoice is voided.
 
+## How an invoice moves
+
+```mermaid
+flowchart LR
+    Draft[Draft] --> Issued[Issued]
+    Issued -->|paid in full| Paid[Paid]
+    Issued -->|30 days late| Reminder[Reminder sent]
+    Reminder --> Paid
+    Issued -->|cancelled| Voided[Voided]
+```
+
+## A payment arrives
+
+```mermaid
+sequenceDiagram
+    participant Bank
+    participant API as api
+    participant Ledger
+    Bank->>API: payment received
+    API->>Ledger: match the invoice number
+    Ledger-->>API: invoice 2026-00412
+    Note over API,Ledger: rounding checked here
+    API-->>Bank: accepted
+```
+
 ## Before a release
 
 - [x] Rounding checked against the ledger
