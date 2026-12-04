@@ -20,14 +20,13 @@ import { CompactHeader } from '@/components/CompactHeader'
 import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { NotFound } from '@/components/NotFound'
-import { SessionStateBadge } from '@/components/SessionStateBadge'
+import { SessionDot } from '@/components/SessionDot'
 import { StatusDot } from '@/components/StatusDot'
 import { TabLink } from '@/components/TabLink'
 import { TabNav } from '@/components/TabNav'
 import { Text } from '@/components/Text'
 import { Button } from '@/components/ui/button'
 import { countProcesses, tasksOf } from '@/demo/selectors'
-import { AccountLabel } from '@/features/project/AccountLabel'
 import { RenameSessionForm } from '@/features/session/RenameSessionForm'
 import { SessionMeters } from '@/features/session/SessionMeters'
 import { useDemo } from '@/hooks/useDemo'
@@ -51,6 +50,7 @@ export function SessionLayout({ projectId, sessionId }: SessionLayoutProps) {
   const asked = state.linkRequests.some(
     (request) => request.sessionId === session.id,
   )
+  const marked = session.state === 'working' || session.state === 'needsYou'
 
   return (
     <>
@@ -77,13 +77,9 @@ export function SessionLayout({ projectId, sessionId }: SessionLayoutProps) {
           )
         }
         meta={
-          <>
-            <SessionStateBadge state={session.state} />
-            <Text as="span" size="small">
-              {session.folder}
-            </Text>
-            <AccountLabel accountId={session.accountId} />
-          </>
+          <Text as="span" size="small">
+            {session.folder}
+          </Text>
         }
         actions={
           session.state === 'stopped' ? (
@@ -128,6 +124,7 @@ export function SessionLayout({ projectId, sessionId }: SessionLayoutProps) {
         <TabLink to="/projects/$projectId/sessions/$sessionId" params={params}>
           <Icon icon={Bot} size="sm" />
           {t('session.tabs.claude')}
+          {marked && <SessionDot state={session.state} labelled />}
         </TabLink>
         <TabLink
           to="/projects/$projectId/sessions/$sessionId/terminal"

@@ -8,7 +8,6 @@ import { Icon } from '@/components/Icon'
 import { IconButton } from '@/components/IconButton'
 import { MeterStrip } from '@/components/MeterStrip'
 import { Panel } from '@/components/Panel'
-import { SessionStateBadge } from '@/components/SessionStateBadge'
 import { SpaceMeter } from '@/components/SpaceMeter'
 import { Text } from '@/components/Text'
 import { Button } from '@/components/ui/button'
@@ -37,12 +36,9 @@ export function HeaderSection() {
           />
         }
         meta={
-          <>
-            <SessionStateBadge state="working" />
-            <Text as="span" size="small">
-              {sampleFolder}
-            </Text>
-          </>
+          <Text as="span" size="small">
+            {sampleFolder}
+          </Text>
         }
         actions={
           <>
