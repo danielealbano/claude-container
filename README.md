@@ -13,8 +13,9 @@ The members of a project share its files, skills, MCP servers and plugins, with 
 
 - **Sign-in** with Google, Microsoft Entra or both, each behind a flag. The email address is the user.
 - **Projects.** A project is a space with checkouts and sessions in its folders, shared with other people. Files go up
-  and down from the browser, where PDF, Markdown, HTML, Word, Excel and PowerPoint files also open; repositories from
-  GitHub and Azure DevOps can be checked out into it.
+  and down from the browser, where PDF, Markdown with its Mermaid diagrams, HTML, Word, Excel and PowerPoint files
+  also open, and any text file with its syntax in colour; repositories from GitHub and Azure DevOps can be checked
+  out into it.
 - **Sessions.** Started, named, listed, stopped and resumed; shown in a terminal in the browser, and reachable through
   Claude Code's Remote Control.
 - **Claude accounts.** A user logs in to Claude once per account, in one place, and picks the account when starting a
